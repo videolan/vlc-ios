@@ -238,6 +238,28 @@
 		6D4FFE3D2F9C5EED002F4F26 /* VLC26-dev-blue.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6D4FFE3B2F9C5EED002F4F26 /* VLC26-dev-blue.icon */; };
 		6D4FFE3E2F9C5EED002F4F26 /* VLC26-dev-blue.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6D4FFE3B2F9C5EED002F4F26 /* VLC26-dev-blue.icon */; };
 		6D4FFE3F2F9C5EED002F4F26 /* VLC26-dev-blue.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6D4FFE3B2F9C5EED002F4F26 /* VLC26-dev-blue.icon */; };
+		6D52F805307721D5005AF812 /* VLC26-christmas.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F804307721D5005AF812 /* VLC26-christmas.icon */; };
+		6D52F806307721D5005AF812 /* VLC26-christmas.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F804307721D5005AF812 /* VLC26-christmas.icon */; };
+		6D52F807307722D1005AF812 /* VLC26-christmas.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F804307721D5005AF812 /* VLC26-christmas.icon */; };
+		6D52F808307722D1005AF812 /* VLC26-christmas.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F804307721D5005AF812 /* VLC26-christmas.icon */; };
+		6D52F80D307723BB005AF812 /* VLC26-christmas-dark-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F80A307723BB005AF812 /* VLC26-christmas-dark-512.png */; };
+		6D52F80E307723BB005AF812 /* VLC27-christmas-dark-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F80C307723BB005AF812 /* VLC27-christmas-dark-512.png */; };
+		6D52F80F307723BB005AF812 /* VLC26-christmas-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F809307723BB005AF812 /* VLC26-christmas-512.png */; };
+		6D52F810307723BB005AF812 /* VLC27-christmas-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F80B307723BB005AF812 /* VLC27-christmas-512.png */; };
+		6D52F811307723BB005AF812 /* VLC26-christmas-dark-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F80A307723BB005AF812 /* VLC26-christmas-dark-512.png */; };
+		6D52F812307723BB005AF812 /* VLC27-christmas-dark-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F80C307723BB005AF812 /* VLC27-christmas-dark-512.png */; };
+		6D52F813307723BB005AF812 /* VLC26-christmas-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F809307723BB005AF812 /* VLC26-christmas-512.png */; };
+		6D52F814307723BB005AF812 /* VLC27-christmas-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F80B307723BB005AF812 /* VLC27-christmas-512.png */; };
+		6D52F815307723BB005AF812 /* VLC26-christmas-dark-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F80A307723BB005AF812 /* VLC26-christmas-dark-512.png */; };
+		6D52F816307723BB005AF812 /* VLC27-christmas-dark-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F80C307723BB005AF812 /* VLC27-christmas-dark-512.png */; };
+		6D52F817307723BB005AF812 /* VLC26-christmas-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F809307723BB005AF812 /* VLC26-christmas-512.png */; };
+		6D52F818307723BB005AF812 /* VLC27-christmas-512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F80B307723BB005AF812 /* VLC27-christmas-512.png */; };
+		6D52F81B30772410005AF812 /* VLCCone27-dark-512x512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F81A30772410005AF812 /* VLCCone27-dark-512x512.png */; };
+		6D52F81C30772410005AF812 /* VLCCone27-512x512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F81930772410005AF812 /* VLCCone27-512x512.png */; };
+		6D52F81D30772410005AF812 /* VLCCone27-dark-512x512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F81A30772410005AF812 /* VLCCone27-dark-512x512.png */; };
+		6D52F81E30772410005AF812 /* VLCCone27-512x512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F81930772410005AF812 /* VLCCone27-512x512.png */; };
+		6D52F81F30772410005AF812 /* VLCCone27-dark-512x512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F81A30772410005AF812 /* VLCCone27-dark-512x512.png */; };
+		6D52F82030772410005AF812 /* VLCCone27-512x512.png in Resources */ = {isa = PBXBuildFile; fileRef = 6D52F81930772410005AF812 /* VLCCone27-512x512.png */; };
 		6D63C06B23FEE93C00B9C05A /* VLCMarqueeLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D63C06A23FEE93C00B9C05A /* VLCMarqueeLabel.swift */; };
 		6D758AAA2577DDAF0016F675 /* EqualizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D758AA82577DDAF0016F675 /* EqualizerView.swift */; };
 		6D8E642A234CBF2200EBC8FC /* AudioCollectionModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D8E6429234CBF2200EBC8FC /* AudioCollectionModel.swift */; };
@@ -2001,6 +2023,13 @@
 		6D4756B023607D49005F670E /* EditActions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditActions.swift; sourceTree = "<group>"; };
 		6D4FFE362F9C5EE4002F4F26 /* VLC26.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = VLC26.icon; sourceTree = "<group>"; };
 		6D4FFE3B2F9C5EED002F4F26 /* VLC26-dev-blue.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "VLC26-dev-blue.icon"; sourceTree = "<group>"; };
+		6D52F804307721D5005AF812 /* VLC26-christmas.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "VLC26-christmas.icon"; sourceTree = "<group>"; };
+		6D52F809307723BB005AF812 /* VLC26-christmas-512.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "VLC26-christmas-512.png"; sourceTree = "<group>"; };
+		6D52F80A307723BB005AF812 /* VLC26-christmas-dark-512.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "VLC26-christmas-dark-512.png"; sourceTree = "<group>"; };
+		6D52F80B307723BB005AF812 /* VLC27-christmas-512.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "VLC27-christmas-512.png"; sourceTree = "<group>"; };
+		6D52F80C307723BB005AF812 /* VLC27-christmas-dark-512.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "VLC27-christmas-dark-512.png"; sourceTree = "<group>"; };
+		6D52F81930772410005AF812 /* VLCCone27-512x512.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "VLCCone27-512x512.png"; sourceTree = "<group>"; };
+		6D52F81A30772410005AF812 /* VLCCone27-dark-512x512.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "VLCCone27-dark-512x512.png"; sourceTree = "<group>"; };
 		6D63C06A23FEE93C00B9C05A /* VLCMarqueeLabel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VLCMarqueeLabel.swift; sourceTree = "<group>"; };
 		6D758AA82577DDAF0016F675 /* EqualizerView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EqualizerView.swift; sourceTree = "<group>"; };
 		6D8E6429234CBF2200EBC8FC /* AudioCollectionModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioCollectionModel.swift; sourceTree = "<group>"; };
@@ -4683,6 +4712,13 @@
 				6D4FFE3B2F9C5EED002F4F26 /* VLC26-dev-blue.icon */,
 				6D4FFE362F9C5EE4002F4F26 /* VLC26.icon */,
 				7D6B08FB174D773C00A05173 /* Settings.bundle */,
+				6D52F804307721D5005AF812 /* VLC26-christmas.icon */,
+				6D52F809307723BB005AF812 /* VLC26-christmas-512.png */,
+				6D52F80A307723BB005AF812 /* VLC26-christmas-dark-512.png */,
+				6D52F80B307723BB005AF812 /* VLC27-christmas-512.png */,
+				6D52F80C307723BB005AF812 /* VLC27-christmas-dark-512.png */,
+				6D52F81930772410005AF812 /* VLCCone27-512x512.png */,
+				6D52F81A30772410005AF812 /* VLCCone27-dark-512x512.png */,
 			);
 			path = iOS;
 			sourceTree = "<group>";
@@ -5520,6 +5556,7 @@
 				7D50C6F32BBD20DF00B9F1A0 /* AppIntentVocabulary.plist in Resources */,
 				7D50C6F42BBD20DF00B9F1A0 /* main.js in Resources */,
 				7D50C6F52BBD20DF00B9F1A0 /* InfoPlist.strings in Resources */,
+				6D52F807307722D1005AF812 /* VLC26-christmas.icon in Resources */,
 				7D50C6F62BBD20DF00B9F1A0 /* jquery.fileupload.js in Resources */,
 				7D50C6F72BBD20DF00B9F1A0 /* jquery.iframe-transport.js in Resources */,
 				7D50C6F92BBD20DF00B9F1A0 /* jquery.ui.widget.js in Resources */,
@@ -5532,11 +5569,17 @@
 				7D50C6FF2BBD20DF00B9F1A0 /* VLCPlaybackInfoSubtitlesFetcherViewController.xib in Resources */,
 				7D50C7002BBD20DF00B9F1A0 /* VLCCloudServiceCell.xib in Resources */,
 				7D50C7012BBD20DF00B9F1A0 /* index.html in Resources */,
+				6D52F81B30772410005AF812 /* VLCCone27-dark-512x512.png in Resources */,
+				6D52F81C30772410005AF812 /* VLCCone27-512x512.png in Resources */,
 				7D50C7032BBD20DF00B9F1A0 /* public in Resources */,
 				7D50C7042BBD20DF00B9F1A0 /* Settings.bundle in Resources */,
 				7D50C7052BBD20DF00B9F1A0 /* VLCNetworkListCell.xib in Resources */,
 				7D50C7062BBD20DF00B9F1A0 /* web-open.png in Resources */,
 				7D50C7082BBD20DF00B9F1A0 /* About Contents.html in Resources */,
+				6D52F80D307723BB005AF812 /* VLC26-christmas-dark-512.png in Resources */,
+				6D52F80E307723BB005AF812 /* VLC27-christmas-dark-512.png in Resources */,
+				6D52F80F307723BB005AF812 /* VLC26-christmas-512.png in Resources */,
+				6D52F810307723BB005AF812 /* VLC27-christmas-512.png in Resources */,
 				6D1745602F9D2816003BE08B /* VLCCone26-512x512.png in Resources */,
 				7D50C7092BBD20DF00B9F1A0 /* VLCSEPANotificationViewController.xib in Resources */,
 				7D50C70A2BBD20DF00B9F1A0 /* VLCDonationViewController.xib in Resources */,
@@ -5584,6 +5627,10 @@
 				7DCD84F1242F560800329BEB /* VLCPlaybackInfoSubtitlesFetcherViewController.xib in Resources */,
 				41B93C081A53853B00102E8B /* VLCCloudServiceCell.xib in Resources */,
 				29125E5617492219003F03E5 /* index.html in Resources */,
+				6D52F815307723BB005AF812 /* VLC26-christmas-dark-512.png in Resources */,
+				6D52F816307723BB005AF812 /* VLC27-christmas-dark-512.png in Resources */,
+				6D52F817307723BB005AF812 /* VLC26-christmas-512.png in Resources */,
+				6D52F818307723BB005AF812 /* VLC27-christmas-512.png in Resources */,
 				6D3C676C23CDF1FC0039ACFD /* public in Resources */,
 				7D6B08FC174D773C00A05173 /* Settings.bundle in Resources */,
 				7DBBF1A4183AB4300009A339 /* VLCNetworkListCell.xib in Resources */,
@@ -5591,12 +5638,15 @@
 				7D5DD5C717590ABF001421E3 /* About Contents.html in Resources */,
 				7D745DCE2B88CE9F004B4DCD /* VLCSEPANotificationViewController.xib in Resources */,
 				7D04E1CD2AB0B5FB003AD39F /* VLCDonationViewController.xib in Resources */,
+				6D52F806307721D5005AF812 /* VLC26-christmas.icon in Resources */,
 				7DBBF19B183AB4300009A339 /* VLCCloudStorageTableViewCell.xib in Resources */,
 				41D7DD2120C1FC2D00AD94F6 /* VLCLabelCell.xib in Resources */,
 				41EC28E92136DE46004BCF0F /* MovieCollectionViewCell.xib in Resources */,
 				7DBBF19D183AB4300009A339 /* VLCCloudStorageTableViewController.xib in Resources */,
 				7D638AAF2C0CA171006A0E75 /* Images.xcassets in Resources */,
 				7DBBF19E183AB4300009A339 /* VLCEmptyLibraryView.xib in Resources */,
+				6D52F81F30772410005AF812 /* VLCCone27-dark-512x512.png in Resources */,
+				6D52F82030772410005AF812 /* VLCCone27-512x512.png in Resources */,
 				7D5B266E1D63511700FE7B4D /* favicon.ico in Resources */,
 				7D5B26641D6350BF00FE7B4D /* gradient-cell.png in Resources */,
 				8D2AD4DA227AEE8E00393833 /* AddToCollectionView.xib in Resources */,
@@ -5638,6 +5688,10 @@
 				7DA515742EF82B63000C9995 /* VLCPlaybackInfoSubtitlesFetcherViewController.xib in Resources */,
 				7DA515752EF82B63000C9995 /* VLCCloudServiceCell.xib in Resources */,
 				7DA515762EF82B63000C9995 /* index.html in Resources */,
+				6D52F811307723BB005AF812 /* VLC26-christmas-dark-512.png in Resources */,
+				6D52F812307723BB005AF812 /* VLC27-christmas-dark-512.png in Resources */,
+				6D52F813307723BB005AF812 /* VLC26-christmas-512.png in Resources */,
+				6D52F814307723BB005AF812 /* VLC27-christmas-512.png in Resources */,
 				7DA515772EF82B63000C9995 /* public in Resources */,
 				7DA515782EF82B63000C9995 /* Settings.bundle in Resources */,
 				7DA515792EF82B63000C9995 /* VLCNetworkListCell.xib in Resources */,
@@ -5645,12 +5699,15 @@
 				7DA5157C2EF82B63000C9995 /* About Contents.html in Resources */,
 				7DA5157D2EF82B63000C9995 /* VLCSEPANotificationViewController.xib in Resources */,
 				7DA5157E2EF82B63000C9995 /* VLCDonationViewController.xib in Resources */,
+				6D52F805307721D5005AF812 /* VLC26-christmas.icon in Resources */,
 				7DA5157F2EF82B63000C9995 /* VLCCloudStorageTableViewCell.xib in Resources */,
 				7DA515812EF82B63000C9995 /* VLCLabelCell.xib in Resources */,
 				7DA515822EF82B63000C9995 /* MovieCollectionViewCell.xib in Resources */,
 				7DA515832EF82B63000C9995 /* VLCCloudStorageTableViewController.xib in Resources */,
 				7DA515842EF82B63000C9995 /* Images.xcassets in Resources */,
 				7DA515852EF82B63000C9995 /* VLCEmptyLibraryView.xib in Resources */,
+				6D52F81D30772410005AF812 /* VLCCone27-dark-512x512.png in Resources */,
+				6D52F81E30772410005AF812 /* VLCCone27-512x512.png in Resources */,
 				7DA515862EF82B63000C9995 /* favicon.ico in Resources */,
 				7DA515872EF82B63000C9995 /* gradient-cell.png in Resources */,
 				7DA515882EF82B63000C9995 /* AddToCollectionView.xib in Resources */,
@@ -5687,6 +5744,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6D52F808307722D1005AF812 /* VLC26-christmas.icon in Resources */,
 				BE929C722E2FF78E00EDB8AE /* InfoPlist.strings in Resources */,
 				BE929C712E2FF78100EDB8AE /* Localizable.strings in Resources */,
 				BE929C732E2FF7B100EDB8AE /* PrivacyInfo.xcprivacy in Resources */,
