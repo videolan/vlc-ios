@@ -205,7 +205,6 @@ class AudioPlayerViewController: PlayerViewController {
 
     @objc func setupQueueViewController(with qvc: QueueViewController) {
         queueViewController = qvc
-        queueViewController?.delegate = nil
     }
 
     override func setupGestures() {
