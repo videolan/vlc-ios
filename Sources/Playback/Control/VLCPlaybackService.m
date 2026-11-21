@@ -81,6 +81,7 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     NSArray *_listPlayerOptions;
     BOOL _shouldResumePlaying;
     BOOL _sessionWillRestart;
+    NSUInteger _consecutivePlaybackFailures;
     VLCMedia *_openedMedia;
     VLCMediaPlayerTrack *videoTrack;
 
@@ -614,6 +615,7 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     _mediaPlayer.videoFitMode = VLCVideoFitSmaller;
 
     _playerIsSetup = YES;
+    _consecutivePlaybackFailures = 0;
 
     [_playbackSessionManagementLock unlock];
 
@@ -1215,6 +1217,8 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     }
 #endif
 
+    VLCMedia *failedMedia = currentState == VLCMediaPlayerStateError ? _mediaPlayer.media : nil;
+
     dispatch_async(dispatch_get_main_queue(), ^{
         switch (currentState) {
             case VLCMediaPlayerStateOpening: {
@@ -1270,6 +1274,10 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
 
             case VLCMediaPlayerStateError: {
                 APLog(@"%s: playback failed", __func__);
+                self->_consecutivePlaybackFailures++;
+                if ([self _canMoveOnAfterFailureOfMedia:failedMedia]) {
+                    break;
+                }
                 self->_lastPlaybackFailed = YES;
                 dispatch_async(dispatch_get_main_queue(),^{
                     [[NSNotificationCenter defaultCenter] postNotificationName:VLCPlaybackServicePlaybackDidFail object:self];
@@ -1314,6 +1322,22 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     });
 }
 
+- (BOOL)_canMoveOnAfterFailureOfMedia:(VLCMedia *)media
+{
+    if (self.repeatMode == VLCRepeatCurrentItem) {
+        return NO;
+    }
+
+    VLCMediaList *mediaList = _listPlayer.mediaList;
+    NSUInteger count = mediaList.count;
+    NSUInteger index = [mediaList indexOfMedia:media];
+    if (index == NSNotFound || _consecutivePlaybackFailures >= count) {
+        return NO;
+    }
+
+    return self.repeatMode == VLCRepeatAllItems || index < count - 1;
+}
+
 - (void)mediaPlayerBufferingChanged:(float)progress
 {
     dispatch_async(dispatch_get_main_queue(), ^{
@@ -1349,12 +1373,10 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
 
 - (void)mediaPlayerTrackAdded:(NSString *)trackId withType:(VLCMediaTrackType)trackType
 {
-    if (trackType != VLCMediaTrackTypeText) {
-        return;
-    }
-
     dispatch_async(dispatch_get_main_queue(), ^{
-        if (!self->_pendingSubtitleSlaveSelection) {
+        self->_consecutivePlaybackFailures = 0;
+
+        if (trackType != VLCMediaTrackTypeText || !self->_pendingSubtitleSlaveSelection) {
             return;
         }
 
