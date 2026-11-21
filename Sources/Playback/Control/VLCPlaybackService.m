@@ -1376,6 +1376,10 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     dispatch_async(dispatch_get_main_queue(), ^{
         self->_consecutivePlaybackFailures = 0;
 
+        if ([self.delegate respondsToSelector:@selector(mediaPlayerTrackAdded:forPlaybackService:)]) {
+            [self.delegate mediaPlayerTrackAdded:trackType forPlaybackService:self];
+        }
+
         if (trackType != VLCMediaTrackTypeText || !self->_pendingSubtitleSlaveSelection) {
             return;
         }

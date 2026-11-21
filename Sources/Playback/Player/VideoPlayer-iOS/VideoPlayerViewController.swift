@@ -1575,8 +1575,7 @@ extension VideoPlayerViewController {
             resetABRepeat()
         }
 
-        let media = playbackService.currentlyPlayingLibraryMedia
-        if let media = media, currentState == .opening &&
+        if let media = playbackService.currentlyPlayingLibraryMedia, currentState == .opening &&
             (media.type() == .audio && playbackService.numberOfVideoTracks == 0),
            presentingViewController != nil {
             // This media is audio only and can be played with the Audio Player.
@@ -1584,11 +1583,7 @@ extension VideoPlayerViewController {
             return
         }
 
-        if media == nil || media?.isExternalMedia() == true,
-           currentState == .playing,
-           playbackService.numberOfVideoTracks == 0,
-           !playbackService.playAsAudio,
-           presentingViewController != nil {
+        if shouldSwitchToAudioPlayer {
             // This stream turned out to be audio only and can be played with the Audio Player.
             delegate?.videoPlayerViewControllerShouldSwitchPlayer(self)
             return
@@ -1609,6 +1604,21 @@ extension VideoPlayerViewController {
             supportedInterfaceOrientations = .allButUpsideDown
             videoPlayerControls.rotationLockButton.tintColor = .white
         }
+    }
+
+    func mediaPlayerTrackAdded(_ trackType: VLCMedia.TrackType, for playbackService: PlaybackService) {
+        if trackType == .audio, shouldSwitchToAudioPlayer {
+            delegate?.videoPlayerViewControllerShouldSwitchPlayer(self)
+        }
+    }
+
+    private var shouldSwitchToAudioPlayer: Bool {
+        return playbackService.mediaPlayerState == .playing
+            && (playbackService.currentlyPlayingLibraryMedia?.isExternalMedia() ?? true)
+            && !playbackService.playAsAudio
+            && presentingViewController != nil
+            && playbackService.numberOfVideoTracks == 0
+            && !playbackService.audioTracks.isEmpty
     }
 
     func playbackServiceDidSwitchAspectRatio(_ aspectRatio: Int) {

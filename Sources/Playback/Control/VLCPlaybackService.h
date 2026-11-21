@@ -53,6 +53,8 @@ currentMediaHasTrackToChooseFrom:(BOOL)currentMediaHasTrackToChooseFrom
              forPlaybackService:(VLCPlaybackService *)playbackService;
 - (void)mediaPlayerBufferingChanged:(float)progress
                  forPlaybackService:(VLCPlaybackService *)playbackService;
+- (void)mediaPlayerTrackAdded:(VLCMediaTrackType)trackType
+           forPlaybackService:(VLCPlaybackService *)playbackService;
 - (void)prepareForMediaPlayback:(VLCPlaybackService *)playbackService;
 - (void)showStatusMessage:(NSString *)statusMessage;
 - (void)displayMetadataForPlaybackService:(VLCPlaybackService *)playbackService
