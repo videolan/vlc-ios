@@ -326,9 +326,23 @@
 
 - (void)streamFile:(GTLRDrive_File *)file
 {
-    GTMAuthSession *authSession = (GTMAuthSession *)self.driveService.authorizer;
-    NSString *token = authSession.authState.lastTokenResponse.accessToken;
+    GIDGoogleUser *user = GIDSignIn.sharedInstance.currentUser;
+    if (!user) {
+        [self streamFile:file withAccessToken:nil];
+        return;
+    }
 
+    [user refreshTokensIfNeededWithCompletion:^(GIDGoogleUser *refreshedUser, NSError *error) {
+        if (error != nil) {
+            APLog(@"could not refresh the Google Drive tokens: %li", (long)error.code);
+        }
+
+        [self streamFile:file withAccessToken:refreshedUser.accessToken.tokenString];
+    }];
+}
+
+- (void)streamFile:(GTLRDrive_File *)file withAccessToken:(NSString *)token
+{
     if (token.length == 0) {
         [self showAlert:NSLocalizedString(@"GDRIVE_ERROR_FETCHING_FILES", nil)
                 message:NSLocalizedString(@"GDRIVE_ERROR_FETCHING_FILES", nil)];
