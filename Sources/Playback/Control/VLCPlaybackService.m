@@ -117,6 +117,7 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     VLCPlayerDisplayController *_playerDisplayController;
 
     NSMutableArray *_openedLocalURLs;
+    NSMutableDictionary<NSURL *, NSString *> *_httpAuthTokens;
 
     NSInteger _currentIndex;
     VLCMLMedia *_currentlyPlayingLibraryMedia;
@@ -229,6 +230,7 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
         _mediaList = [[VLCMediaList alloc] init];
 
         _openedLocalURLs = [[NSMutableArray alloc] init];
+        _httpAuthTokens = [[NSMutableDictionary alloc] init];
         dispatch_async(dispatch_get_main_queue(), ^{
             self->_externalAudioPlaybackDeviceConnected = [self isExternalAudioPlaybackDeviceConnected];
         });
@@ -274,6 +276,12 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
                                                                         completion:nil];
     }
 #endif
+}
+
+- (void)addHTTPAuthToken:(NSString *)token forOrigin:(NSURL *)origin
+{
+    _httpAuthTokens[origin] = token;
+    [_listPlayer.mediaPlayer.libraryInstance addHTTPAuthToken:token forOrigin:origin realm:nil scopes:nil];
 }
 
 -(void)configurePlaybackWithMediaAtIndex:(NSInteger)index fromMediaList:(VLCMediaList *)mediaList
@@ -454,6 +462,11 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
         APLog(@"Reusing exising list player %@ with media player %@", _listPlayer, _mediaPlayer);
     }
     _listPlayer.delegate = self;
+
+    VLCLibrary *library = _listPlayer.mediaPlayer.libraryInstance;
+    [_httpAuthTokens enumerateKeysAndObjectsUsingBlock:^(NSURL *origin, NSString *token, BOOL *stop) {
+        [library addHTTPAuthToken:token forOrigin:origin realm:nil scopes:nil];
+    }];
 
     NSMutableArray *debugLoggers = [NSMutableArray array];
 #if MEDIA_PLAYBACK_DEBUG

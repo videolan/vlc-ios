@@ -338,9 +338,9 @@
     NSString *urlString = [self mediaURLStringForFile:file];
 
     VLCPlaybackService *vpc = [VLCPlaybackService sharedInstance];
+    [vpc addHTTPAuthToken:token forOrigin:[NSURL URLWithString:kVLCGoogleDriveAPIOrigin]];
     VLCMedia *media = [self setMediaNameMetadata:[VLCMedia mediaWithURL:[NSURL URLWithString:urlString]]
                                         withName:file.name];
-    [media addOptions:@{@"http-token" : token}];
 
     VLCMediaList *medialist = [[VLCMediaList alloc] init];
     [medialist addMedia:media];

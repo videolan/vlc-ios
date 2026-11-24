@@ -15,6 +15,8 @@
 #define kVLCGoogleDriveClientSecret @""
 #define kVLCGoogleDrivePrivateKey @""
 
+#define kVLCGoogleDriveAPIOrigin @"https://www.googleapis.com"
+
 #define kVLCGoogleDriveFolderMimeType @"application/vnd.google-apps.folder"
 #define kVLCGoogleDriveShortcutMimeType @"application/vnd.google-apps.shortcut"
 
