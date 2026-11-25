@@ -72,7 +72,10 @@ class BottomTabBarController: UITabBarController {
 
         #if os(iOS)
         if #available(iOS 26.0, *) {
-            tabBarMinimizeBehavior = .never
+            NotificationCenter.default.addObserver(self, selector: #selector(handleUserDefaultsDidChange),
+                                                   name: UserDefaults.didChangeNotification, object: nil)
+            
+            handleUserDefaultsDidChange()
         }
         #endif
     }
@@ -221,6 +224,18 @@ class BottomTabBarController: UITabBarController {
         NSLayoutConstraint.activate(legacyMiniPlayerConstraints)
         legacyMiniPlayerNeedsUpdatedConstraints = false
     }
+
+    // MARK: - Helpers
+
+    #if os(iOS)
+    @objc
+    @available(iOS 26.0, *)
+    private func handleUserDefaultsDidChange() {
+        DispatchQueue.main.async {
+            self.tabBarMinimizeBehavior = UserDefaults.standard.bool(forKey: kVLCSettingMinimizeTabBar) ? .onScrollDown : .never
+        }
+    }
+    #endif
 }
 
 #if os(iOS)

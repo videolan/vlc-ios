@@ -150,6 +150,16 @@ class MediaViewController: VLCPagingViewController<VLCLabelCell> {
         }
         collectionView.setContentOffset(CGPoint(x: 0, y: -collectionView.adjustedContentInset.top), animated: true)
     }
+    
+    override func contentScrollView(for edge: NSDirectionalRectEdge) -> UIScrollView? {
+        guard !viewControllers.isEmpty else { return super.contentScrollView(for: edge) }
+        
+        if let collectionView = (viewControllers[currentIndex] as? UICollectionViewController)?.collectionView {
+            return collectionView
+        } else {
+            return super.contentScrollView(for: edge)
+        }
+    }
 
     // MARK: - PagerTabStripDataSource
 

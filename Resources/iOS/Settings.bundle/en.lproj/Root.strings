@@ -15,6 +15,7 @@
 
 "SETTINGS_DARKTHEME" = "Theme";
 "SETTINGS_APPEARANCE_TITLE" = "Appearance";
+"SETTINGS_MINIMIZE_TAB_BAR" = "Minimize tab bar when scrolling";
 "SETTINGS_AUDIO_PREAMP_LEVEL" = "Default pre-amp level";
 "SETTINGS_TIME_STRETCH_AUDIO" = "Time-stretching audio";
 "SETTINGS_TIME_STRETCH_AUDIO_LONG" = "Speed up and slow down audio without changing the pitch (requires a fast device)";

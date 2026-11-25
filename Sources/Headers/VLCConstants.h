@@ -22,6 +22,7 @@
 #define kVLCSettingAppThemeDark 1
 #define kVLCSettingAppThemeSystem 2
 #define kVLCSettingAppThemeBlack @"blackTheme"
+#define kVLCSettingMinimizeTabBar @"minimizeTabBar"
 #define kVLCOptimizeItemNamesForDisplay @"MLDecrapifyTitles"
 #define kVLCSettingAbout @"about"
 #define kVLCPlayNextItemMode @"PlayNextItemMode"

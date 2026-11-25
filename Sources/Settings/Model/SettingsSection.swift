@@ -182,16 +182,26 @@ enum AppearanceOptions {
                 preferenceKey: kVLCSettingAppThemeBlack,
                 isEnabled: UserDefaults.standard.integer(forKey: kVLCSettingAppTheme) != kVLCSettingAppThemeBright)
     }
+    
+    static var minimizeTabBar: SettingsItem {
+        .toggle(title: "SETTINGS_MINIMIZE_TAB_BAR",
+                preferenceKey: kVLCSettingMinimizeTabBar)
+    }
 
     static func section() -> SettingsSection? {
         // visionOS uses a standard system appearance and doesn't have light/dark mode.
         #if os(visionOS)
         return nil
         #else
-        return .init(title: "SETTINGS_APPEARANCE_TITLE", items: [
+        var items = [
             appearance,
-            blackTheme,
-        ])
+            blackTheme
+        ]
+        if #available(iOS 26, *) {
+            items.append(minimizeTabBar)
+        }
+        
+        return .init(title: "SETTINGS_APPEARANCE_TITLE", items: items)
         #endif
     }
 }
