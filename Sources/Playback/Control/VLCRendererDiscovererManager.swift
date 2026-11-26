@@ -66,7 +66,28 @@ class VLCRendererDiscovererManager: NSObject {
             discoverer.stop()
         }
         discoverers.removeAll()
-        rendererItems.removeAll()
+        removeRendererItems(rendererItems)
+    }
+
+    private func removeRendererItems(_ items: [VLCRendererItem]) {
+        rendererItems.removeAll { items.contains($0) }
+        let playbackController = PlaybackService.sharedInstance()
+        if let currentRenderer = playbackController.renderer, items.contains(currentRenderer) {
+            playbackController.renderer = nil
+            delegate?.removedCurrentRendererItem?(currentRenderer)
+            for button in rendererButtons.allObjects {
+                button.isSelected = false
+            }
+        }
+        if getAllRenderers().isEmpty {
+            for button in rendererButtons.allObjects {
+                UIView.animate(withDuration: 0.1) {
+                    button.isHidden = true
+                }
+            }
+        }
+        updateRendererButtons()
+        NotificationCenter.default.post(name: .VLCRenderersDidChangeNotification, object: self)
     }
 
     // MARK: Renderer menu
@@ -166,27 +187,7 @@ extension VLCRendererDiscovererManager: VLCRendererDiscovererDelegate {
 
     func rendererDiscovererItemDeleted(_ rendererDiscoverer: VLCRendererDiscoverer, item: VLCRendererItem) {
         DispatchQueue.main.async {
-            self.rendererItems.removeAll { $0 == item }
-            let playbackController = PlaybackService.sharedInstance()
-            // Current renderer has been removed
-            if playbackController.renderer == item {
-                playbackController.renderer = nil
-                self.delegate?.removedCurrentRendererItem?(item)
-                // Reset buttons state
-                for button in self.rendererButtons.allObjects {
-                    button.isSelected = false
-                }
-            }
-            // No more renderers to show
-            if self.getAllRenderers().isEmpty {
-                for button in self.rendererButtons.allObjects {
-                    UIView.animate(withDuration: 0.1) {
-                        button.isHidden = true
-                    }
-                }
-            }
-            self.updateRendererButtons()
-            NotificationCenter.default.post(name: .VLCRenderersDidChangeNotification, object: self)
+            self.removeRendererItems([item])
         }
     }
 }
