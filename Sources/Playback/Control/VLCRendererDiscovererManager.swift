@@ -9,6 +9,8 @@
  * Refer to the COPYING file of the official project for license.
  *****************************************************************************/
 
+import Network
+
 extension Notification.Name {
     static let VLCRenderersDidChangeNotification = Notification.Name("VLCRenderersDidChangeNotification")
 }
@@ -20,7 +22,7 @@ extension Notification.Name {
 
 class VLCRendererDiscovererManager: NSObject {
     // Array of RendererDiscoverers(Chromecast, UPnP, ...)
-    @objc var discoverers: [VLCRendererDiscoverer] = [VLCRendererDiscoverer]()
+    private var discoverers: [VLCRendererDiscoverer] = [VLCRendererDiscoverer]()
 
     @objc weak var delegate: VLCRendererDiscovererManagerDelegate?
 
@@ -28,26 +30,50 @@ class VLCRendererDiscovererManager: NSObject {
 
     private var rendererItems = [VLCRendererItem]()
 
+    private let pathMonitor = NWPathMonitor()
+    private var localNetworkGateways: [NWEndpoint]?
+
     // Returns renderers of *all* discoverers
     @objc func getAllRenderers() -> [VLCRendererItem] {
         return rendererItems
     }
 
-    fileprivate func isDuplicateDiscoverer(with description: VLCRendererDiscovererDescription) -> Bool {
-        for discoverer in discoverers where discoverer.name == description.name {
-            return true
+    @objc func start() {
+        guard pathMonitor.queue == nil else {
+            return
         }
-        return false
+
+        pathMonitor.pathUpdateHandler = { [weak self] path in
+            self?.localNetworkPathChanged(path)
+        }
+        pathMonitor.start(queue: .main)
     }
 
-    @objc func start() {
+    private func localNetworkPathChanged(_ path: NWPath) {
+        let usesLocalNetwork = path.status == .satisfied
+            && (path.usesInterfaceType(.wifi) || path.usesInterfaceType(.wiredEthernet))
+        let gateways = usesLocalNetwork ? path.gateways : nil
+        guard gateways != localNetworkGateways else {
+            return
+        }
+
+        if localNetworkGateways != nil {
+            stopDiscoverers()
+        }
+        localNetworkGateways = gateways
+        if gateways != nil {
+            startDiscoverers()
+        }
+    }
+
+    private func startDiscoverers() {
         // Gather potential renderer discoverers
         guard let tmpDiscoverersDescription: [VLCRendererDiscovererDescription] = VLCRendererDiscoverer.list() else {
             APLog("VLCRendererDiscovererManager: Unable to retrieve list of VLCRendererDiscovererDescription")
             return
         }
 
-        for discovererDescription in tmpDiscoverersDescription where !isDuplicateDiscoverer(with: discovererDescription) {
+        for discovererDescription in tmpDiscoverersDescription {
             guard let rendererDiscoverer = VLCRendererDiscoverer(name: discovererDescription.name) else {
                 APLog("VLCRendererDiscovererManager: Unable to instanciate renderer discoverer with name: \(discovererDescription.name)")
                 continue
@@ -61,7 +87,7 @@ class VLCRendererDiscovererManager: NSObject {
         }
     }
 
-    @objc func stop() {
+    private func stopDiscoverers() {
         for discoverer in discoverers {
             discoverer.stop()
         }
@@ -174,6 +200,9 @@ class VLCRendererDiscovererManager: NSObject {
 extension VLCRendererDiscovererManager: VLCRendererDiscovererDelegate {
     func rendererDiscovererItemAdded(_ rendererDiscoverer: VLCRendererDiscoverer, item: VLCRendererItem) {
         DispatchQueue.main.async {
+            guard self.discoverers.contains(rendererDiscoverer) else {
+                return
+            }
             self.rendererItems.append(item)
             for button in self.rendererButtons.allObjects {
                 UIView.animate(withDuration: 0.1) {
@@ -187,6 +216,9 @@ extension VLCRendererDiscovererManager: VLCRendererDiscovererDelegate {
 
     func rendererDiscovererItemDeleted(_ rendererDiscoverer: VLCRendererDiscoverer, item: VLCRendererItem) {
         DispatchQueue.main.async {
+            guard self.discoverers.contains(rendererDiscoverer) else {
+                return
+            }
             self.removeRendererItems([item])
         }
     }
