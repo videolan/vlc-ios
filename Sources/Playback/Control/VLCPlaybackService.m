@@ -2602,7 +2602,8 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     [self setNeedsMediaListSave];
 
     [[NSNotificationCenter defaultCenter] postNotificationName:VLCPlaybackServiceMediaListDidChange object:self];
-    [_delegate reloadPlayQueue];
+    if ([self.delegate respondsToSelector:@selector(reloadPlayQueue)])
+        [self.delegate reloadPlayQueue];
 
     if (deleteCurrentMedia && _mediaList.count == 1) {
         _currentIndex = 0;
