@@ -144,7 +144,8 @@ class MediaViewController: VLCPagingViewController<VLCLabelCell> {
     }
 
     func scrollToTop() {
-        guard let collectionView = (viewControllers[currentIndex] as? UICollectionViewController)?.collectionView else {
+        guard isViewLoaded, viewControllers.indices.contains(currentIndex),
+              let collectionView = (viewControllers[currentIndex] as? UICollectionViewController)?.collectionView else {
             return
         }
         collectionView.setContentOffset(CGPoint(x: 0, y: -collectionView.adjustedContentInset.top), animated: true)
@@ -320,7 +321,7 @@ class MediaViewController: VLCPagingViewController<VLCLabelCell> {
 
     override func updateIndicator(for viewController: PagerTabStripViewController, fromIndex: Int, toIndex: Int, withProgressPercentage progressPercentage: CGFloat, indexWasChanged: Bool) {
         if indexWasChanged {
-            updateButtonsFor(viewControllers[toIndex])
+            updateButtonsFor(viewControllers[currentIndex])
         }
         super.updateIndicator(for: viewController, fromIndex: fromIndex, toIndex: toIndex, withProgressPercentage: progressPercentage, indexWasChanged: indexWasChanged)
     }
