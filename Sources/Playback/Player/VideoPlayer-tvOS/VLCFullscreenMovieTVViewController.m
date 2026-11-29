@@ -19,6 +19,189 @@
 #import "VLCMetaData.h"
 #import "VLCActivityManager.h"
 
+static NSString *VLCTextFileContentsFromData(NSData *data)
+{
+    NSArray<NSNumber *> *encodings = @[@(NSUTF8StringEncoding),
+                                        @(NSUTF16StringEncoding),
+                                        @(NSUTF32StringEncoding),
+                                        @(NSWindowsCP1252StringEncoding)];
+    for (NSNumber *encoding in encodings) {
+        NSString *contents = [[NSString alloc] initWithData:data encoding:encoding.unsignedIntegerValue];
+        if (contents) {
+            return contents;
+        }
+    }
+    return nil;
+}
+
+static void VLCPresentTextFileAlert(NSString *title, NSString *message, UIViewController *viewController)
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:title
+                                                                       message:message
+                                                                preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:NSLocalizedString(@"BUTTON_OK", nil)
+                                                  style:UIAlertActionStyleDefault
+                                                handler:nil]];
+        [viewController presentViewController:alert animated:YES completion:nil];
+    });
+}
+
+@class VLCTextFileReader;
+static NSMutableSet<VLCTextFileReader *> *VLCActiveTextFileReaders(void);
+
+@interface VLCTextFileReader : NSObject <VLCMediaPlayerDelegate>
+@property (nonatomic, strong) VLCMedia *media;
+@property (nonatomic, strong) VLCMediaPlayer *mediaPlayer;
+@property (nonatomic, weak) UIViewController *viewController;
+@property (nonatomic, copy) NSString *title;
+@property (nonatomic, copy) NSString *temporaryFilePath;
+@property (nonatomic) BOOL isFinishing;
+@property (nonatomic) BOOL didStartReading;
+- (instancetype)initWithURL:(NSURL *)url media:(VLCMedia *)media title:(NSString *)title viewController:(UIViewController *)viewController;
+- (void)start;
+@end
+
+@implementation VLCTextFileReader
+
+- (instancetype)initWithURL:(NSURL *)url media:(VLCMedia *)media title:(NSString *)title viewController:(UIViewController *)viewController
+{
+    self = [super init];
+    if (self) {
+        _media = media ?: [VLCMedia mediaWithURL:url];
+        _title = [title copy];
+        _viewController = viewController;
+        _temporaryFilePath = [NSTemporaryDirectory() stringByAppendingPathComponent:
+                              [[NSUUID UUID].UUIDString stringByAppendingPathExtension:@"txt"]];
+    }
+    return self;
+}
+
+- (void)start
+{
+    [_media addOptions:@{@"demuxdump-file" : _temporaryFilePath,
+                         @"demux" : @"demuxdump"}];
+    _mediaPlayer = [[VLCMediaPlayer alloc] init];
+    _mediaPlayer.delegate = self;
+    _mediaPlayer.media = _media;
+    [_mediaPlayer play];
+
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(60.0 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        if (!self.isFinishing) {
+            [self finishWithError:NSLocalizedString(@"Unable to read this text file.", nil)];
+        }
+    });
+}
+
+- (void)mediaPlayerStateChanged:(NSNotification *)notification
+{
+    switch (_mediaPlayer.state) {
+        case VLCMediaPlayerStatePlaying:
+            _didStartReading = YES;
+            break;
+        case VLCMediaPlayerStateError:
+            [self finishWithError:NSLocalizedString(@"Unable to read this text file.", nil)];
+            break;
+#if LIBVLC_VERSION_MAJOR == 3
+        case VLCMediaPlayerStateEnded:
+            [self finishReading];
+            break;
+#endif
+        case VLCMediaPlayerStateStopped:
+            if (_didStartReading || [[NSFileManager defaultManager] fileExistsAtPath:_temporaryFilePath]) {
+                [self finishReading];
+            }
+            break;
+        default:
+            break;
+    }
+}
+
+- (BOOL)beginFinishing
+{
+    @synchronized (self) {
+        if (_isFinishing) {
+            return NO;
+        }
+        _isFinishing = YES;
+        return YES;
+    }
+}
+
+- (void)finishReading
+{
+    if (![self beginFinishing]) {
+        return;
+    }
+
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+        NSError *error = nil;
+        NSData *data = [NSData dataWithContentsOfFile:self.temporaryFilePath
+                                              options:NSDataReadingMappedIfSafe
+                                                error:&error];
+        NSString *contents = data ? VLCTextFileContentsFromData(data) : nil;
+        if (!contents && !error) {
+            error = [NSError errorWithDomain:NSURLErrorDomain
+                                        code:NSURLErrorCannotDecodeContentData
+                                    userInfo:@{NSLocalizedDescriptionKey: NSLocalizedString(@"Unable to read this text file.", nil)}];
+        }
+
+        dispatch_async(dispatch_get_main_queue(), ^{
+            if (error) {
+                VLCPresentTextFileAlert(self.title, error.localizedDescription, self.viewController);
+            } else {
+                VLCPresentTextFileAlert(self.title, contents, self.viewController);
+            }
+            [self cleanup];
+        });
+    });
+}
+
+- (void)finishWithError:(NSString *)message
+{
+    if (![self beginFinishing]) {
+        return;
+    }
+
+    VLCPresentTextFileAlert(_title, message, _viewController);
+    [self cleanup];
+}
+
+- (void)cleanup
+{
+    _mediaPlayer.delegate = nil;
+    if (_mediaPlayer.state != VLCMediaPlayerStateStopped) {
+        [_mediaPlayer stop];
+    }
+    _mediaPlayer = nil;
+    _media = nil;
+    [[NSFileManager defaultManager] removeItemAtPath:_temporaryFilePath error:nil];
+    @synchronized ([VLCTextFileReader class]) {
+        [VLCActiveTextFileReaders() removeObject:self];
+    }
+}
+
+@end
+
+static NSMutableSet<VLCTextFileReader *> *VLCActiveTextFileReaders(void)
+{
+    static NSMutableSet<VLCTextFileReader *> *readers;
+    static dispatch_once_t onceToken;
+    dispatch_once(&onceToken, ^{
+        readers = [[NSMutableSet alloc] init];
+    });
+    return readers;
+}
+
+static void VLCReadTextFileWithMedia(NSURL *url, VLCMedia *media, NSString *title, UIViewController *viewController)
+{
+    VLCTextFileReader *reader = [[VLCTextFileReader alloc] initWithURL:url media:media title:title viewController:viewController];
+    @synchronized ([VLCTextFileReader class]) {
+        [VLCActiveTextFileReaders() addObject:reader];
+    }
+    [reader start];
+}
+
 typedef NS_ENUM(NSInteger, VLCPlayerScanState)
 {
     VLCPlayerScanStateNone,
@@ -58,6 +241,48 @@ typedef NS_ENUM(NSInteger, VLCPlayerScanState)
 + (instancetype)fullscreenMovieTVViewController
 {
     return [[self alloc] initWithNibName:nil bundle:nil];
+}
+
++ (void)presentTextFileAtURL:(NSURL *)url
+                       media:(VLCMedia *)media
+                       title:(NSString *)title
+          fromViewController:(UIViewController *)viewController
+{
+    if (!url) {
+        VLCPresentTextFileAlert(title, NSLocalizedString(@"Unable to open this text file.", nil), viewController);
+        return;
+    }
+
+    void (^finishLoading)(NSData *, NSError *) = ^(NSData *data, NSError *error) {
+        if (!data && !error) {
+            error = [NSError errorWithDomain:NSURLErrorDomain
+                                        code:NSURLErrorCannotDecodeContentData
+                                    userInfo:@{NSLocalizedDescriptionKey: NSLocalizedString(@"Unable to read this text file.", nil)}];
+        }
+        if (error) {
+            VLCPresentTextFileAlert(title, error.localizedDescription, viewController);
+            return;
+        }
+
+        NSString *contents = VLCTextFileContentsFromData(data);
+        if (!contents) {
+            VLCPresentTextFileAlert(title, NSLocalizedString(@"This text file uses an unsupported encoding.", nil), viewController);
+            return;
+        }
+
+        VLCPresentTextFileAlert(title, contents, viewController);
+    };
+
+    if (url.isFileURL) {
+        dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
+            NSError *error = nil;
+            NSData *data = [NSData dataWithContentsOfURL:url options:NSDataReadingMappedIfSafe error:&error];
+            finishLoading(data, error);
+        });
+        return;
+    }
+
+    VLCReadTextFileWithMedia(url, media, title, viewController);
 }
 
 - (void)viewDidLoad

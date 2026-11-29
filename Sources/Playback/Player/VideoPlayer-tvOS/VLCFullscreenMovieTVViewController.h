@@ -38,4 +38,9 @@
 
 + (instancetype) fullscreenMovieTVViewController;
 
++ (void)presentTextFileAtURL:(nullable NSURL *)url
+                       media:(nullable VLCMedia *)media
+                       title:(NSString *)title
+          fromViewController:(UIViewController *)viewController;
+
 @end

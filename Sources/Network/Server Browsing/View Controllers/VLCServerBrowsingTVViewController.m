@@ -18,6 +18,7 @@
 #import "GRKArrayDiff+UICollectionView.h"
 #import "VLCFavoriteService.h"
 #import "VLCAppCoordinator.h"
+#import "VLCFullscreenMovieTVViewController.h"
 
 @interface VLCServerBrowsingTVViewController ()
 {
@@ -229,6 +230,15 @@
         VLCServerBrowsingTVViewController *targetViewController = [[self.subdirectoryBrowserClass alloc] initWithServerBrowser:item.containerBrowser];
         [self showViewController:targetViewController sender:self];
     } else {
+        NSString *fileExtension = item.URL.pathExtension.length > 0 ? item.URL.pathExtension : item.name.pathExtension;
+        if ([fileExtension caseInsensitiveCompare:@"txt"] == NSOrderedSame) {
+            [VLCFullscreenMovieTVViewController presentTextFileAtURL:item.URL ?: item.media.url
+                                                               media:item.media
+                                                               title:item.name
+                                                  fromViewController:self];
+            return;
+        }
+
         if (singlePlayback) {
             [self.browsingController streamFileForItem:item];
         } else {
