@@ -1152,7 +1152,9 @@ class VideoPlayerViewController: PlayerViewController {
 
         updateScrubProgressBarPlacement()
 
-        if playbackService.isPlaying && playerController.isControlsHidden && overlayCardView == nil {
+        let sizeClassChanged = previousTraitCollection?.horizontalSizeClass != traitCollection.horizontalSizeClass
+            || previousTraitCollection?.verticalSizeClass != traitCollection.verticalSizeClass
+        if sizeClassChanged && playbackService.isPlaying && playerController.isControlsHidden && overlayCardView == nil {
             setControlsHidden(false, animated: true)
             resetIdleTimer()
         }
