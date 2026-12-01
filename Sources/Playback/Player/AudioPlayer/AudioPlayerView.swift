@@ -253,12 +253,19 @@ class AudioPlayerView: UIView, UIGestureRecognizerDelegate {
 
     private let navigationBarPadding: CGFloat = 10.0
 
+    private lazy var navigationBarMarginsGuide: UILayoutGuide = {
+        if #available(iOS 26.0, visionOS 26.0, *) {
+            return layoutGuide(for: .margins(cornerAdaptation: .horizontal))
+        }
+        return layoutMarginsGuide
+    }()
+
     private(set) lazy var navigationBarLayout = MediaNavigationBarLayout(
         navigationBar: navigationBarView,
         container: self,
-        leftAnchor: safeAreaLayoutGuide.leftAnchor,
-        rightAnchor: safeAreaLayoutGuide.rightAnchor,
-        horizontalInset: navigationBarPadding,
+        leftAnchor: navigationBarMarginsGuide.leftAnchor,
+        rightAnchor: navigationBarMarginsGuide.rightAnchor,
+        horizontalInset: 0,
         topPadding: navigationBarPadding)
 
     private lazy var thumbnailViewCenterYConstraint: NSLayoutConstraint = {
@@ -321,6 +328,7 @@ class AudioPlayerView: UIView, UIGestureRecognizerDelegate {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
+        preservesSuperviewLayoutMargins = true
         setupViews()
         setupLabels()
         NotificationCenter.default.addObserver(self, selector: #selector(themeDidChange),
