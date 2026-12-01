@@ -78,6 +78,7 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     VLCMediaPlayer *_backgroundDummyPlayer;
     VLCMediaPlayer *_mediaPlayer;
     VLCMediaListPlayer *_listPlayer;
+    NSArray *_listPlayerOptions;
     BOOL _shouldResumePlaying;
     BOOL _sessionWillRestart;
     VLCMedia *_openedMedia;
@@ -106,6 +107,8 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
 #if !TARGET_OS_WATCH
     VLCDialogProvider *_dialogProvider;
     VLCCustomDialogRendererHandler *_customDialogHandler;
+    VLCDialogProvider *_playerDialogProvider;
+    VLCCustomDialogRendererHandler *_playerDialogHandler;
 #else
     CustomSwiftUIDialogObjCBridge *_swiftUIDialogProvider;
 #endif
@@ -300,7 +303,50 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
                             initWithDialogProvider:_dialogProvider];
     _dialogProvider.customRenderer = _customDialogHandler;
 }
+
+- (void)setupPlayerDialogProviderIfNeeded
+{
+    /* a player created with custom options runs on its own libVLC instance,
+     * which needs its own dialog provider to show login or certificate prompts */
+    VLCLibrary *library = _mediaPlayer.libraryInstance;
+    if (_playerDialogProvider || !library || library == [VLCLibrary sharedLibrary]) {
+        return;
+    }
+    _playerDialogProvider = [[VLCDialogProvider alloc] initWithLibrary:library customUI:YES];
+    _playerDialogHandler = [[VLCCustomDialogRendererHandler alloc]
+                            initWithDialogProvider:_playerDialogProvider];
+    _playerDialogProvider.customRenderer = _playerDialogHandler;
+}
 #endif
+
+- (void)releaseListPlayer
+{
+    @try {
+        [_mediaPlayer removeObserver:self forKeyPath:@"time"];
+    }
+    @catch (NSException *exception) {
+        APLog(@"media player failed to remove time observer");
+    }
+    _mediaPlayer.delegate = nil;
+    _listPlayer.delegate = nil;
+
+    __block VLCMediaListPlayer *oldListPlayer = _listPlayer;
+    __block VLCMediaPlayer *oldMediaPlayer = _mediaPlayer;
+    _mediaPlayer = nil;
+    _listPlayer = nil;
+    _listPlayerOptions = nil;
+#if TARGET_OS_IOS
+    _mediaController = nil;
+#endif
+#if !TARGET_OS_WATCH
+    _playerDialogProvider = nil;
+    _playerDialogHandler = nil;
+#endif
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY, 0), ^{
+        oldListPlayer = nil;
+        oldMediaPlayer = nil;
+    });
+}
 
 - (void)startPlayback
 {
@@ -376,6 +422,18 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     if (!audioTimeStretch) {
         [libVLCOptions addObject:[NSString stringWithFormat:@"--no-%@", kVLCSettingStretchAudio]];
     }
+#if !TARGET_OS_WATCH
+    if (![[userDefaults objectForKey:kVLCSettingSubtitlesInBlackBars] boolValue]) {
+        [libVLCOptions addObject:[NSString stringWithFormat:@"--%@=0", kVLCSettingSubtitlesInBlackBars]];
+    }
+#endif
+
+    /* the options are only applied when the player is created, so recreate it
+     * if they changed since then, e.g. after a setting was toggled */
+    if (_listPlayer && ![_listPlayerOptions isEqualToArray:libVLCOptions]) {
+        APLog(@"libVLC options changed, recreating the list player");
+        [self releaseListPlayer];
+    }
 
     if (!_listPlayer) {
         NSUInteger optionCount = libVLCOptions.count;
@@ -387,7 +445,11 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
             _listPlayer = [[VLCMediaListPlayer alloc] initWithDrawable:self];
         }
         _mediaPlayer = _listPlayer.mediaPlayer;
+        _listPlayerOptions = [libVLCOptions copy];
         [_mediaPlayer addObserver:self forKeyPath:@"time" options:0 context:nil];
+#if !TARGET_OS_WATCH
+        [self setupPlayerDialogProviderIfNeeded];
+#endif
     } else {
         APLog(@"Reusing exising list player %@ with media player %@", _listPlayer, _mediaPlayer);
     }

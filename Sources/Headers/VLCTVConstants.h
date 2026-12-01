@@ -48,6 +48,8 @@
 #define kVLCSettingSubtitlesBoldFontDefaultValue @NO
 #define kVLCSettingSubtitlesFontColor @"quartztext-color"
 #define kVLCSettingSubtitlesFontColorDefaultValue @"16777215"
+#define kVLCSettingSubtitlesInBlackBars @"spu-fill"
+#define kVLCSettingSubtitlesInBlackBarsDefaultValue @YES
 #define kVLCSubtitlesCacheFolderName @"cached-subtitles"
 #define kVLCSettingTextEncoding @"subsdec-encoding"
 #define kVLCSettingTextEncodingDefaultValue @"Windows-1252"

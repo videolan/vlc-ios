@@ -602,6 +602,12 @@ enum SubtitlesOptions {
                 preferenceKey: kVLCSettingSubtitlesBoldFont)
     }
 
+    static var showInBlackBars: SettingsItem {
+        .toggle(title: "SETTINGS_SUBTITLES_IN_BLACK_BARS",
+                subtitle: "SETTINGS_SUBTITLES_IN_BLACK_BARS_LONG",
+                preferenceKey: kVLCSettingSubtitlesInBlackBars)
+    }
+
     static var fontColor: SettingsItem {
         let k = kVLCSettingSubtitlesFontColor
         return .init(title: "SETTINGS_SUBTITLES_FONTCOLOR",
@@ -623,6 +629,7 @@ enum SubtitlesOptions {
             relativeFontSize,
             useBoldFont,
             fontColor,
+            showInBlackBars,
             textEncoding,
         ])
     }
