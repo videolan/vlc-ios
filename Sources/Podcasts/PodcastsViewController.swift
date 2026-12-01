@@ -159,7 +159,7 @@ class PodcastsViewController: UIViewController {
 
     private func setupNavigationBarButtons() {
         let addButton = UIBarButtonItem(image: UIImage(systemName: "plus"), menu: addActions().menu())
-        addButton.accessibilityLabel = NSLocalizedString("PODCAST_SUBSCRIBE", comment: "")
+        addButton.title = NSLocalizedString("PODCAST_SUBSCRIBE", comment: "")
         addButton.accessibilityIdentifier = VLCAccessibilityIdentifier.podcastAdd
         var rightBarButtonItems = [addButton]
 
