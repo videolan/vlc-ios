@@ -286,6 +286,9 @@
 		7D02C5A52A84F0830046DC5E /* VLCMLMedia+Podcast.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D02C5A42A84F0830046DC5E /* VLCMLMedia+Podcast.m */; };
 		7D04E1CC2AB0B5FB003AD39F /* VLCDonationViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D04E1CA2AB0B5FB003AD39F /* VLCDonationViewController.m */; };
 		7D04E1CD2AB0B5FB003AD39F /* VLCDonationViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 7D04E1CB2AB0B5FB003AD39F /* VLCDonationViewController.xib */; };
+		7D05259E30C0695000EE674F /* SeasonalTheming.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D05259D30C0695000EE674F /* SeasonalTheming.swift */; };
+		7D0525A030C0695000EE674F /* SeasonalTheming.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D05259D30C0695000EE674F /* SeasonalTheming.swift */; };
+		7D0525A130C0695000EE674F /* SeasonalTheming.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D05259D30C0695000EE674F /* SeasonalTheming.swift */; };
 		7D0906003006811D0092F985 /* AudioEntities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0905FE3006811D0092F985 /* AudioEntities.swift */; };
 		7D0906013006811D0092F985 /* AppShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0905FD3006811D0092F985 /* AppShortcuts.swift */; };
 		7D0906023006811D0092F985 /* AudioIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D0905FF3006811D0092F985 /* AudioIntents.swift */; };
@@ -2050,6 +2053,7 @@
 		7D04E1C92AB0B5FB003AD39F /* VLCDonationViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = VLCDonationViewController.h; sourceTree = "<group>"; };
 		7D04E1CA2AB0B5FB003AD39F /* VLCDonationViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = VLCDonationViewController.m; sourceTree = "<group>"; };
 		7D04E1CB2AB0B5FB003AD39F /* VLCDonationViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = VLCDonationViewController.xib; sourceTree = "<group>"; };
+		7D05259D30C0695000EE674F /* SeasonalTheming.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonalTheming.swift; sourceTree = "<group>"; };
 		7D0905FD3006811D0092F985 /* AppShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShortcuts.swift; sourceTree = "<group>"; };
 		7D0905FE3006811D0092F985 /* AudioEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEntities.swift; sourceTree = "<group>"; };
 		7D0905FF3006811D0092F985 /* AudioIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioIntents.swift; sourceTree = "<group>"; };
@@ -3573,6 +3577,7 @@
 				DD3EAC031BE153B4003668DA /* VLCNetworkImageView.m */,
 				413EC98A201B4F2B00BF412F /* PresentationTheme.swift */,
 				FEC04E0000000000000000F1 /* PulsingConeView.swift */,
+				7D05259D30C0695000EE674F /* SeasonalTheming.swift */,
 				7D0C20A328C8A6CE00CCFFEF /* Progress Indicators */,
 				7D9CB9DA1A4C55EF00BB74B4 /* VLCPlaybackNavigationController.h */,
 				7D9CB9DB1A4C55EF00BB74B4 /* VLCPlaybackNavigationController.m */,
@@ -6361,6 +6366,7 @@
 				7DC27E90305681EE00D33BEE /* AppMenuBarButtonItem.swift in Sources */,
 				7DC27E91305681EE00D33BEE /* AutoRepeatButton.swift in Sources */,
 				E049E89E2DF8C166004F4299 /* ParentalControlCoordinator.swift in Sources */,
+				7D05259E30C0695000EE674F /* SeasonalTheming.swift in Sources */,
 				7D50C6562BBD20DF00B9F1A0 /* QueueViewController.swift in Sources */,
 				7D9819482FC8B4E90017248D /* VideoPreviewController.swift in Sources */,
 				7D4BE514301A4F7C00277F3E /* VLCAddTile.m in Sources */,
@@ -6806,6 +6812,7 @@
 				0F007EB12C2B46440042A95F /* VLCMLMedia+isWatched.m in Sources */,
 				7DD3235A30013CA200C9A583 /* VLCCarPlayFoldersController.m in Sources */,
 				D9B421732B14AB1C000F7318 /* ABRepeatView.swift in Sources */,
+				7D0525A030C0695000EE674F /* SeasonalTheming.swift in Sources */,
 				597B403F2625E85000C0D81E /* SliderInfoView.swift in Sources */,
 				7D9BF3112991947400B68FEC /* VLCMLMedia+App.m in Sources */,
 				7DD71F9C28FB425A00327ACE /* VLCCarPlaySceneDelegate.m in Sources */,
@@ -7034,6 +7041,7 @@
 				32269BA02FEE347B00C80FFF /* MoveToRootHeader.swift in Sources */,
 				7DA514922EF82B63000C9995 /* VLCPCloudViewController.swift in Sources */,
 				7D1E8F30300E7FC20014A118 /* VLCRadioCountry.m in Sources */,
+				7D0525A130C0695000EE674F /* SeasonalTheming.swift in Sources */,
 				7D1E8F32300E7FC20014A118 /* VLCRadioCountryListViewController.m in Sources */,
 				7DA514932EF82B63000C9995 /* VLCLocalNetworkServiceBrowserNetService.m in Sources */,
 				7D899D292FF2948400B5C8E6 /* TrackSelectorCell.swift in Sources */,

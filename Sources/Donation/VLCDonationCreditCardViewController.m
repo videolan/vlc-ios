@@ -2,7 +2,7 @@
  * VLCDonationCreditCardViewController.m
  * VLC for iOS
  *****************************************************************************
- * Copyright (c) 2023-2024 VideoLAN. All rights reserved.
+ * Copyright (c) 2023-2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Authors: Felix Paul Kühne <fkuehne # videolan.org>
@@ -132,11 +132,7 @@ UITextContentType const UITextContentTypeCreditCardSecurityCode = @"UITextConten
     _cvvField.textColor = colors.cellTextColor;
     _expiryDateSeparatorLabel.textColor = colors.cellTextColor;
 
-    if (colors.isDark) {
-        _iconView.image = [UIImage imageNamed:@"VLCCone26-dark-512x512"];
-    } else {
-        _iconView.image = [UIImage imageNamed:@"VLCCone26-512x512"];
-    }
+    _iconView.image = [UIImage imageNamed:[VLCSeasonalTheming coneImageNameForDarkTheme:colors.isDark]];
 }
 
 - (void)hideInputElements:(BOOL)bValue

@@ -2,7 +2,7 @@
  * PasscodeLockController.swift
  * VLC for iOS
  *****************************************************************************
- * Copyright (c) 2020 VideoLAN. All rights reserved.
+ * Copyright (c) 2020-2026 VideoLAN. All rights reserved.
  *
  * Authors: Swapnanil Dhol <swapnanildhol # gmail.com>
  *          Carola Nitz <caro # videolan.org>
@@ -332,7 +332,7 @@ class PasscodeLockController: UIViewController {
 
     @objc private func setupTheme() {
         view.backgroundColor = PresentationTheme.current.colors.background
-        coneView.image = UIImage(named: PresentationTheme.current.colors.isDark ? "VLCCone26-dark-512x512" : "VLCCone26-512x512")
+        coneView.image = UIImage(named: SeasonalTheming.coneImageName(forDarkTheme: PresentationTheme.current.colors.isDark))
         messageLabel.textColor = PresentationTheme.current.colors.cellTextColor
         setNavBarAppearance()
     }

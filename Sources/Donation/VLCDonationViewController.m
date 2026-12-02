@@ -212,11 +212,7 @@ typedef void (^CompletionHandler)(PKPaymentAuthorizationResult *);
     [_monthlyUpdateButton setTitleColor:whiteColor forState:UIControlStateNormal];
     self.activityIndicatorView.color = colors.orangeUI;
 
-    if (colors.isDark) {
-        _iconView.image = [UIImage imageNamed:@"VLCCone26-dark-512x512"];
-    } else {
-        _iconView.image = [UIImage imageNamed:@"VLCCone26-512x512"];
-    }
+    _iconView.image = [UIImage imageNamed:[VLCSeasonalTheming coneImageNameForDarkTheme:colors.isDark]];
 }
 
 - (void)adjustForKeyboard:(NSNotification *)aNotification

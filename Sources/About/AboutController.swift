@@ -2,7 +2,7 @@
  * AboutController.swift
  * VLC for iOS
  *****************************************************************************
- * Copyright (c) 2013-2023 VideoLAN. All rights reserved.
+ * Copyright (c) 2013-2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Authors: Swapnanil Dhol <swapnanildhol # gmail.com>
@@ -108,12 +108,7 @@ class AboutController: UIViewController, MFMailComposeViewControllerDelegate, UI
             return
         }
 
-        var vlcIconImageSource: String
-        if colors.isDark {
-            vlcIconImageSource = "VLCCone26-dark-512x512.png"
-        } else {
-            vlcIconImageSource = "VLCCone26-512x512.png"
-        }
+        let vlcIconImageSource = SeasonalTheming.coneImageName(forDarkTheme: colors.isDark) + ".png"
         let version = String(format: NSLocalizedString("VERSION_FORMAT", comment: ""),
                              bundleShortVersionString)
         let versionBuildNumberAndCodeName = version.appendingFormat(" (%@)", bundleVersion)
