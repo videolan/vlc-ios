@@ -64,12 +64,9 @@ static CGFloat const kVLCOnAirRailSpacing = 12.0;
     if (self) {
         self.title = NSLocalizedString(@"ONAIR", nil);
 
-        UIImage *tabImage = [UIImage systemImageNamed:@"dot.radiowaves.right"];
-        UIImage *greyTabImage = [tabImage imageWithTintColor:PresentationTheme.current.colors.tabBarIconColor
-                                               renderingMode:UIImageRenderingModeAlwaysOriginal];
         self.tabBarItem = [[UITabBarItem alloc] initWithTitle:NSLocalizedString(@"ONAIR", nil)
-                                                        image:greyTabImage
-                                                selectedImage:tabImage];
+                                                        image:[UIImage imageNamed:@"OnAir"]
+                                                selectedImage:[UIImage imageNamed:@"OnAir"]];
         self.tabBarItem.accessibilityIdentifier = VLCAccessibilityIdentifier.onAir;
 
         _radioFavorites = @[];
