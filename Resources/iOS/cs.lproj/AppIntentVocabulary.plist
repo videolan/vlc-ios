@@ -9,7 +9,7 @@
         <string>INSearchForMediaIntent</string>
         <key>IntentExamples</key>
         <array>
-          <string>Hledat Jacques Brel ve VLC</string>
+          <string>Hledat Jacquese Brela ve VLC</string>
         </array>
       </dict>
       <dict>
@@ -17,7 +17,7 @@
         <string>INAddMediaIntent</string>
         <key>IntentExamples</key>
         <array>
-          <string>Přidat médium do VLC</string>
+          <string>Přidat média do VLC</string>
         </array>
       </dict>
     </array>
