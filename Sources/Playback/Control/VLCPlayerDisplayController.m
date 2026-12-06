@@ -196,8 +196,9 @@ static NSString *const VLCPlayerDisplayControllerDisplayModeKey = @"VLCPlayerDis
 
     switch (self.displayMode) {
         case VLCPlayerDisplayControllerDisplayModeFullscreen:
-            if ((media.type == VLCMLMediaTypeAudio || _playbackController.playAsAudio || expectsAudioOnlyContent) &&
-                _playbackController.numberOfVideoTracks == 0) {
+            if (_playbackController.playAsAudio ||
+                ((media.type == VLCMLMediaTypeAudio || expectsAudioOnlyContent) &&
+                 _playbackController.numberOfVideoTracks == 0)) {
                 [self _presentAudioPlayerViewIfNeeded];
             } else {
                 [self _presentFullscreenPlaybackViewIfNeeded];
