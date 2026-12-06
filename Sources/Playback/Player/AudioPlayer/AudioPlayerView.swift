@@ -771,6 +771,7 @@ class AudioPlayerView: UIView, UIGestureRecognizerDelegate {
 
     private func setupBackgroundView() {
         backgroundView.translatesAutoresizingMaskIntoConstraints = false
+        backgroundView.clipsToBounds = true
 
         addSubview(backgroundView)
         NSLayoutConstraint.activate([
