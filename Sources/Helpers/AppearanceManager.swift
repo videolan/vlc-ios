@@ -2,7 +2,7 @@
  * AppearanceManager.swift
  * VLC for iOS
  *****************************************************************************
- * Copyright (c) 2018 VideoLAN. All rights reserved.
+ * Copyright (c) 2018-2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Authors: Carola Nitz <nitz.carola # gmail.com>
@@ -53,6 +53,8 @@ class AppearanceManager: NSObject {
 
         UIPageControl.appearance().pageIndicatorTintColor = .lightGray
         UIPageControl.appearance().currentPageIndicatorTintColor = theme.colors.orangeUI
+
+        UIRefreshControl.appearance().tintColor = theme.colors.orangeUI
 #endif
     }
 

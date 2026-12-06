@@ -64,7 +64,6 @@ typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
     [notificationCenter addObserver:self selector:@selector(updateForSizing) name:UIContentSizeCategoryDidChangeNotification object:nil];
 
     _refreshControl = [[UIRefreshControl alloc] init];
-    _refreshControl.tintColor = colors.orangeUI;
     [_refreshControl addTarget:self action:@selector(handleRefresh) forControlEvents:UIControlEventValueChanged];
 
     self.navigationItem.titleView.contentMode = UIViewContentModeScaleAspectFit;

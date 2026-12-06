@@ -2,7 +2,7 @@
  * VLCNetworkServerBrowserViewController.m
  * VLC for iOS
  *****************************************************************************
- * Copyright (c) 2013-2017 VideoLAN. All rights reserved.
+ * Copyright (c) 2013-2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Authors: Felix Paul Kühne <fkuehne # videolan.org>
@@ -65,7 +65,6 @@
     [super viewDidLoad];
 
     _refreshControl = [[UIRefreshControl alloc] init];
-    _refreshControl.tintColor = PresentationTheme.current.colors.orangeUI;
     [_refreshControl addTarget:self action:@selector(handleRefresh) forControlEvents:UIControlEventValueChanged];
     self.tableView.refreshControl = _refreshControl;
 
