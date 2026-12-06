@@ -1560,7 +1560,6 @@
 		D97244F52F1558E700473C4B /* MLWidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = D99303672BE3B3770035E6FF /* MLWidgetBridge.swift */; };
 		D97244F62F15597A00473C4B /* MLWidgetBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = D99303672BE3B3770035E6FF /* MLWidgetBridge.swift */; };
 		D97244F82F155D7E00473C4B /* MediaLibraryWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D976F08A2BDFA436000B737E /* MediaLibraryWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		D97244FE2F155D9900473C4B /* MediaLibraryWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D976F08A2BDFA436000B737E /* MediaLibraryWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D976F08C2BDFA436000B737E /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D976F08B2BDFA436000B737E /* WidgetKit.framework */; settings = {ATTRIBUTES = (Required, ); }; };
 		D976F08E2BDFA436000B737E /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D976F08D2BDFA436000B737E /* SwiftUI.framework */; settings = {ATTRIBUTES = (Required, ); }; };
 		D976F0912BDFA436000B737E /* MediaLibraryWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = D976F0902BDFA436000B737E /* MediaLibraryWidgetBundle.swift */; };
@@ -1721,20 +1720,6 @@
 			remoteGlobalIDString = D976F0892BDFA436000B737E;
 			remoteInfo = MediaLibraryWidgetExtension;
 		};
-		D97244FF2F155D9900473C4B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 7D94FCD316DE7D1000F2623B /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = D976F0892BDFA436000B737E;
-			remoteInfo = MediaLibraryWidgetExtension;
-		};
-		D976F0A32BDFA4E7000B737E /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 7D94FCD316DE7D1000F2623B /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = D976F0892BDFA436000B737E;
-			remoteInfo = MediaLibraryWidgetExtension;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -1789,7 +1774,6 @@
 			dstSubfolderSpec = 13;
 			files = (
 				7DCFE67F3017FE7500803FD0 /* VLC-ShareExtension.appex in Embed Foundation Extensions */,
-				D97244FE2F155D9900473C4B /* MediaLibraryWidgetExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -5262,8 +5246,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				D976F0A42BDFA4E7000B737E /* PBXTargetDependency */,
-				D97245002F155D9900473C4B /* PBXTargetDependency */,
 				7DCFE67E3017FE7500803FD0 /* PBXTargetDependency */,
 			);
 			name = "VLC-iOS-no-watch";
@@ -7461,16 +7443,6 @@
 			isa = PBXTargetDependency;
 			target = D976F0892BDFA436000B737E /* MediaLibraryWidgetExtension */;
 			targetProxy = D97244FC2F155D8B00473C4B /* PBXContainerItemProxy */;
-		};
-		D97245002F155D9900473C4B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = D976F0892BDFA436000B737E /* MediaLibraryWidgetExtension */;
-			targetProxy = D97244FF2F155D9900473C4B /* PBXContainerItemProxy */;
-		};
-		D976F0A42BDFA4E7000B737E /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = D976F0892BDFA436000B737E /* MediaLibraryWidgetExtension */;
-			targetProxy = D976F0A32BDFA4E7000B737E /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
