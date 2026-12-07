@@ -276,7 +276,7 @@ extension AddToCollectionViewController: UICollectionViewDelegate {
             return
         }
 
-        guard indexPath.row <= mlCollection.count else {
+        guard indexPath.row < mlCollection.count else {
             assertionFailure("AddToPlaylistViewController: didSelectItemAt: IndexPath out of range.")
             return
         }
