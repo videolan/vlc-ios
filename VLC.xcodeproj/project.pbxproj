@@ -76,9 +76,6 @@
 		321B3B5A2FB6C92C007E4E8A /* UserInfoTransfersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 321B3B592FB6C92C007E4E8A /* UserInfoTransfersView.swift */; };
 		321B3B5B2FB6CCD7007E4E8A /* TestDataProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 321B3B4F2FB6B8F9007E4E8A /* TestDataProvider.swift */; };
 		321B3B5D2FB6CEE0007E4E8A /* TimedColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 321B3B4C2FB6B8D0007E4E8A /* TimedColor.swift */; };
-		32269BA02FEE347B00C80FFF /* MoveToRootHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32269B9F2FEE347B00C80FFF /* MoveToRootHeader.swift */; };
-		32269BA12FEE347B00C80FFF /* MoveToRootHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32269B9F2FEE347B00C80FFF /* MoveToRootHeader.swift */; };
-		32269BA22FEE347B00C80FFF /* MoveToRootHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32269B9F2FEE347B00C80FFF /* MoveToRootHeader.swift */; };
 		322A104A2F6C69EE005EC9F0 /* GameControllerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32B2A2352F65E17300D5EFBC /* GameControllerManager.swift */; };
 		324ACA732FFF25C70002F804 /* MLSyncManagerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 324ACA722FFF25C70002F804 /* MLSyncManagerProtocol.swift */; };
 		324ACA742FFF25C80002F804 /* MLSyncManagerProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 324ACA722FFF25C70002F804 /* MLSyncManagerProtocol.swift */; };
@@ -1833,7 +1830,6 @@
 		321B3B542FB6BCFB007E4E8A /* SessionTransfer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTransfer.swift; sourceTree = "<group>"; };
 		321B3B572FB6C916007E4E8A /* FileTransfersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileTransfersView.swift; sourceTree = "<group>"; };
 		321B3B592FB6C92C007E4E8A /* UserInfoTransfersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserInfoTransfersView.swift; sourceTree = "<group>"; };
-		32269B9F2FEE347B00C80FFF /* MoveToRootHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoveToRootHeader.swift; sourceTree = "<group>"; };
 		323B00FA2FC940590049CE0E /* VLCWatchMLMedia.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VLCWatchMLMedia.swift; sourceTree = "<group>"; };
 		324ACA722FFF25C70002F804 /* MLSyncManagerProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLSyncManagerProtocol.swift; sourceTree = "<group>"; };
 		3278C8C42FB7A230008581AA /* WatchLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchLogger.swift; sourceTree = "<group>"; };
@@ -3713,7 +3709,6 @@
 		7D0C20B828CA0B2A00CCFFEF /* Editing */ = {
 			isa = PBXGroup;
 			children = (
-				32269B9F2FEE347B00C80FFF /* MoveToRootHeader.swift */,
 				8D2AD4D9227AEE8E00393833 /* AddToCollectionView.xib */,
 				8D2AD4D722786F4000393833 /* AddToCollectionViewController.swift */,
 				6D4756B023607D49005F670E /* EditActions.swift */,
@@ -6309,7 +6304,6 @@
 				7D6972B3304AA15100B8261B /* VLCURLAuthenticationHandler.m in Sources */,
 				7D50C6352BBD20DF00B9F1A0 /* VLCMarqueeLabel.swift in Sources */,
 				7DC27E9F305686B200D33BEE /* PlaybackDelayView.swift in Sources */,
-				32269BA12FEE347B00C80FFF /* MoveToRootHeader.swift in Sources */,
 				7D50C6362BBD20DF00B9F1A0 /* VLCDonationCreditCardViewController.m in Sources */,
 				7D50C6372BBD20DF00B9F1A0 /* VLCOpenSubtitlesDownloader.m in Sources */,
 				7D50C6382BBD20DF00B9F1A0 /* UIImage+TintColor.swift in Sources */,
@@ -6748,7 +6742,6 @@
 				8D9F1F9F24938B680074BDBB /* VideoPlayerViewController.swift in Sources */,
 				7DAEFFC42D62445800C9D114 /* UIScreen+Brightness.swift in Sources */,
 				7DB40A9D28C77B8900EDACA0 /* VLCHTTPFileDownloader.m in Sources */,
-				32269BA22FEE347B00C80FFF /* MoveToRootHeader.swift in Sources */,
 				7D3784C0183A9938009EE944 /* VLCLinearProgressIndicator.m in Sources */,
 				41CD695D1A29D72600E60BCE /* VLCBoxTableViewController.m in Sources */,
 				7D50F92630112C9800005A38 /* VLCRadioFavoriteMenu.m in Sources */,
@@ -7033,7 +7026,6 @@
 				7D69050F30A36B2E00D1B543 /* UINavigationController+CollectionCategory.swift in Sources */,
 				7DA514912EF82B63000C9995 /* VLCSubscription.m in Sources */,
 				7D926C0F2F7691A9005FAF2B /* GameControllerManager.swift in Sources */,
-				32269BA02FEE347B00C80FFF /* MoveToRootHeader.swift in Sources */,
 				7DA514922EF82B63000C9995 /* VLCPCloudViewController.swift in Sources */,
 				7D1E8F30300E7FC20014A118 /* VLCRadioCountry.m in Sources */,
 				7D0525A130C0695000EE674F /* SeasonalTheming.swift in Sources */,
