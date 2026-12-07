@@ -51,6 +51,12 @@ extension EditActions {
         addToCollectionViewController.mlCollection = collection
         addToCollectionViewController.updateInterface(for: type)
         let navigationController = UINavigationController(rootViewController: addToCollectionViewController)
+#if !os(visionOS)
+        if let sheet = navigationController.sheetPresentationController {
+            sheet.detents = [.medium(), .large()]
+            sheet.prefersGrabberVisible = true
+        }
+#endif
         rootViewController.present(navigationController, animated: true, completion: nil)
     }
 

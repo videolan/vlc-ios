@@ -45,7 +45,6 @@ class AddToCollectionViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         navigationController?.navigationBar.prefersLargeTitles = false
-        navigationController?.navigationBar.isTranslucent = false
         collectionView.reloadData()
     }
 
@@ -172,11 +171,11 @@ private extension AddToCollectionViewController {
     }
 
     private func setupNavigationBar() {
-        navigationItem.leftBarButtonItem = UIBarButtonItem(title: NSLocalizedString("BUTTON_CANCEL",
-                                                                                    comment: ""),
-                                                           style: .done,
-                                                           target: self,
-                                                           action: #selector(dismissView))
+        let closeButton = UIBarButtonItem(barButtonSystemItem: .close,
+                                          target: self,
+                                          action: #selector(dismissView))
+        closeButton.tintColor = PresentationTheme.current.colors.orangeUI
+        navigationItem.leftBarButtonItem = closeButton
     }
 
     private func setupNewCollectionButton(for type: MediaCollectionModel.Type) {
