@@ -14,6 +14,7 @@
 #if TARGET_OS_IOS
 #import "VLCFirstStepsiTunesSyncViewController.h"
 #import "VLCFirstStepsPhotosViewController.h"
+#import "VLCFirstStepsExternalFolderViewController.h"
 #import "VLCFirstStepsCloudViewController.h"
 #endif
 #import "VLCFirstStepsDonateViewController.h"
@@ -291,6 +292,7 @@
 #if TARGET_OS_IOS
         [VLCFirstStepsiTunesSyncViewController class],
         [VLCFirstStepsPhotosViewController class],
+        [VLCFirstStepsExternalFolderViewController class],
         [VLCFirstStepsCloudViewController class],
 #endif
         [VLCFirstStepsWifiSharingViewController class],

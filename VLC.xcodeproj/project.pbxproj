@@ -900,6 +900,7 @@
 		7D9289751877459B009108FD /* VLCFirstStepsWifiSharingViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D9289731877459B009108FD /* VLCFirstStepsWifiSharingViewController.m */; };
 		7D92897A1877467E009108FD /* VLCFirstStepsCloudViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D9289781877467E009108FD /* VLCFirstStepsCloudViewController.m */; };
 		7DF1A0032F00000000C0FFEE /* VLCFirstStepsPhotosViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7DF1A0022F00000000C0FFEE /* VLCFirstStepsPhotosViewController.m */; };
+		7DF1A0072F00000000C0FFEE /* VLCFirstStepsExternalFolderViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7DF1A0062F00000000C0FFEE /* VLCFirstStepsExternalFolderViewController.m */; };
 		7D93B75B2D60EE6000F952DE /* UIViewController+findViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F856A202C24BF0E005806FE /* UIViewController+findViewController.swift */; };
 		7D93B75C2D60EE7700F952DE /* VerticalSliderControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44D57DD42D320055009D80AA /* VerticalSliderControl.swift */; };
 		7D93B75D2D60EE9800F952DE /* PasscodeField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F998BB52C230BD500BCBAF8 /* PasscodeField.swift */; };
@@ -950,6 +951,7 @@
 		7DA514532EF82B63000C9995 /* LongPressPlaybackSpeedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F47AB942C1C42FF004B630F /* LongPressPlaybackSpeedView.swift */; };
 		7DA514552EF82B63000C9995 /* VLCFirstStepsCloudViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D9289781877467E009108FD /* VLCFirstStepsCloudViewController.m */; };
 		7DF1A0042F00000000C0FFEE /* VLCFirstStepsPhotosViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7DF1A0022F00000000C0FFEE /* VLCFirstStepsPhotosViewController.m */; };
+		7DF1A0082F00000000C0FFEE /* VLCFirstStepsExternalFolderViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7DF1A0062F00000000C0FFEE /* VLCFirstStepsExternalFolderViewController.m */; };
 		7DA514562EF82B63000C9995 /* VerticalSliderControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44D57DD42D320055009D80AA /* VerticalSliderControl.swift */; };
 		7DA514572EF82B63000C9995 /* VLCLocalNetworkServiceVLCMedia.m in Sources */ = {isa = PBXBuildFile; fileRef = DD3EFEFF1BDEBCE500B68579 /* VLCLocalNetworkServiceVLCMedia.m */; };
 		7DA514582EF82B63000C9995 /* VLCLocalServerDiscoveryController.m in Sources */ = {isa = PBXBuildFile; fileRef = DD3EFF2B1BDEBCE500B68579 /* VLCLocalServerDiscoveryController.m */; };
@@ -2391,6 +2393,8 @@
 		7D9289781877467E009108FD /* VLCFirstStepsCloudViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = VLCFirstStepsCloudViewController.m; path = Sources/Onboarding/VLCFirstStepsCloudViewController.m; sourceTree = SOURCE_ROOT; };
 		7DF1A0012F00000000C0FFEE /* VLCFirstStepsPhotosViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VLCFirstStepsPhotosViewController.h; path = Sources/Onboarding/VLCFirstStepsPhotosViewController.h; sourceTree = SOURCE_ROOT; };
 		7DF1A0022F00000000C0FFEE /* VLCFirstStepsPhotosViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = VLCFirstStepsPhotosViewController.m; path = Sources/Onboarding/VLCFirstStepsPhotosViewController.m; sourceTree = SOURCE_ROOT; };
+		7DF1A0052F00000000C0FFEE /* VLCFirstStepsExternalFolderViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VLCFirstStepsExternalFolderViewController.h; path = Sources/Onboarding/VLCFirstStepsExternalFolderViewController.h; sourceTree = SOURCE_ROOT; };
+		7DF1A0062F00000000C0FFEE /* VLCFirstStepsExternalFolderViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = VLCFirstStepsExternalFolderViewController.m; path = Sources/Onboarding/VLCFirstStepsExternalFolderViewController.m; sourceTree = SOURCE_ROOT; };
 		7D9416003008E42500C6171B /* VideoEntities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoEntities.swift; sourceTree = "<group>"; };
 		7D9416043008E88200C6171B /* VideoIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoIntents.swift; sourceTree = "<group>"; };
 		7D94DDC31BF76A26002DE657 /* nb */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; lineEnding = 0; name = nb; path = nb.lproj/Localizable.strings; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.simpleColoring; };
@@ -3543,6 +3547,8 @@
 				7D63C18E18774B1700BD5256 /* VLCFirstStepsiTunesSyncViewController.m */,
 				7DF1A0012F00000000C0FFEE /* VLCFirstStepsPhotosViewController.h */,
 				7DF1A0022F00000000C0FFEE /* VLCFirstStepsPhotosViewController.m */,
+				7DF1A0052F00000000C0FFEE /* VLCFirstStepsExternalFolderViewController.h */,
+				7DF1A0062F00000000C0FFEE /* VLCFirstStepsExternalFolderViewController.m */,
 				7D9289721877459B009108FD /* VLCFirstStepsWifiSharingViewController.h */,
 				7D9289731877459B009108FD /* VLCFirstStepsWifiSharingViewController.m */,
 				7D9289771877467E009108FD /* VLCFirstStepsCloudViewController.h */,
@@ -6562,6 +6568,7 @@
 				0F47AB962C1C42FF004B630F /* LongPressPlaybackSpeedView.swift in Sources */,
 				7D92897A1877467E009108FD /* VLCFirstStepsCloudViewController.m in Sources */,
 				7DF1A0032F00000000C0FFEE /* VLCFirstStepsPhotosViewController.m in Sources */,
+				7DF1A0072F00000000C0FFEE /* VLCFirstStepsExternalFolderViewController.m in Sources */,
 				324BD7332FDB8BEA0037F446 /* (null) in Sources */,
 				44D57DD52D320074009D80AA /* VerticalSliderControl.swift in Sources */,
 				DD3EFF391BDEBCE500B68579 /* VLCLocalNetworkServiceVLCMedia.m in Sources */,
@@ -6949,6 +6956,7 @@
 				7DD57AEE3029F286001D54CF /* VLCArtworkCacher.m in Sources */,
 				7DA514552EF82B63000C9995 /* VLCFirstStepsCloudViewController.m in Sources */,
 				7DF1A0042F00000000C0FFEE /* VLCFirstStepsPhotosViewController.m in Sources */,
+				7DF1A0082F00000000C0FFEE /* VLCFirstStepsExternalFolderViewController.m in Sources */,
 				324BD7352FDB8BEA0037F446 /* (null) in Sources */,
 				7DA514562EF82B63000C9995 /* VerticalSliderControl.swift in Sources */,
 				7DA514572EF82B63000C9995 /* VLCLocalNetworkServiceVLCMedia.m in Sources */,

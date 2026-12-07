@@ -19,6 +19,7 @@ typedef NS_ENUM(NSUInteger, VLCFirstStepsPage) {
     VLCFirstStepsPageFirst,
     VLCFirstStepsPageiTunesSync = 0,
     VLCFirstStepsPagePhotos,
+    VLCFirstStepsPageExternalFolder,
     VLCFirstStepsPageClouds,
     VLCFirstStepsPageWifiSharing,
     VLCFirstStepsDonate,

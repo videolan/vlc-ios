@@ -323,6 +323,9 @@
 "FIRST_STEPS_PHOTOS" = "Photos";
 "FIRST_STEPS_PHOTOS_TITLE" = "Import From Photos";
 "FIRST_STEPS_PHOTOS_DETAILS" = "Tap Photos in the Browse tab to pick videos from your Photos library and copy them into VLC.";
+"FIRST_STEPS_EXTERNAL_FOLDER" = "External Folders";
+"FIRST_STEPS_EXTERNAL_FOLDER_TITLE" = "Add a Folder to Your Library";
+"FIRST_STEPS_EXTERNAL_FOLDER_DETAILS" = "Tap the Add External Folder button in the Video or Audio tab to add a folder from the Files app without copying its media";
 
 "PLEX_CHECK_ACCOUNT" = "Check your Plex account in settings";
 "PLEX_ERROR_ACCOUNT" = "Plex login Error";
