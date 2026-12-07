@@ -12,6 +12,9 @@
  *****************************************************************************/
 
 import Foundation
+import ImageIO
+import UIKit
+import UniformTypeIdentifiers
 import XCTest
 
 class Screenshot: XCTestCase {
@@ -255,7 +258,7 @@ class Screenshot: XCTestCase {
     private func capture(_ name: String, settleTime: TimeInterval = 1.0) {
         settle(settleTime)
 
-        let screenshot = XCUIScreen.main.screenshot()
+        let screenshot = appScreenshot()
         let attachment = XCTAttachment(screenshot: screenshot)
         attachment.name = name
         attachment.lifetime = .keepAlways
@@ -267,10 +270,63 @@ class Screenshot: XCTestCase {
         let outputURL = URL(fileURLWithPath: outputPath, isDirectory: true)
         do {
             try FileManager.default.createDirectory(at: outputURL, withIntermediateDirectories: true)
-            try screenshot.pngRepresentation.write(to: outputURL.appendingPathComponent(name + ".png"))
+            try uprightPNGData(of: screenshot).write(to: outputURL.appendingPathComponent(name + ".png"))
         } catch {
             XCTFail("Failed to write \(name): \(error)")
         }
+    }
+
+    private func uprightPNGData(of screenshot: XCUIScreenshot) -> Data {
+        let image = screenshot.image
+        let windowSize = appWindow().frame.size
+        let canvasSize = CGSize(width: (windowSize.width * image.scale).rounded(),
+                                height: (windowSize.height * image.scale).rounded())
+        let imageSize = CGSize(width: (image.size.width * image.scale).rounded(),
+                               height: (image.size.height * image.scale).rounded())
+        if canvasSize.width < 1 || canvasSize.height < 1 || (image.imageOrientation == .up && imageSize == canvasSize) {
+            return screenshot.pngRepresentation
+        }
+
+        guard let colorSpace = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: Int(canvasSize.width), height: Int(canvasSize.height),
+                                      bitsPerComponent: 8, bytesPerRow: 0, space: colorSpace,
+                                      bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else {
+            return screenshot.pngRepresentation
+        }
+        context.translateBy(x: 0, y: canvasSize.height)
+        context.scaleBy(x: 1, y: -1)
+        UIGraphicsPushContext(context)
+        let imageRect = CGRect(origin: .zero, size: imageSize)
+        let dx = canvasSize.width - imageSize.width
+        let dy = canvasSize.height - imageSize.height
+        for offset in [CGPoint(x: dx, y: dy), CGPoint(x: dx, y: 0), CGPoint(x: 0, y: dy), .zero] {
+            image.draw(in: imageRect.offsetBy(dx: offset.x, dy: offset.y))
+        }
+        UIGraphicsPopContext()
+
+        let data = NSMutableData()
+        guard let upright = context.makeImage(),
+              let destination = CGImageDestinationCreateWithData(data, UTType.png.identifier as CFString, 1, nil) else {
+            return screenshot.pngRepresentation
+        }
+        CGImageDestinationAddImage(destination, upright, nil)
+        return CGImageDestinationFinalize(destination) ? data as Data : screenshot.pngRepresentation
+    }
+
+    private func appScreenshot() -> XCUIScreenshot {
+        let screens = XCUIScreen.screens
+        guard screens.count > 1 else {
+            return XCUIScreen.main.screenshot()
+        }
+
+        let windowSize = appWindow().frame.size
+        let screenshots = screens.map { $0.screenshot() }
+        return screenshots.min { distance($0, windowSize) < distance($1, windowSize) } ?? XCUIScreen.main.screenshot()
+    }
+
+    private func distance(_ screenshot: XCUIScreenshot, _ windowSize: CGSize) -> CGFloat {
+        let size = screenshot.image.size
+        return abs(size.width - windowSize.width) + abs(size.height - windowSize.height)
     }
 
     private func appWindow() -> XCUIElement {
