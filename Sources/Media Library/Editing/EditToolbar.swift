@@ -27,16 +27,7 @@ class EditToolbar: NSObject {
 
     private(set) var items: [UIBarButtonItem] = []
 
-    private lazy var addToPlaylistButton: UIBarButtonItem = {
-        let addToPlaylistButton = UIBarButtonItem(title: NSLocalizedString("ADD_TO_PLAYLIST", comment: ""),
-                                                  style: .plain,
-                                                  target: self,
-                                                  action: #selector(addToPlaylist))
-        addToPlaylistButton.accessibilityLabel = NSLocalizedString("ADD_TO_PLAYLIST", comment: "")
-        addToPlaylistButton.accessibilityHint = NSLocalizedString("ADD_TO_PLAYLIST_HINT", comment: "")
-        return addToPlaylistButton
-    }()
-
+    private var addToPlaylistButton: UIBarButtonItem!
     private var addToMediaGroupButton: UIBarButtonItem!
     private var removeFromMediaGroupButton: UIBarButtonItem!
     private var renameButton: UIBarButtonItem!
@@ -86,7 +77,14 @@ class EditToolbar: NSObject {
     }
 
     func updateEditToolbar(for model: MediaLibraryBaseModel) {
+        let textColor = PresentationTheme.current.colors.cellTextColor
+        addToMediaGroupButton.tintColor = textColor
+        removeFromMediaGroupButton.tintColor = textColor
+        renameButton.tintColor = textColor
+        shareButton.tintColor = textColor
+
         var items: [UIBarButtonItem] = [addToPlaylistButton, .flexibleSpace()]
+        var trailingItems: [UIBarButtonItem] = []
 
         for buttonType in EditButtonsFactory.buttonList(for: model) {
             switch buttonType {
@@ -97,7 +95,7 @@ class EditToolbar: NSObject {
             case .rename:
                 items.append(renameButton)
             case .delete:
-                items.append(deleteButton)
+                trailingItems = [.fixedSpace(0), deleteButton]
             case .share:
                 items.append(shareButton)
             //Not supported in edit mode
@@ -114,15 +112,22 @@ class EditToolbar: NSObject {
             }
         }
 
-        self.items = items
+        self.items = items + trailingItems
         enableEditActions(false)
     }
 
     private func setupButtons() {
-        let buttons = EditButtonsFactory.generate(buttons: [.addToMediaGroup, .removeFromMediaGroup,
-                                                            .rename, .delete, .share])
+        let buttons = EditButtonsFactory.generate(buttons: [.addToPlaylist, .addToMediaGroup,
+                                                            .removeFromMediaGroup, .rename, .delete, .share])
         for button in buttons {
             switch button.identifier {
+            case .addToPlaylist:
+                addToPlaylistButton = button.barButtonItem(self, #selector(addToPlaylist))
+#if !os(visionOS)
+                if #available(iOS 26.0, *) {
+                    addToPlaylistButton.style = .prominent
+                }
+#endif
             case .addToMediaGroup:
                 addToMediaGroupButton = button.barButtonItem(self, #selector(addToMediaGroup))
             case .removeFromMediaGroup:
@@ -131,11 +136,11 @@ class EditToolbar: NSObject {
                 renameButton = button.barButtonItem(self, #selector(renameSelection))
             case .delete:
                 deleteButton = button.barButtonItem(self, #selector(deleteSelection))
+                deleteButton.tintColor = .systemRed
             case .share:
                 shareButton = button.barButtonItem(self, #selector(share))
             //Not supported in edit mode
-            case .addToPlaylist,
-                 .play,
+            case .play,
                  .playNextInQueue,
                  .appendToQueue,
                  .playAsAudio,
