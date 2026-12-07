@@ -174,7 +174,7 @@ class Screenshot: XCTestCase {
         setVideoControls(visible: false, moreOptions)
         capture("23_video_player")
 
-        app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)).doubleTap()
+        appWindow().coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)).doubleTap()
         capture("24_video_player_double_tap_seek", settleTime: 0.3)
 
         setVideoControls(visible: true, moreOptions)
@@ -273,6 +273,10 @@ class Screenshot: XCTestCase {
         }
     }
 
+    private func appWindow() -> XCUIElement {
+        app.windows.allElementsBoundByIndex.first { !$0.frame.isEmpty } ?? app.windows.firstMatch
+    }
+
     private func settle(_ seconds: TimeInterval) {
         Thread.sleep(forTimeInterval: seconds)
     }
@@ -303,7 +307,7 @@ class Screenshot: XCTestCase {
     private func visibleCells(_ identifier: String, limit: Int = Int.max) -> [XCUIElement] {
         let query = app.cells.matching(identifier: identifier)
         XCTAssertTrue(query.firstMatch.waitForExistence(timeout: 10.0), "Missing cell \(identifier)")
-        let windowFrame = app.windows.firstMatch.frame
+        let windowFrame = appWindow().frame
         let count = query.count
         var cells: [XCUIElement] = []
         var index = 0
@@ -432,7 +436,7 @@ class Screenshot: XCTestCase {
             return
         }
         if isVisible() != visible {
-            app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).tap()
+            appWindow().coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)).tap()
         }
         let settled = wait(timeout: 3.0) { isVisible() == visible }
         if visible {
