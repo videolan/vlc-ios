@@ -288,12 +288,12 @@
 + (NSArray *)pageClasses
 {
     return @[
+        [VLCFirstStepsWifiSharingViewController class],
 #if TARGET_OS_IOS
         [VLCFirstStepsPhotosViewController class],
         [VLCFirstStepsExternalFolderViewController class],
         [VLCFirstStepsCloudViewController class],
 #endif
-        [VLCFirstStepsWifiSharingViewController class],
         [VLCFirstStepsDonateViewController class],
     ];
 }
