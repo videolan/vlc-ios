@@ -1,7 +1,7 @@
 /*****************************************************************************
  * AddToCollectionViewController.swift
  *
- * Copyright © 2020 VLC authors and VideoLAN
+ * Copyright © 2020-2026 VLC authors and VideoLAN
  *
  * Authors: Soomin Lee <bubu@mikan.io>
  *          Andrew Breckenridge <asbreckenridge # me.com>
@@ -87,11 +87,10 @@ class AddToCollectionViewController: UIViewController {
         dismiss(animated: true, completion: nil)
     }
 
-    func updateInterface(for collectionModelType: MediaCollectionModel.Type, isOnlyCreation: Bool = false) {
+    func updateInterface(for collectionModelType: MediaCollectionModel.Type) {
         if collectionModelType is VLCMLPlaylist.Type {
-            title = isOnlyCreation ? NSLocalizedString("PLAYLIST_CREATION", comment: "") : NSLocalizedString("ADD_TO_PLAYLIST", comment: "")
+            title = NSLocalizedString("ADD_TO_PLAYLIST", comment: "")
             collectionViewTopConstraint.constant = 10
-            collectionView.allowsSelection = !isOnlyCreation
         } else {
             title = NSLocalizedString("ADD_TO_MEDIA_GROUP", comment: "")
             collectionViewTopConstraint.constant = 0

@@ -59,37 +59,34 @@ class PlaylistCategoryViewController: MediaCategoryViewController {
     }
 
     @objc func handleCreatePlaylist() {
-        let addToCollectionViewController = AddToCollectionViewController()
-        addToCollectionViewController.delegate = self
-        addToCollectionViewController.mlCollection = playlistModel.medialibrary.playlists()
-        addToCollectionViewController.updateInterface(for: VLCMLPlaylist.self, isOnlyCreation: true)
-        let createPlaylistNavigationController = UINavigationController(rootViewController: addToCollectionViewController)
-        present(createPlaylistNavigationController, animated: true)
-    }
-}
+        let alertController = UIAlertController(title: NSLocalizedString("PLAYLISTS", comment: ""),
+                                                message: NSLocalizedString("PLAYLIST_DESCRIPTION", comment: ""),
+                                                preferredStyle: .alert)
 
-// MARK: AddToCollectionViewControllerDelegate
-
-extension PlaylistCategoryViewController: AddToCollectionViewControllerDelegate {
-    func addToCollectionViewController(_ addToCollectionViewController: AddToCollectionViewController,
-                                       didSelectCollection collection: MediaCollectionModel) {
-        addToCollectionViewController.dismiss(animated: true)
-    }
-
-    func addToCollectionViewController(_ addToCollectionViewController: AddToCollectionViewController,
-                                       newCollectionName name: String,
-                                       from mlType: MediaCollectionModel.Type) {
-        guard playlistModel.medialibrary.createPlaylist(with: name) != nil else {
-            assertionFailure("PlaylistCategoryViewController: Failed to create a playlist.")
-            VLCAlertViewController.alertViewManager(title: NSLocalizedString("ERROR_PLAYLIST_CREATION", comment: ""),
-                                                    viewController: addToCollectionViewController)
-            return
+        let confirmAction = UIAlertAction(title: NSLocalizedString("BUTTON_DONE", comment: ""),
+                                          style: .default) {
+            [weak alertController] _ in
+            guard let name = alertController?.textFields?.first?.text, !name.isEmpty else { return }
+            guard self.playlistModel.medialibrary.createPlaylist(with: name) != nil else {
+                assertionFailure("PlaylistCategoryViewController: Failed to create a playlist.")
+                VLCAlertViewController.alertViewManager(title: NSLocalizedString("ERROR_PLAYLIST_CREATION", comment: ""),
+                                                        viewController: self)
+                return
+            }
         }
-        addToCollectionViewController.dismiss(animated: true)
-    }
+        confirmAction.isEnabled = false
 
-    func addToCollectionViewControllerMoveCollections(_ addToCollectionViewController: AddToCollectionViewController) {
-        addToCollectionViewController.dismiss(animated: true)
+        alertController.addTextField { textField in
+            textField.placeholder = NSLocalizedString("PLAYLIST_PLACEHOLDER", comment: "")
+            textField.addAction(UIAction { action in
+                confirmAction.isEnabled = !((action.sender as? UITextField)?.text ?? "").isEmpty
+            }, for: .editingChanged)
+        }
+
+        alertController.addAction(UIAlertAction(title: NSLocalizedString("BUTTON_CANCEL", comment: ""),
+                                                style: .cancel))
+        alertController.addAction(confirmAction)
+        present(alertController, animated: true)
     }
 }
 
