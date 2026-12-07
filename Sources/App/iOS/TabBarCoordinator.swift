@@ -19,9 +19,6 @@ class TabBarCoordinator: NSObject {
     private var tabBarController: BottomTabBarController
     private var mediaLibraryService: MediaLibraryService
 
-    private var editToolbar: EditToolbar?
-    private var sideToolBar: EditToolbar?
-
     private var isUsingSidebarTabs = false
 
     private static let tabBarIndexUsesSidebarTabsKey = "TabBarIndexUsesSidebarTabs"
@@ -97,9 +94,6 @@ class TabBarCoordinator: NSObject {
     private func setup() {
         tabBarController.delegate = self
         setupViewControllers()
-        tabBarController.editToolbarSetupHandler = { [weak self] in
-            self?.setupEditToolbar()
-        }
         updateTheme()
         tabBarController.title = Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
 #if os(iOS)
@@ -108,7 +102,6 @@ class TabBarCoordinator: NSObject {
             let sideBar = tabBarController.sidebar
             sideBar.preferredLayout = .overlap
             sideBar.delegate = self
-            sideBar.bottomBarView?.isHidden = true
         }
 
         if tabBarController.isSidebarShown != isUsingSidebarTabs {
@@ -215,33 +208,6 @@ class TabBarCoordinator: NSObject {
     }
 #endif
 
-    func setupEditToolbar() {
-        let colors = PresentationTheme.current.colors
-        let editToolbar = EditToolbar()
-        self.editToolbar = editToolbar
-        editToolbar.isHidden = true
-        editToolbar.translatesAutoresizingMaskIntoConstraints = false
-        editToolbar.backgroundColor = colors.tabBarColor
-
-#if os(iOS)
-        if #available(iOS 18.0, *), UIDevice.current.userInterfaceIdiom == .pad {
-            let sideToolBar = EditToolbar()
-            self.sideToolBar = sideToolBar
-            sideToolBar.isHidden = true
-            sideToolBar.translatesAutoresizingMaskIntoConstraints = false
-            sideToolBar.backgroundColor = colors.tabBarColor
-            tabBarController.sidebar.bottomBarView = sideToolBar
-        }
-
-        let needsBottomToolbar = UIDevice.current.userInterfaceIdiom != .pad
-#else
-        let needsBottomToolbar = true
-#endif
-        if needsBottomToolbar {
-            tabBarController.view.addSubview(editToolbar)
-        }
-    }
-
     // MARK: - Helpers
 
     @objc func updateTheme() {
@@ -270,9 +236,6 @@ class TabBarCoordinator: NSObject {
 
             tabBarController.view.backgroundColor = colors.background
         }
-
-        editToolbar?.backgroundColor = colors.tabBarColor
-        sideToolBar?.backgroundColor = colors.tabBarColor
 
         if #unavailable(iOS 26.0) {
             UINavigationBar.appearance().standardAppearance = AppearanceManager.navigationbarAppearance()

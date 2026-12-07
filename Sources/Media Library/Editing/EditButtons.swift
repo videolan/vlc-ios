@@ -1,7 +1,7 @@
 /*****************************************************************************
 * EditButtons.swift
 *
-* Copyright © 2019 VLC authors and VideoLAN
+* Copyright © 2019-2026 VLC authors and VideoLAN
 *
 * Authors: Edgar Fouillet <vlc # edgar.fouillet.eu>
 *                     Diogo Simao Marques <dogo@videolabs.io>
@@ -52,12 +52,9 @@ class EditButton {
         return UIImage(named: image) ?? UIImage(systemName: image)
     }
 
-    func button(_ target: Any?, _ selector: Selector) -> UIButton {
-        let generatedButton = UIButton(type: .system)
-        generatedButton.setImage(resolvedImage, for: .normal)
-        generatedButton.addTarget(target, action: selector, for: .touchUpInside)
-        generatedButton.widthAnchor.constraint(equalToConstant: 44).isActive = true
-        generatedButton.tintColor = .orange
+    func barButtonItem(_ target: Any?, _ selector: Selector) -> UIBarButtonItem {
+        let generatedButton = UIBarButtonItem(image: resolvedImage, style: .plain, target: target, action: selector)
+        generatedButton.title = title
         generatedButton.accessibilityLabel = accessibilityLabel
         generatedButton.accessibilityHint = accessibilityHint
         return generatedButton

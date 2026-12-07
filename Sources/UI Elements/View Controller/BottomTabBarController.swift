@@ -21,7 +21,6 @@ extension Notification.Name {
 @objc(VLCBottomTabBarController)
 class BottomTabBarController: UITabBarController {
     // MARK: - Properties
-    private var bottomEditToolbarConstraints: [NSLayoutConstraint] = []
 
     open override var preferredStatusBarStyle: UIStatusBarStyle {
         return PresentationTheme.current.colors.statusBarStyle
@@ -221,71 +220,6 @@ class BottomTabBarController: UITabBarController {
 
         NSLayoutConstraint.activate(legacyMiniPlayerConstraints)
         legacyMiniPlayerNeedsUpdatedConstraints = false
-    }
-
-    // MARK: - Helpers
-
-    var editToolbarSetupHandler: (() -> Void)?
-
-    func ensureEditToolbarSetup() {
-        guard let handler = editToolbarSetupHandler else {
-            return
-        }
-        editToolbarSetupHandler = nil
-        handler()
-    }
-
-    var bottomEditToolbar: EditToolbar? {
-        return view.subviews.first { $0 is EditToolbar } as? EditToolbar
-    }
-
-    func editToolBar() -> EditToolbar? {
-#if os(iOS)
-        if isSidebarShown || usesVerticalBar {
-            return nil
-        }
-#endif
-
-        guard let toolbar = bottomEditToolbar, tabBar.isDescendant(of: view) else {
-            return nil
-        }
-
-        pinBottomEditToolbarToTabBar(toolbar)
-        return toolbar
-    }
-
-    private func pinBottomEditToolbarToTabBar(_ toolbar: EditToolbar) {
-        if !bottomEditToolbarConstraints.isEmpty,
-           bottomEditToolbarConstraints.allSatisfy({ $0.isActive }) {
-            return
-        }
-
-        NSLayoutConstraint.deactivate(bottomEditToolbarConstraints)
-        bottomEditToolbarConstraints = [
-            toolbar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            toolbar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            toolbar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            toolbar.topAnchor.constraint(equalTo: tabBar.topAnchor),
-        ]
-        NSLayoutConstraint.activate(bottomEditToolbarConstraints)
-    }
-
-    func displayEditToolbar(with model: MediaLibraryBaseModel) {
-        guard let editToolbar = editToolBar() else {
-            return
-        }
-
-        view.bringSubviewToFront(editToolbar)
-        editToolbar.updateEditToolbar(for: model)
-        editToolbar.isHidden = false
-    }
-
-    func hideEditToolbar() {
-        guard let editToolbar = editToolBar() else {
-            return
-        }
-
-        editToolbar.isHidden = true
     }
 }
 

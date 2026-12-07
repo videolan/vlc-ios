@@ -307,12 +307,7 @@ class MediaCategoryViewController: UICollectionViewController, UISearchBarDelega
 
     private var playbackCache: PlaybackCacheHelper = PlaybackCacheHelper.shared
 
-    private lazy var editToolBar: EditToolbar = {
-        let editToolBar = EditToolbar()
-        editToolBar.isHidden = true
-        editToolBar.translatesAutoresizingMaskIntoConstraints = false
-        return editToolBar
-    }()
+    private let editToolBar = EditToolbar()
 
     private var autoScrolledCellIndex: IndexPath?
 
@@ -494,7 +489,7 @@ class MediaCategoryViewController: UICollectionViewController, UISearchBarDelega
             return
         }
 
-        activeEditToolbar().updateEditToolbar(for: model)
+        displayEditToolbar()
         editController.updateSelections()
     }
 
@@ -736,8 +731,6 @@ class MediaCategoryViewController: UICollectionViewController, UISearchBarDelega
             marqueeLabel.textColor = colors.navigationbarTextColor
         }
 
-        editToolBar.backgroundColor = colors.tabBarColor
-
         artworkHeader?.updateTheme()
         updateArtworkHeader()
     }
@@ -923,57 +916,29 @@ class MediaCategoryViewController: UICollectionViewController, UISearchBarDelega
         handleFABButtonVisibility()
     }
 
-    private func activeEditToolbar() -> EditToolbar {
-        (tabBarController as? BottomTabBarController)?.ensureEditToolbarSetup()
-#if os(iOS)
-        if #available(iOS 18.0, *),
-           let tabBarController = tabBarController,
-           tabBarController.isSidebarShown,
-           let sideToolBar = tabBarController.sidebar.bottomBarView as? EditToolbar {
-            return sideToolBar
+    private var editToolbarHost: UIViewController {
+        var host: UIViewController = self
+        while let parent = host.parent, !(parent is UINavigationController) {
+            host = parent
         }
-#endif
-        if let tabBarController = tabBarController as? BottomTabBarController,
-           let editToolBar = tabBarController.editToolBar() {
-            return editToolBar
-        }
-        installEditToolBarIfNeeded()
-        return editToolBar
-    }
-
-    private func installedEditToolbars() -> [EditToolbar] {
-        var toolbars: [EditToolbar] = []
-
-#if os(iOS)
-        if #available(iOS 18.0, *),
-           let sideToolBar = tabBarController?.sidebar.bottomBarView as? EditToolbar {
-            toolbars.append(sideToolBar)
-        }
-#endif
-
-        if let bottomToolbar = (tabBarController as? BottomTabBarController)?.bottomEditToolbar {
-            toolbars.append(bottomToolbar)
-        }
-
-        if editToolBar.superview != nil {
-            toolbars.append(editToolBar)
-        }
-
-        return toolbars
+        return host
     }
 
     private func displayEditToolbar() {
-        let toolBar = activeEditToolbar()
-        for otherToolBar in installedEditToolbars() where otherToolBar !== toolBar {
-            otherToolBar.isHidden = true
-        }
+        editToolBar.delegate = editController
+        editToolBar.updateEditToolbar(for: model)
 
-        toolBar.delegate = editController
-        toolBar.updateEditToolbar(for: model)
-        toolBar.isHidden = !isEditing
+        editToolbarHost.setToolbarItems(isEditing ? editToolBar.items : nil, animated: true)
+        navigationController?.setToolbarHidden(!isEditing, animated: true)
+
+#if os(iOS)
+        if #available(iOS 18.0, *), let tabBarController = tabBarController {
+            tabBarController.setTabBarHidden(isEditing && !tabBarController.isSidebarShown, animated: true)
+        }
+#endif
 
         if isEditing {
-            toolBar.enableEditActionsIfNeeded()
+            editToolBar.enableEditActionsIfNeeded()
         }
     }
 
@@ -2828,7 +2793,7 @@ extension MediaCategoryViewController {
 
 extension MediaCategoryViewController: EditControllerDelegate {
     func enableEditToolBarActions(_ enable: Bool) {
-        activeEditToolbar().enableEditActions(enable)
+        editToolBar.enableEditActions(enable)
     }
 
     func editControllerDidSelectMultipleItem(editContrller: EditController) {
@@ -2952,24 +2917,6 @@ private extension MediaCategoryViewController {
         collectionView?.backgroundColor = PresentationTheme.current.colors.background
         collectionView?.alwaysBounceVertical = true
         collectionView?.contentInsetAdjustmentBehavior = .always
-    }
-
-    func installEditToolBarIfNeeded() {
-#if os(iOS)
-        guard editToolBar.superview == nil else {
-            return
-        }
-
-        view.addSubview(editToolBar)
-        view.bringSubviewToFront(editToolBar)
-
-        NSLayoutConstraint.activate([
-            editToolBar.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            editToolBar.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            editToolBar.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            editToolBar.heightAnchor.constraint(equalToConstant: EditToolbar.height)
-        ])
-#endif
     }
 }
 

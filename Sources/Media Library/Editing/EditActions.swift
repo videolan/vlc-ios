@@ -270,6 +270,20 @@ extension EditActions {
     }
 
     func share(origin: UIView, _ completion: ((completionState) -> Void)? = nil) {
+        share(completion) {
+            $0.sourceView = origin
+            $0.sourceRect = origin.bounds
+        }
+    }
+
+    func share(origin: UIBarButtonItem, _ completion: ((completionState) -> Void)? = nil) {
+        share(completion) {
+            $0.barButtonItem = origin
+        }
+    }
+
+    private func share(_ completion: ((completionState) -> Void)?,
+                       anchor: (UIPopoverPresentationController) -> Void) {
         self.completion = completion
 #if os(iOS)
         UIApplication.shared.beginIgnoringInteractionEvents()
@@ -292,9 +306,10 @@ extension EditActions {
             self.completion?(.fail)
             return
         }
-        controller.popoverPresentationController?.sourceView = origin
-        controller.popoverPresentationController?.permittedArrowDirections = .any
-        controller.popoverPresentationController?.sourceRect = origin.bounds
+        if let popoverPresentationController = controller.popoverPresentationController {
+            anchor(popoverPresentationController)
+            popoverPresentationController.permittedArrowDirections = .any
+        }
         rootViewController.present(controller, animated: true) {
 #if os(iOS)
             UIApplication.shared.endIgnoringInteractionEvents()
