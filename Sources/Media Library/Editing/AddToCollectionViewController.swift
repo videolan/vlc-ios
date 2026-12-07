@@ -127,7 +127,7 @@ class AddToCollectionViewController: UIViewController {
         })
 
         let cancelButton = UIAlertAction(title: NSLocalizedString("BUTTON_CANCEL", comment: ""),
-                                         style: .default)
+                                         style: .cancel)
 
         let confirmAction = UIAlertAction(title: NSLocalizedString("BUTTON_DONE", comment: ""),
                                           style: .default) {
