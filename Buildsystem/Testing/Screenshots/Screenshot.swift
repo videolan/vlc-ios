@@ -177,7 +177,8 @@ class Screenshot: XCTestCase {
         XCUIDevice.shared.orientation = .landscapeLeft
         let moreOptions = app.descendants(matching: .any).matching(identifier: VLCAccessibilityIdentifier.moreOptions).firstMatch
         setVideoControls(visible: false, moreOptions)
-        capture("23_video_player")
+        appWindow().coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).doubleTap()
+        capture("23_video_player", settleTime: 2.5)
 
         appWindow().coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5)).doubleTap()
         capture("24_video_player_double_tap_seek", settleTime: 0.3)
