@@ -179,7 +179,6 @@ NS_SWIFT_NAME(PlaybackService)
 - (void)syncVideoSubtitleState;
 - (void)selectTitleAtIndex:(NSInteger)index;
 - (void)selectChapterAtIndex:(NSInteger)index;
-- (void)setAudioPassthrough:(BOOL)shouldPass;
 - (void)switchAspectRatio:(BOOL)toggleFullScreen;
 - (void)setCurrentAspectRatio:(NSInteger)currentAspectRatio;
 

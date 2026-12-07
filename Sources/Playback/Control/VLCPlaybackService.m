@@ -1204,11 +1204,6 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     return [_mediaPlayer remainingTime];
 }
 
-- (void)setAudioPassthrough:(BOOL)shouldPass
-{
-    _mediaPlayer.audio.passthrough = shouldPass;
-}
-
 - (void)mediaPlayerStateChanged:(VLCMediaPlayerState)currentState
 {
 #if !TARGET_OS_WATCH
