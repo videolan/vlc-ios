@@ -52,7 +52,10 @@ class Screenshot: XCTestCase {
     func test01VideoList() {
         tapTab(VLCAccessibilityIdentifier.video)
         _ = element(VLCAccessibilityIdentifier.mediaCell)
-        capture("01_video_list")
+        capture("01_video_list", storeShot: true)
+        guard !storeShotsOnly else {
+            return
+        }
 
         tapSelect()
         let cells = visibleCells(VLCAccessibilityIdentifier.mediaCell)
@@ -72,7 +75,10 @@ class Screenshot: XCTestCase {
     func test03AudioArtists() {
         openAudioCategory(VLCAccessibilityIdentifier.artists)
         let artistCount = visibleCells(VLCAccessibilityIdentifier.mediaCell).count
-        capture("05_audio_artists")
+        capture("05_audio_artists", storeShot: true)
+        guard !storeShotsOnly else {
+            return
+        }
 
         XCTAssertTrue(openArtistWithSeveralAlbums(count: artistCount), "No artist with more than one album")
         tapPagerTab(VLCAccessibilityIdentifier.albums)
@@ -94,7 +100,7 @@ class Screenshot: XCTestCase {
     func test05AudioTracks() {
         openAudioCategory(VLCAccessibilityIdentifier.songs)
         _ = firstVisibleCell(VLCAccessibilityIdentifier.mediaCell)
-        capture("10_audio_tracks")
+        capture("10_audio_tracks", storeShot: true)
     }
 
     func test06AudioGenres() {
@@ -184,7 +190,10 @@ class Screenshot: XCTestCase {
         capture("24_video_player_double_tap_seek", settleTime: 0.3)
 
         setVideoControls(visible: true, moreOptions)
-        capture("25_video_player_hud", settleTime: 0.5)
+        capture("25_video_player_hud", settleTime: 0.5, storeShot: true)
+        guard !storeShotsOnly else {
+            return
+        }
 
         tap(moreOptions)
         capture("26_video_player_options")
@@ -258,8 +267,15 @@ class Screenshot: XCTestCase {
 
     // MARK: - Helpers
 
-    private func capture(_ name: String, settleTime: TimeInterval = 1.0) {
+    private var storeShotsOnly: Bool {
+        environment["VLC_SCREENSHOTS_STORE_SHOTS_ONLY"] == "yes"
+    }
+
+    private func capture(_ name: String, settleTime: TimeInterval = 1.0, storeShot: Bool = false) {
         settle(settleTime)
+        guard storeShot || !storeShotsOnly else {
+            return
+        }
 
         let screenshot = appScreenshot()
         let attachment = XCTAttachment(screenshot: screenshot)
