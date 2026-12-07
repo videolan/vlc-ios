@@ -320,6 +320,9 @@
 "FIRST_STEPS_CLOUDS" = "Clouds";
 "FIRST_STEPS_CLOUD_TITLE" = "Cloud";
 "FIRST_STEPS_CLOUD_DETAILS" = "Upload your media to a cloud service like Google Drive or Dropbox to remotely download or stream them.";
+"FIRST_STEPS_PHOTOS" = "Photos";
+"FIRST_STEPS_PHOTOS_TITLE" = "Import From Photos";
+"FIRST_STEPS_PHOTOS_DETAILS" = "Tap Photos in the Browse tab to pick videos from your Photos library and copy them into VLC.";
 
 "PLEX_CHECK_ACCOUNT" = "Check your Plex account in settings";
 "PLEX_ERROR_ACCOUNT" = "Plex login Error";

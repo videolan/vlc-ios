@@ -13,6 +13,7 @@
 #import "VLCFirstStepsBaseViewController.h"
 #if TARGET_OS_IOS
 #import "VLCFirstStepsiTunesSyncViewController.h"
+#import "VLCFirstStepsPhotosViewController.h"
 #import "VLCFirstStepsCloudViewController.h"
 #endif
 #import "VLCFirstStepsDonateViewController.h"
@@ -124,9 +125,11 @@
 
 - (void)configureCentral
 {
+    NSString *identifier = NSStringFromClass(self.class);
     [self.centralParts enumerateObjectsUsingBlock:^(UIView *part, NSUInteger idx, BOOL * _Nonnull stop) {
-        part.hidden = idx != self.page;
-        if (idx == self.page) {
+        BOOL isCurrentPart = [part.restorationIdentifier isEqualToString:identifier];
+        part.hidden = !isCurrentPart;
+        if (isCurrentPart) {
             for (UIView *view in self.centralView.subviews) {
                 [view removeFromSuperview];
             }
@@ -287,6 +290,7 @@
     return @[
 #if TARGET_OS_IOS
         [VLCFirstStepsiTunesSyncViewController class],
+        [VLCFirstStepsPhotosViewController class],
         [VLCFirstStepsCloudViewController class],
 #endif
         [VLCFirstStepsWifiSharingViewController class],
