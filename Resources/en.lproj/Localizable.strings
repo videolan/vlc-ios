@@ -717,7 +717,7 @@
 "REMOVE_FROM_MEDIA_GROUP_HINT" = "Remove selection from the media group";
 
 "MEDIA_GROUP_CREATION" = "New media group";
-"MEDIA_GROUP_CREATION_HINT" = "Show alert to create a playlist";
+"MEDIA_GROUP_CREATION_HINT" = "Show alert to create a media group";
 "MEDIA_GROUP_MOVE_TO_ROOT" = "Move content to top level";
 "MEDIA_GROUP_MOVE_TO_ROOT_HINT" = "Moves the content of the selection to the top level";
 
