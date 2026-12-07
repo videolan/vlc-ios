@@ -442,7 +442,7 @@ class Screenshot: XCTestCase {
     }
 
     private func tapSelect() {
-        let selectButton = app.navigationBars.buttons.matching(identifier: VLCAccessibilityIdentifier.select).firstMatch
+        let selectButton = app.buttons.matching(identifier: VLCAccessibilityIdentifier.select).firstMatch
         if !selectButton.waitForExistence(timeout: 2.0) {
             tap(overflowMenuButton())
         }
@@ -450,6 +450,11 @@ class Screenshot: XCTestCase {
     }
 
     private func overflowMenuButton() -> XCUIElement {
+        let verticalBarOverflowButton = app.toolbars.buttons.matching(identifier: "BottomOverflowBarButtonItem").firstMatch
+        if verticalBarOverflowButton.exists {
+            return verticalBarOverflowButton
+        }
+
         let viewOptions = app.navigationBars.buttons.matching(identifier: VLCAccessibilityIdentifier.viewOptions).firstMatch
         XCTAssertTrue(viewOptions.waitForExistence(timeout: 10.0), "Missing view options")
         let anchor = viewOptions.frame
@@ -467,7 +472,7 @@ class Screenshot: XCTestCase {
     }
 
     private func appMenuButton() -> XCUIElement {
-        let button = app.navigationBars.buttons.matching(identifier: VLCAccessibilityIdentifier.settings).firstMatch
+        let button = app.buttons.matching(identifier: VLCAccessibilityIdentifier.settings).firstMatch
         XCTAssertTrue(button.waitForExistence(timeout: 10.0), "Missing app menu")
         return button
     }
