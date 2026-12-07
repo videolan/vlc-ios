@@ -28,6 +28,7 @@ typedef NS_ENUM(NSUInteger, VLCFirstStepsPage) {
 typedef NS_ENUM(NSUInteger, VLCFirstStepsPage) {
     VLCFirstStepsPageFirst,
     VLCFirstStepsPageWifiSharing = 0,
+    VLCFirstStepsPageExternalFolder,
     VLCFirstStepsDonate,
     VLCFirstStepsPageCount
 };

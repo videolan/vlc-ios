@@ -13,9 +13,9 @@
 #import "VLCFirstStepsBaseViewController.h"
 #if TARGET_OS_IOS
 #import "VLCFirstStepsPhotosViewController.h"
-#import "VLCFirstStepsExternalFolderViewController.h"
 #import "VLCFirstStepsCloudViewController.h"
 #endif
+#import "VLCFirstStepsExternalFolderViewController.h"
 #import "VLCFirstStepsDonateViewController.h"
 #import "VLCFirstStepsWifiSharingViewController.h"
 #import "VLCDonationNavigationController.h"
@@ -291,7 +291,9 @@
         [VLCFirstStepsWifiSharingViewController class],
 #if TARGET_OS_IOS
         [VLCFirstStepsPhotosViewController class],
+#endif
         [VLCFirstStepsExternalFolderViewController class],
+#if TARGET_OS_IOS
         [VLCFirstStepsCloudViewController class],
 #endif
         [VLCFirstStepsDonateViewController class],
