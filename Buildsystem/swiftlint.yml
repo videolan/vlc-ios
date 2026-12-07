@@ -21,8 +21,6 @@ only_rules:
 
 excluded:
   - Pods
-  - .bundle
-  - fastlane
 
 custom_rules:
   equal_sign_whitespace:
