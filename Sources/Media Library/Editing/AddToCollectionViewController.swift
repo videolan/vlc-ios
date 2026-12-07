@@ -121,32 +121,27 @@ class AddToCollectionViewController: UIViewController {
                                                 message: description,
                                                 preferredStyle: .alert)
 
-        alertController.addTextField(configurationHandler: {
-            textField in
-            textField.placeholder = placeholder
-        })
-
         let cancelButton = UIAlertAction(title: NSLocalizedString("BUTTON_CANCEL", comment: ""),
                                          style: .cancel)
 
         let confirmAction = UIAlertAction(title: NSLocalizedString("BUTTON_DONE", comment: ""),
                                           style: .default) {
             [weak alertController] _ in
-            guard let alertController = alertController,
-                  let textField = alertController.textFields?.first else { return }
-
-            guard let text = textField.text, text != "" else {
-                DispatchQueue.main.async {
-                    VLCAlertViewController.alertViewManager(title: NSLocalizedString("ERROR_EMPTY_NAME",
-                                                                                     comment: ""),
-                                                            viewController: self)
-                }
-                return
-            }
+            guard let text = alertController?.textFields?.first?.text, !text.isEmpty else { return }
             self.delegate?.addToCollectionViewController(self,
                                                          newCollectionName: text,
                                                          from: collectionModelType)
         }
+        confirmAction.isEnabled = false
+
+        alertController.addTextField(configurationHandler: {
+            textField in
+            textField.placeholder = placeholder
+            textField.addAction(UIAction { action in
+                confirmAction.isEnabled = !((action.sender as? UITextField)?.text ?? "").isEmpty
+            }, for: .editingChanged)
+        })
+
         alertController.addAction(cancelButton)
         alertController.addAction(confirmAction)
         present(alertController, animated: true, completion: nil)
