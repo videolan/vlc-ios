@@ -69,6 +69,81 @@ lane :test do
   scan(scheme: 'VLC-iOS-UITests')
 end
 
+#### Screenshots ####
+
+desc 'Upload the App Store screenshots captured by take-screenshots.sh -r'
+desc ''
+desc 'Replaces only the screenshot sets of the uploaded display types'
+desc 'in the languages of the App Store version being prepared.'
+desc 'iPhone Duo only gets the outer display.'
+lane :upload_screenshots do |options|
+  require 'deliver'
+  source = File.expand_path(options[:path] || '../../build/screenshots')
+  staging = File.join(source, 'app-store')
+  api_key = authenticate_app_store_connect
+  version = Spaceship::ConnectAPI::App.find('org.videolan.vlc-ios').get_edit_app_store_version
+  UI.user_error!('No App Store version is being prepared') unless version
+  localizations = version.get_app_store_version_localizations
+  locales = localizations.map(&:locale)
+
+  FileUtils.rm_rf(staging)
+  skipped = []
+  display_types = {}
+  Dir.glob(File.join(source, '*', '*', 'light')).sort.each do |folder|
+    device = File.basename(File.dirname(folder, 2))
+    language = File.basename(File.dirname(folder))
+    locale = VLC.app_store_locales.fetch(language, language)
+    unless locales.include?(locale)
+      skipped |= [locale]
+      next
+    end
+    VLC.app_store_screenshots.each do |name|
+      file = File.join(folder, "#{name}.png")
+      next unless File.exist?(file)
+      display_type = Deliver::AppScreenshot.calculate_display_type(file)
+      UI.user_error!("No App Store display type for #{file}") unless display_type
+      sizes = VLC.app_store_screenshot_sizes[display_type]
+      next if sizes && !sizes.include?(FastImage.size(file))
+      FileUtils.mkdir_p(File.join(staging, locale))
+      FileUtils.cp(file, File.join(staging, locale, "#{device} #{name}.png"))
+      display_types[locale] = (display_types[locale] || []) | [display_type]
+    end
+  end
+  UI.user_error!("No screenshots for #{version.version_string} in #{source}") if display_types.empty?
+
+  UI.important("Not on #{version.version_string}, skipped: #{skipped.join(', ')}") unless skipped.empty?
+  missing = locales - display_types.keys
+  UI.important("No screenshots for: #{missing.join(', ')}") unless missing.empty?
+  display_types.sort.each do |locale, types|
+    count = Dir.glob(File.join(staging, locale, '*.png')).count
+    UI.message("#{locale}: #{count} screenshots for #{types.join(', ')}")
+  end
+  sh('open', staging)
+  unless UI.confirm("Replace these screenshot sets of #{version.version_string} with the files in #{staging}?")
+    UI.user_error!('Nothing was uploaded')
+  end
+
+  localizations.each do |localization|
+    types = display_types[localization.locale]
+    next unless types
+    localization.get_app_screenshot_sets.each do |set|
+      set.delete! if types.include?(set.screenshot_display_type)
+    end
+  end
+
+  deliver(
+    api_key: api_key,
+    app_identifier: 'org.videolan.vlc-ios',
+    platform: 'ios',
+    screenshots_path: staging,
+    skip_binary_upload: true,
+    skip_metadata: true,
+    skip_app_version_update: true,
+    run_precheck_before_submit: false,
+    force: true
+  )
+end
+
 #### Private ####
 
 desc 'Bump and commit app version and build number'
@@ -108,6 +183,14 @@ private_lane :git_apply_private_constants do
   Dir.chdir('..') do
     sh('xcrun git apply 0001-privateConstants.patch')
   end
+end
+
+desc 'Authenticate with the App Store Connect API key from the keychain'
+private_lane :authenticate_app_store_connect do
+  credentials = IO.popen(['security', 'find-generic-password', '-s', 'vlc-ios-appstoreconnect', '-w'], err: File::NULL, &:read)
+  UI.user_error!('No App Store Connect API key in the keychain item vlc-ios-appstoreconnect') unless $?.success?
+  key = JSON.parse(credentials)
+  app_store_connect_api_key(key_id: key['key_id'], issuer_id: key['issuer_id'], key_content: key['key'])
 end
 
 desc 'Return the platform received as parameter, or ask for it if missing'
