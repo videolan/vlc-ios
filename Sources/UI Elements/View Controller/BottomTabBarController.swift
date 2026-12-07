@@ -247,15 +247,6 @@ extension UITabBarController {
 
         return isSidebarAvailable && !sidebar.isHidden
     }
-
-    var usesVerticalBar: Bool {
-        if #available(iOS 27.1, *),
-           traitCollection.responds(to: NSSelectorFromString("verticalBarEdge")) {
-            return (traitCollection.value(forKey: "verticalBarEdge") as? Int ?? 0) != 0
-        }
-
-        return false
-    }
 }
 #endif
 
