@@ -108,17 +108,17 @@ class Screenshot: XCTestCase {
 
     func test07Browse() {
         tapTab(VLCAccessibilityIdentifier.localNetwork)
-        let favorite = element(VLCAccessibilityIdentifier.favorite)
+        XCTAssertTrue(app.cells.firstMatch.waitForExistence(timeout: 10.0), "Missing browse content")
         capture("13_browse")
 
-        favorite.tap()
+        tap(scrolledIntoView(VLCAccessibilityIdentifier.favorite))
         settle(3.0)
         capture("14_browse_directory")
     }
 
     func test08BrowseAddServer() {
         tapTab(VLCAccessibilityIdentifier.localNetwork)
-        tap(element(VLCAccessibilityIdentifier.addServer))
+        tap(scrolledIntoView(VLCAccessibilityIdentifier.addServer))
         capture("15_browse_add_server")
     }
 
@@ -353,6 +353,14 @@ class Screenshot: XCTestCase {
         let element = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
         XCTAssertTrue(element.waitForExistence(timeout: timeout), "Missing element \(identifier)")
         return element
+    }
+
+    private func scrolledIntoView(_ identifier: String) -> XCUIElement {
+        let target = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+        for _ in 0..<5 where !(target.exists && target.isHittable) {
+            app.swipeUp()
+        }
+        return element(identifier)
     }
 
     private func tap(_ element: XCUIElement) {
