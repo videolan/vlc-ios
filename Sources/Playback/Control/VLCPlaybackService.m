@@ -99,6 +99,7 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     float _positionToRestore;
     float _startPosition;
     BOOL _externalAudioPlaybackDeviceConnected;
+    BOOL _pausedOnCork;
 
     NSLock *_playbackSessionManagementLock;
 
@@ -206,9 +207,6 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
         NSNotificationCenter *defaultCenter = [NSNotificationCenter defaultCenter];
         [defaultCenter addObserver:self selector:@selector(audioSessionRouteChange:)
                               name:AVAudioSessionRouteChangeNotification object:nil];
-
-        [defaultCenter addObserver:self selector:@selector(handleInterruption:)
-                              name:AVAudioSessionInterruptionNotification object:nil];
 
         // appkit because we neeed to know when we go to background in order to stop the video, so that we don't crash
 #if !TARGET_OS_WATCH
@@ -335,6 +333,7 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     _mediaPlayer = nil;
     _listPlayer = nil;
     _listPlayerOptions = nil;
+    _pausedOnCork = NO;
 #if TARGET_OS_IOS
     _mediaController = nil;
 #endif
@@ -1337,6 +1336,22 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     });
 }
 
+- (void)mediaPlayerCorkChanged:(BOOL)corked
+{
+    dispatch_async(dispatch_get_main_queue(), ^{
+        if (corked) {
+            if (self->_mediaPlayer.isPlaying) {
+                self->_pausedOnCork = YES;
+                [self->_mediaPlayer pause];
+                [self savePlaybackState];
+            }
+        } else if (self->_pausedOnCork) {
+            self->_pausedOnCork = NO;
+            [self->_mediaPlayer play];
+        }
+    });
+}
+
 - (void)mediaPlayerTrackAdded:(NSString *)trackId withType:(VLCMediaTrackType)trackType
 {
     if (trackType != VLCMediaTrackTypeText) {
@@ -2089,24 +2104,6 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
 #endif
 
 #pragma mark - AVAudioSession Notification Observers
-
-- (void)handleInterruption:(NSNotification *)notification
-{
-    NSDictionary *userInfo = notification.userInfo;
-
-    if (!userInfo || !userInfo[AVAudioSessionInterruptionTypeKey]) {
-        return;
-    }
-
-    NSUInteger interruptionType = [userInfo[AVAudioSessionInterruptionTypeKey] unsignedIntegerValue];
-
-    if (interruptionType == AVAudioSessionInterruptionTypeBegan) {
-        [_mediaPlayer pause];
-    } else if (interruptionType == AVAudioSessionInterruptionTypeEnded
-               && [userInfo[AVAudioSessionInterruptionOptionKey] unsignedIntegerValue] == AVAudioSessionInterruptionOptionShouldResume) {
-        [_mediaPlayer play];
-    }
-}
 
 - (BOOL)isExternalAudioPlaybackDeviceConnected
 {
