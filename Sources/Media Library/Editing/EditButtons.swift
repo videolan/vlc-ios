@@ -113,20 +113,20 @@ class EditButtonsFactory {
                 case .addToPlaylist:
                     editButtons.append(EditButton(identifier: button,
                                                   title: NSLocalizedString("ADD_TO_PLAYLIST", comment: ""),
-                                                  image: "addToPlaylist",
+                                                  image: "text.badge.plus",
                                                   accessibilityLabel: NSLocalizedString("ADD_TO_PLAYLIST", comment: ""),
                                                   accessibilityHint: NSLocalizedString("ADD_TO_PLAYLIST_HINT", comment: "")))
                 case .addToMediaGroup:
                     editButtons.append(EditButton(identifier: button,
                                                   title: NSLocalizedString("ADD_TO_MEDIA_GROUP", comment: ""),
-                                                  image: "addToMediaGroup",
+                                                  image: "rectangle.stack.badge.plus",
                                                   accessibilityLabel: NSLocalizedString("ADD_TO_MEDIA_GROUP", comment: ""),
                                                   accessibilityHint: NSLocalizedString("ADD_TO_MEDIA_GROUP_HINT",
                                                                                        comment: "")))
                 case .removeFromMediaGroup:
                     editButtons.append(EditButton(identifier: button,
                                                   title: NSLocalizedString("REMOVE_FROM_MEDIA_GROUP", comment: ""),
-                                                  image: "removeFromMediaGroup",
+                                                  image: "rectangle.stack.badge.minus",
                                                   accessibilityLabel: NSLocalizedString("REMOVE_FROM_MEDIA_GROUP",
                                                                                         comment: ""),
                                                   accessibilityHint: NSLocalizedString("REMOVE_FROM_MEDIA_GROUP_HINT",
@@ -134,19 +134,19 @@ class EditButtonsFactory {
                 case .rename:
                     editButtons.append(EditButton(identifier: button,
                                                   title: NSLocalizedString("BUTTON_RENAME", comment: ""),
-                                                  image: "rename",
+                                                  image: "pencil",
                                                   accessibilityLabel: NSLocalizedString("BUTTON_RENAME", comment: ""),
                                                   accessibilityHint: NSLocalizedString("RENAME_HINT", comment: "")))
                 case .delete:
                     editButtons.append(EditButton(identifier: button,
                                                   title: NSLocalizedString("BUTTON_DELETE", comment: ""),
-                                                  image: "delete",
+                                                  image: "trash",
                                                   accessibilityLabel: NSLocalizedString("BUTTON_DELETE", comment: ""),
                                                   accessibilityHint: NSLocalizedString("DELETE_HINT", comment: "")))
                 case .share:
                     editButtons.append(EditButton(identifier: button,
                                                   title: NSLocalizedString("SHARE_LABEL", comment: ""),
-                                                  image: "share",
+                                                  image: "square.and.arrow.up",
                                                   accessibilityLabel: NSLocalizedString("SHARE_LABEL", comment: ""),
                                                   accessibilityHint: NSLocalizedString("SHARE_HINT", comment: "")))
                 case .play:
