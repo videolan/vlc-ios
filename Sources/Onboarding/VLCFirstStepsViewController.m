@@ -12,11 +12,7 @@
  *****************************************************************************/
 
 #import "VLCFirstStepsViewController.h"
-#if TARGET_OS_IOS
-#import "VLCFirstStepsiTunesSyncViewController.h"
-#import "VLCFirstStepsCloudViewController.h"
-#endif
-#import "VLCFirstStepsWifiSharingViewController.h"
+#import "VLCFirstStepsBaseViewController.h"
 #import "VLC-Swift.h"
 
 @interface VLCFirstStepsViewController () <UIPageViewControllerDataSource, UIPageViewControllerDelegate>
@@ -42,11 +38,7 @@
     pageControl.translatesAutoresizingMaskIntoConstraints = NO;
     [pageControl addTarget:self action:@selector(pageControlValueChanged) forControlEvents:UIControlEventValueChanged];
 
-#if TARGET_OS_IOS
-    VLCFirstStepsBaseViewController *firstVC = [[VLCFirstStepsiTunesSyncViewController alloc] initWithNibName:nil bundle:nil];
-#else
-    VLCFirstStepsBaseViewController *firstVC = [[VLCFirstStepsWifiSharingViewController alloc] initWithNibName:nil bundle:nil];
-#endif
+    VLCFirstStepsBaseViewController *firstVC = [[VLCFirstStepsBaseViewController.pageClasses.firstObject alloc] initWithNibName:nil bundle:nil];
     [pageVC setViewControllers:@[firstVC] direction:UIPageViewControllerNavigationDirectionForward animated:YES completion:nil];
 
     UIBarButtonItem *dismissButton = [[UIBarButtonItem alloc] initWithTitle:NSLocalizedString(@"BUTTON_DONE", nil) style:UIBarButtonItemStyleDone target:self action:@selector(dismissFirstSteps)];

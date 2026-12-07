@@ -17,8 +17,7 @@ NS_ASSUME_NONNULL_BEGIN
 #if TARGET_OS_IOS
 typedef NS_ENUM(NSUInteger, VLCFirstStepsPage) {
     VLCFirstStepsPageFirst,
-    VLCFirstStepsPageiTunesSync = 0,
-    VLCFirstStepsPagePhotos,
+    VLCFirstStepsPagePhotos = 0,
     VLCFirstStepsPageExternalFolder,
     VLCFirstStepsPageClouds,
     VLCFirstStepsPageWifiSharing,

@@ -800,7 +800,6 @@
 		7D5FA769305DCC6D00A17B1B /* TestHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D5FA768305DCC6D00A17B1B /* TestHelper.swift */; };
 		7D638AAF2C0CA171006A0E75 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7DB638AA185BC0890003887C /* Images.xcassets */; };
 		7D638AB12C0CA191006A0E75 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7DB638AA185BC0890003887C /* Images.xcassets */; };
-		7D63C19018774B1700BD5256 /* VLCFirstStepsiTunesSyncViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D63C18E18774B1700BD5256 /* VLCFirstStepsiTunesSyncViewController.m */; };
 		7D65F2222D2C4D4B0042A6C2 /* VLCMLMedia+isWatched.m in Sources */ = {isa = PBXBuildFile; fileRef = 0F007EB02C2B46440042A95F /* VLCMLMedia+isWatched.m */; };
 		7D69050B30A36AE200D1B543 /* VLCArrangementViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D69050A30A36AE200D1B543 /* VLCArrangementViewController.m */; };
 		7D69050C30A36AE200D1B543 /* VLCArrangementViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D69050A30A36AE200D1B543 /* VLCArrangementViewController.m */; };
@@ -1026,7 +1025,6 @@
 		7DA514A52EF82B63000C9995 /* KeychainCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4152F1611FEF19BD00F1908B /* KeychainCoordinator.swift */; };
 		7DA514A62EF82B63000C9995 /* CPListTemplate+Genres.m in Sources */ = {isa = PBXBuildFile; fileRef = 7DD71F9028FB421300327ACE /* CPListTemplate+Genres.m */; };
 		7DA514A72EF82B63000C9995 /* MediaCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41884A4F214BE0D800D2C6B4 /* MediaCollectionViewCell.swift */; };
-		7DA514A82EF82B63000C9995 /* VLCFirstStepsiTunesSyncViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D63C18E18774B1700BD5256 /* VLCFirstStepsiTunesSyncViewController.m */; };
 		7DA514A92EF82B63000C9995 /* EditActions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D4756B023607D49005F670E /* EditActions.swift */; };
 		7DA514AA2EF82B63000C9995 /* VLCOpenInActivity.m in Sources */ = {isa = PBXBuildFile; fileRef = 8F91EC78195CEC7900F5BCBA /* VLCOpenInActivity.m */; };
 		7DA514AB2EF82B63000C9995 /* VLCNetworkServerBrowserVLCMedia+SFTP.m in Sources */ = {isa = PBXBuildFile; fileRef = 7D38BF8F249799CA00902087 /* VLCNetworkServerBrowserVLCMedia+SFTP.m */; };
@@ -2259,8 +2257,6 @@
 		7D5FA768305DCC6D00A17B1B /* TestHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestHelper.swift; sourceTree = "<group>"; };
 		7D6262181C18AECD00F7CB24 /* VLCDeletionCapableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = VLCDeletionCapableViewController.h; sourceTree = "<group>"; };
 		7D6262191C18AECD00F7CB24 /* VLCDeletionCapableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = VLCDeletionCapableViewController.m; sourceTree = "<group>"; };
-		7D63C18D18774B1700BD5256 /* VLCFirstStepsiTunesSyncViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = VLCFirstStepsiTunesSyncViewController.h; path = Sources/Onboarding/VLCFirstStepsiTunesSyncViewController.h; sourceTree = SOURCE_ROOT; };
-		7D63C18E18774B1700BD5256 /* VLCFirstStepsiTunesSyncViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = VLCFirstStepsiTunesSyncViewController.m; path = Sources/Onboarding/VLCFirstStepsiTunesSyncViewController.m; sourceTree = SOURCE_ROOT; };
 		7D685A861AAF73DD006CD82A /* af */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = af; path = af.lproj/Localizable.strings; sourceTree = "<group>"; };
 		7D685A8B1AAF73F2006CD82A /* be */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = be; path = be.lproj/Localizable.strings; sourceTree = "<group>"; };
 		7D685A901AAF7406006CD82A /* fo */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; lineEnding = 0; name = fo; path = fo.lproj/Localizable.strings; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.simpleColoring; };
@@ -3543,8 +3539,6 @@
 				7DC19ADD1868C7BB00810BF7 /* VLCFirstStepsViewController.m */,
 				7DBF60592B5D5A6200F16BB4 /* VLCFirstStepsDonateViewController.h */,
 				7DBF60582B5D5A6100F16BB4 /* VLCFirstStepsDonateViewController.m */,
-				7D63C18D18774B1700BD5256 /* VLCFirstStepsiTunesSyncViewController.h */,
-				7D63C18E18774B1700BD5256 /* VLCFirstStepsiTunesSyncViewController.m */,
 				7DF1A0012F00000000C0FFEE /* VLCFirstStepsPhotosViewController.h */,
 				7DF1A0022F00000000C0FFEE /* VLCFirstStepsPhotosViewController.m */,
 				7DF1A0052F00000000C0FFEE /* VLCFirstStepsExternalFolderViewController.h */,
@@ -6691,7 +6685,6 @@
 				7D4BE4F4301A3D1300277F3E /* VLCSavedServerList.m in Sources */,
 				7D4BE4F1301A3A0100277F3E /* VLCArtworkTile.m in Sources */,
 				7DB748913046DE010073F784 /* VLCRadioService.m in Sources */,
-				7D63C19018774B1700BD5256 /* VLCFirstStepsiTunesSyncViewController.m in Sources */,
 				6D4756B123607D4A005F670E /* EditActions.swift in Sources */,
 				8F91EC79195CEC7900F5BCBA /* VLCOpenInActivity.m in Sources */,
 				7D50F922301129F800005A38 /* RadioStationEntity.swift in Sources */,
@@ -7076,7 +7069,6 @@
 				7DA514A62EF82B63000C9995 /* CPListTemplate+Genres.m in Sources */,
 				7DA514A72EF82B63000C9995 /* MediaCollectionViewCell.swift in Sources */,
 				D94D72AF2F3A305A007A5B75 /* CurrentlyPlayingCollectionModel.swift in Sources */,
-				7DA514A82EF82B63000C9995 /* VLCFirstStepsiTunesSyncViewController.m in Sources */,
 				7DA514A92EF82B63000C9995 /* EditActions.swift in Sources */,
 				7DA514AA2EF82B63000C9995 /* VLCOpenInActivity.m in Sources */,
 				7DCFE6613017F3B700803FD0 /* InboxManager.swift in Sources */,

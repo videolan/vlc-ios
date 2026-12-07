@@ -23,7 +23,6 @@
                 <outlet property="view" destination="iN0-l3-epB" id="btM-3L-X04"/>
                 <outletCollection property="images" destination="Jxb-R3-e1c" id="FCe-c8-6kr"/>
                 <outletCollection property="images" destination="Xe8-tw-eMr" id="Hz4-5l-qbO"/>
-                <outletCollection property="centralParts" destination="lry-4M-DKD" id="xVm-ev-ycq"/>
                 <outletCollection property="centralParts" destination="CEJ-v4-pmu" id="lZ5-mS-aCb"/>
                 <outletCollection property="centralParts" destination="FS3-Ul-viJ" id="48E-aR-j6S"/>
                 <outletCollection property="labelHeightConstraints" destination="p25-Na-NMh" id="sCt-7T-TmI"/>
@@ -117,47 +116,6 @@
                 <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="LJX-im-o5c" secondAttribute="trailing" id="zlQ-Rm-qa1"/>
             </constraints>
             <point key="canvasLocation" x="83" y="13"/>
-        </view>
-        <view hidden="YES" clipsSubviews="YES" contentMode="scaleToFill" restorationIdentifier="VLCFirstStepsiTunesSyncViewController" id="lry-4M-DKD" userLabel="central_iTunes">
-            <rect key="frame" x="0.0" y="0.0" width="373.5" height="383"/>
-            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-            <subviews>
-                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="laptop" translatesAutoresizingMaskIntoConstraints="NO" id="DnR-pT-7GV">
-                    <rect key="frame" x="0.0" y="-20" width="225" height="323"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="323" id="MCZ-Jv-axj"/>
-                        <constraint firstAttribute="width" constant="225" id="oOa-e2-Hw8"/>
-                    </constraints>
-                </imageView>
-                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="cable" translatesAutoresizingMaskIntoConstraints="NO" id="VEX-jS-6ai">
-                    <rect key="frame" x="179" y="62" width="168" height="341"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="341" id="coL-Ww-raE"/>
-                        <constraint firstAttribute="width" constant="168" id="tCq-dQ-G9E"/>
-                    </constraints>
-                </imageView>
-                <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="phone" translatesAutoresizingMaskIntoConstraints="NO" id="tma-Zh-2bB">
-                    <rect key="frame" x="265" y="132" width="109" height="211"/>
-                    <constraints>
-                        <constraint firstAttribute="width" constant="109" id="A1f-jJ-KG2"/>
-                        <constraint firstAttribute="height" constant="211" id="GIs-NJ-fwf"/>
-                    </constraints>
-                </imageView>
-            </subviews>
-            <viewLayoutGuide key="safeArea" id="OZs-xI-4Xb"/>
-            <color key="backgroundColor" red="0.96078431369999995" green="0.73725490199999999" blue="0.40784313729999999" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
-            <constraints>
-                <constraint firstItem="tma-Zh-2bB" firstAttribute="leading" secondItem="VEX-jS-6ai" secondAttribute="trailing" constant="-82" id="5bt-7s-H1g"/>
-                <constraint firstAttribute="trailing" secondItem="tma-Zh-2bB" secondAttribute="trailing" constant="20" id="Am8-VB-zzT"/>
-                <constraint firstAttribute="bottom" secondItem="VEX-jS-6ai" secondAttribute="bottom" constant="-20" id="CUs-74-DHF"/>
-                <constraint firstItem="DnR-pT-7GV" firstAttribute="leading" secondItem="lry-4M-DKD" secondAttribute="leading" id="H9g-Hs-1a3"/>
-                <constraint firstItem="tma-Zh-2bB" firstAttribute="bottom" secondItem="VEX-jS-6ai" secondAttribute="bottom" constant="-60" id="RJQ-Wk-UJf"/>
-                <constraint firstItem="DnR-pT-7GV" firstAttribute="top" secondItem="lry-4M-DKD" secondAttribute="top" constant="-20" id="Teq-FD-WZR"/>
-                <constraint firstItem="DnR-pT-7GV" firstAttribute="bottom" secondItem="VEX-jS-6ai" secondAttribute="bottom" constant="-100" id="YcF-Da-Vmw"/>
-                <constraint firstItem="VEX-jS-6ai" firstAttribute="leading" secondItem="DnR-pT-7GV" secondAttribute="trailing" constant="-46" id="jNJ-5w-RdL"/>
-            </constraints>
-            <freeformSimulatedSizeMetrics key="simulatedDestinationMetrics"/>
-            <point key="canvasLocation" x="-1283" y="-581"/>
         </view>
         <view hidden="YES" contentMode="scaleToFill" restorationIdentifier="VLCFirstStepsWifiSharingViewController" id="CEJ-v4-pmu" userLabel="central_wifi">
             <rect key="frame" x="0.0" y="0.0" width="340" height="340"/>
@@ -306,13 +264,10 @@
     <resources>
         <image name="Lunettes" width="128" height="128"/>
         <image name="box" width="64" height="64"/>
-        <image name="cable" width="310" height="669"/>
         <image name="cloudDownload" width="64" height="64"/>
         <image name="dropBox" width="64" height="64"/>
         <image name="googleDrive" width="64" height="64"/>
-        <image name="laptop" width="344.5" height="480.5"/>
         <image name="oneDrive" width="64" height="64"/>
-        <image name="phone" width="218" height="423"/>
         <image name="whiteExternalFolderiPhone" width="453" height="499.5"/>
         <image name="whitePhotosiPhone" width="453" height="499.5"/>
         <image name="whiteCloudiPhone" width="340" height="376.5"/>
