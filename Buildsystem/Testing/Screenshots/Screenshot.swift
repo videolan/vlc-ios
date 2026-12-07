@@ -27,7 +27,9 @@ class Screenshot: XCTestCase {
 
         var arguments = ["-kVLCHasActiveSubscription", "YES",
                          "-hasLaunchedBefore", "YES",
-                         "-darkMode", "2"]
+                         "-darkMode", "2",
+                         "-VLCPlayerDisplayControllerDisplayMode", "0",
+                         "-TabBarIndex", "0"]
         if let language = environment["VLC_SCREENSHOTS_LANGUAGE"], !language.isEmpty {
             arguments += ["-AppleLanguages", "(\(language))"]
         }
