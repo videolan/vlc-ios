@@ -423,8 +423,14 @@ private extension MediaLibraryService {
             VLCMigrationCursor.complete(.banLogsFolder)
         }
 
-        FileManager.default.createFile(atPath: "\(path)/\(NSLocalizedString("MEDIALIBRARY_FILES_PLACEHOLDER", comment: ""))", contents: nil, attributes: nil)
-        try? FileManager.default.removeItem(atPath: "\(path)/\(NSLocalizedString("MEDIALIBRARY_ADDING_PLACEHOLDER", comment: ""))")
+        DispatchQueue.global(qos: .utility).async {
+            let fileManager = FileManager.default
+            let placeholderPath = "\(path)/\(NSLocalizedString("MEDIALIBRARY_FILES_PLACEHOLDER", comment: ""))"
+            if !fileManager.fileExists(atPath: placeholderPath) {
+                fileManager.createFile(atPath: placeholderPath, contents: nil, attributes: nil)
+            }
+            try? fileManager.removeItem(atPath: "\(path)/\(NSLocalizedString("MEDIALIBRARY_ADDING_PLACEHOLDER", comment: ""))")
+        }
 
         let entryPoint = "file://" + path + "/"
         let isIndexed = privateMediaLib.isIndexed(entryPoint)
