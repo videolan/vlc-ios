@@ -171,12 +171,18 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
         setupScrollView()
         setupGestureRecognizer()
         showCheckmark(false)
-        deleteButton.setTitle(NSLocalizedString("BUTTON_DELETE", comment: ""), for: .normal)
+        deleteButton.setTitle(nil, for: .normal)
+        let deleteImage = UIImage(named: "delete")?.withRenderingMode(.alwaysTemplate)
+        deleteButton.setImage(deleteImage, for: .normal)
+        deleteButton.tintColor = .white
         deleteButton.accessibilityLabel = NSLocalizedString("BUTTON_DELETE", comment: "")
         deleteButton.accessibilityHint = NSLocalizedString("DELETE_HINT", comment: "")
         deleteButton.layer.cornerRadius = 5.0
         deleteButton.backgroundColor = .systemRed
-        enqueueButton.setTitle(NSLocalizedString("ENQUEUE_LABEL", comment: ""), for: .normal)
+        enqueueButton.setTitle(nil, for: .normal)
+        let enqueueImage = UIImage(named: "playNextInQueue")?.withRenderingMode(.alwaysTemplate)
+        enqueueButton.setImage(enqueueImage, for: .normal)
+        enqueueButton.tintColor = .white
         enqueueButton.accessibilityLabel = NSLocalizedString("ENQUEUE_LABEL", comment: "")
         enqueueButton.accessibilityHint = NSLocalizedString("APPEND_TO_QUEUE_HINT", comment: "")
         enqueueButton.layer.cornerRadius = 5.0
