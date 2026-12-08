@@ -13,4 +13,5 @@ void _notAMethod(void)
 {
     NSLocalizedString(@"STORE_DESCRIPTION", nil);
     NSLocalizedString(@"STORE_DESCRIPTION_TV", nil);
+    NSLocalizedString(@"ONAIR_ZERO_SUBTITLE", nil);
 }

@@ -177,6 +177,7 @@
 "ONAIR" = "On Air";
 "ONAIR_ZERO_TITLE" = "Everything you follow, in one place";
 "ONAIR_ZERO_SUBTITLE" = "Start with any of the three. Your favorites stay on this device.";
+"ONAIR_ZERO_SUBTITLE_TWO" = "Start with either one. Your favorites stay on this device.";
 "ONAIR_CONTINUE" = "Continue";
 "ONAIR_CONTINUE_PAUSED" = "Paused %@";
 "ONAIR_ADD" = "Add";

@@ -231,7 +231,6 @@ static CGFloat const kVLCOnAirRailSpacing = 12.0;
         [sections addObject:@(VLCOnAirSectionRadioRecent)];
     }
     [sections addObject:@(VLCOnAirSectionPodcasts)];
-    [sections addObject:@(VLCOnAirSectionTV)];
 
     _visibleSections = sections;
 }
@@ -373,7 +372,7 @@ static CGFloat const kVLCOnAirRailSpacing = 12.0;
     subtitleLabel.font = [UIFont systemFontOfSize:15.0];
     subtitleLabel.numberOfLines = 0;
     subtitleLabel.textColor = themeColors.cellDetailTextColor;
-    subtitleLabel.text = NSLocalizedString(@"ONAIR_ZERO_SUBTITLE", nil);
+    subtitleLabel.text = NSLocalizedString(@"ONAIR_ZERO_SUBTITLE_TWO", nil);
     [header addSubview:subtitleLabel];
 
     [NSLayoutConstraint activateConstraints:@[
