@@ -285,7 +285,6 @@
 "PLAYBACK_LIVE_STREAM" = "LIVE";
 "VIDEO_FILTER" = "Video Filters";
 "VIDEO_FILTER_RESET_BUTTON" = "Reset Video Filters";
-"VIDEO_ASPECT_RATIO_BUTTON" = "Video aspect ratio";
 "BWD_BUTTON" = "Jump Backward";
 "FWD_BUTTON" = "Jump Forward";
 "PLAY_BUTTON" = "Play";
@@ -356,8 +355,6 @@
 "WEBINTF_AUTH_WRONG_PASSCODE" = "Wrong passcode.<br>Remaining attempts: ";
 "WEBINTF_AUTH_BANNED" = "You entered too many wrong passcodes.<br>Please restart VLC and try again.";
 
-"DURATION" = "Duration";
-"TITLE" = "Title";
 "ROTATE_BUTTON" = "Rotate"; /* Accessibility label for rotate button on the player */
 "ROTATE_BUTTON_HINT" = "Toggles the video player between landscape and portrait mode."; /* Accessibility hint for rotate button on the player */
 
@@ -411,7 +408,6 @@
 // MARK: - Drag and Drop
 
 "PROTOCOL_NOT_SELECTED" = "Protocol not selected";
-"Settings" = "Settings";
 "SETTINGS_ABOUT" = "About VLC";
 "SETTINGS_DOCUMENTATION" = "Documentation";
 "SETTINGS_DONATE" = "Donate to VideoLAN";
