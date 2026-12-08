@@ -1,6 +1,6 @@
 "STORE_DESCRIPTION" = "VLC is a free and open source cross-platform multimedia player.\nIt can play all your movies, shows and music in most formats directly without conversion.\nIt allows file synchronization with Dropbox, GDrive, OneDrive, Box, iCloud Drive, iTunes, direct downloads and through Wi-Fi sharing as well as streaming from SMB, FTP, SFTP, NFS, UPnP/DLNA media servers and the web.\nVLC offers support for advanced subtitles including full SSA compatibility, multi-track audio, playback speed control and rendering through Chromecast.\n\nVLC is completely free and open source.";
 
-"STORE_DESCRIPTION_TV" = "VLC is a free and open source cross-platform multimedia player.\nIt can play all your movies, shows and music in most formats directly without conversion.\nIt allows Remote Playback from your Mac or PC via a Web UI as well as streaming from SMB, FTP, SFTP, NFS, UPnP/DLNA media servers and the web.\nVLC offers support for advanced subtitles including full SSA compatibility, multi-track audio, and playback speed control.\n\nVLC is completely free and open source.\n\nArtwork is provided by TMDb, which is a community maintained movie database.";
+"STORE_DESCRIPTION_TV" = "VLC is a free and open source cross-platform multimedia player.\nIt can play all your movies, shows and music in most formats directly without conversion.\nIt allows Remote Playback from your Mac or PC via a Web UI as well as streaming from SMB, FTP, SFTP, NFS, UPnP/DLNA media servers and the web.\nVLC offers support for advanced subtitles including full SSA compatibility, multi-track audio, and playback speed control.\n\nVLC is completely free and open source.\n\nArtwork is provided by TMDb, which is a community-maintained movie database.";
 
 "CHOOSE_TITLE" = "Choose Title";
 "CHOOSE_CHAPTER" = "Choose Chapter";
@@ -20,8 +20,8 @@
 "RESOLUTION_CLASS_SD" = "SD";
 "FORMAT_AUDIO_TRACKS" = "%i audio tracks";
 "ONE_AUDIO_TRACK" = "One audio track";
-"FORMAT_SPU_TRACKS" = "%i subtitles tracks";
-"ONE_SPU_TRACK" = "One subtitles track";
+"FORMAT_SPU_TRACKS" = "%i subtitle tracks";
+"ONE_SPU_TRACK" = "One subtitle track";
 "TRACKS" = "%i Tracks";
 "TRACK" = "%i Track";
 "TRACKS_DURATION" = "%u tracks, duration: %@";
@@ -139,7 +139,7 @@
 "TRANSFER_BANNER_SHOW" = "Show Status Banner";
 "DOWNLOADS_SECTION_COMPLETED" = "Completed";
 "DOWNLOAD_FILE_UNAVAILABLE" = "This file is no longer available. It may have been moved, renamed or deleted.";
-"ERROR_NUMBER" = "Error %i occured";
+"ERROR_NUMBER" = "Error %i occurred";
 "DOWNLOAD_FAILED" = "Download failed";
 "FILE_NOT_SUPPORTED" = "File format not supported";
 "FILE_NOT_SUPPORTED_LONG" = "The file format used by %@ is not supported by this version of VLC.";
@@ -226,7 +226,7 @@
 "GDRIVE_ERROR_FETCHING_FILES" = "Error while fetching files";
 "GDRIVE_DOWNLOAD_SUCCESSFUL" = "Your file has been successfully downloaded";
 "GDRIVE_DOWNLOAD_SUCCESSFUL_TITLE" = "SUCCESS";
-"GDRIVE_ERROR_DOWNLOADING_FILE" = "An error occured while downloading";
+"GDRIVE_ERROR_DOWNLOADING_FILE" = "An error occurred while downloading";
 "GDRIVE_ERROR_DOWNLOADING_FILE_TITLE" = "ERROR";
 "GDRIVE_MY_DRIVE" = "My Drive";
 "GDRIVE_SHARED_WITH_ME" = "Shared with me";
@@ -271,7 +271,7 @@
 "EMPTY_HISTORY_DESCRIPTION" = "No media yet.";
 
 "EMPTY_MEDIA_LIST" = "Empty Media List";
-"EMPTY_MEDIA_LIST_DESCRIPTION" = "The media list is empty therefore the playback could not start";
+"EMPTY_MEDIA_LIST_DESCRIPTION" = "The media list is empty, so playback could not start.";
 
 "PLAYBACK_SCRUB_HELP" = "Slide your finger up to adjust the scrubbing rate.";
 "PLAYBACK_SCRUB_HIGH" = "High-Speed Scrubbing";
@@ -292,7 +292,7 @@
 "NEXT_BUTTON" = "Next";
 "PREV_BUTTON" = "Previous";
 "PLAY_ALL_BUTTON" = "Play all";
-"PLAY_ALL_HINT" = "Play all the medias in the collection";
+"PLAY_ALL_HINT" = "Play all media in the collection";
 
 "RESET_VIDEO_FILTERS" = "Do you want to reset the video filters?";
 "RESET_PLAYBACK_SPEED" = "Do you want to reset the playback speed?";
@@ -366,7 +366,7 @@
 "HTTP_SERVER_OFF" = "Enable Remote Playback";
 "HTTP_UPLOAD_QR_CODE" = "QR code for the server address";
 "CACHED_MEDIA" = "Cached Media";
-"CACHED_MEDIA_LONG" = "Media shown here is stored locally on your Apple TV. Note that contents can be removed by the operating system without prior notice anytime when VLC is not running in case your device runs out of storage.";
+"CACHED_MEDIA_LONG" = "Media shown here is stored locally on your Apple TV. The system may remove it without notice while VLC is not running if your Apple TV runs low on storage.";
 "DOWNLOAD_SUBS_FROM_OSO" = "Download Subtitles...";
 "FOUND_SUBS" = "Found subtitles";
 "NO_SUB_FOUND_OSO" = "No subtitles were found for your media item \"%@\".";
@@ -404,12 +404,12 @@
 // Insert %@ where play-pause-glyph should be placed
 "DELETE_ITEM_HINT" = "Press %@ to Delete"; /* Insert %@ where play-pause-glyph should be placed */
 "DELETE_MESSAGE" = "Confirm the deletion of the selection";
-"DELETE_MESSAGE_PLAYLIST" = "Are you sure to delete the selected playlist?\nAssociated media files won't be deleted.";
-"DELETE_MESSAGE_PLAYLISTS" = "Are you sure to delete the selected playlists?\nAssociated media files won't be deleted.";
-"DELETE_MESSAGE_PLAYLIST_CONTENT" = "Are you sure to remove the selected media from the playlist?\nThey won't be deleted from the disk.";
-"DELETE_MESSAGE_FOLDER" = "Are you sure to delete the selection?\nEvery media file inside the selected folders will be deleted from the disk, too.";
-"DELETE_MESSAGE_EXTERNAL_FOLDER" = "Are you sure to delete the selection?\nThe selected folders and everything inside them will be deleted from the disk. Drives are only removed from the library.";
-"DELETE_MESSAGE_HISTORY" = "Are you sure to remove the selected media from the history?\nThey won't be deleted from the disk, but their playback progress will be lost.";
+"DELETE_MESSAGE_PLAYLIST" = "Are you sure you want to delete the selected playlist?\nAssociated media files won't be deleted.";
+"DELETE_MESSAGE_PLAYLISTS" = "Are you sure you want to delete the selected playlists?\nAssociated media files won't be deleted.";
+"DELETE_MESSAGE_PLAYLIST_CONTENT" = "Are you sure you want to remove the selected media from the playlist?\nThey won't be deleted from the disk.";
+"DELETE_MESSAGE_FOLDER" = "Are you sure you want to delete the selection?\nEvery media file inside the selected folders will be deleted from the disk, too.";
+"DELETE_MESSAGE_EXTERNAL_FOLDER" = "Are you sure you want to delete the selection?\nThe selected folders and everything inside them will be deleted from the disk. Drives are only removed from the library.";
+"DELETE_MESSAGE_HISTORY" = "Are you sure you want to remove the selected media from the history?\nThey won't be deleted from the disk, but their playback progress will be lost.";
 
 // MARK: - Drag and Drop
 
@@ -578,9 +578,9 @@
 "ALBUM" = "Album";
 "FILENAME" = "Filename";
 "TRACK_NUMBER" = "Track number";
-"NB_AUDIO" = "Number of audio";
+"NB_AUDIO" = "Number of audio files";
 "NB_MEDIA" = "Number of media";
-"NB_VIDEO" = "Number of video";
+"NB_VIDEO" = "Number of video files";
 "NB_ALBUM" = "Number of albums";
 "LAST_PLAYBACK_DATE" = "Last playback date";
 "TRACK_ID" = "Track ID";
@@ -700,7 +700,7 @@
 // MARK: - Local Network
 
 "SMBV1_WARN_TITLE" = "SMBv1 Connection Warning";
-"SMBV1_WARN_DESCRIPTION" = "We detected an old protocol (SMBv1).\nAre you really sure to continue with SMBv1?\nWe advise upgrading or changing your server settings.";
+"SMBV1_WARN_DESCRIPTION" = "We detected an old protocol (SMBv1).\nAre you sure you want to continue with SMBv1?\nWe advise upgrading or changing your server settings.";
 "SMBV1_CONTINUE" = "Continue with SMBv1";
 "SMBV1_NEXT_PROTOCOL" = "Try SMBv2/v3";
 
@@ -727,8 +727,8 @@
 
 "BUTTON_REGROUP" = "Regroup";
 "BUTTON_REGROUP_TITLE" = "Regroup selection";
-"BUTTON_REGROUP_HINT" = "Attempt to regroup automatically single media.";
-"BUTTON_REGROUP_DESCRIPTION" = "Are you sure to attempt to regroup automatically single media?\nThis can take some time.";
+"BUTTON_REGROUP_HINT" = "Attempt to automatically regroup individual media.";
+"BUTTON_REGROUP_DESCRIPTION" = "Are you sure you want to automatically regroup individual media?\nThis can take some time.";
 
 // MARK: - Files.app persistence file
 "MEDIALIBRARY_FILES_PLACEHOLDER" = "Place media here to add them";
@@ -892,7 +892,7 @@
 //MARK: - Playlist Add Action Status
 "ADD_TO_PLAYLIST_STATUS_MESSAGE" = "Added %d media to %@";
 "ADD_ALERT_TITLE" = "Selection found in playlist";
-"ADD_ALERT_MESSAGE_SINGLE" = "You are trying to add a media that is already part of %@";
+"ADD_ALERT_MESSAGE_SINGLE" = "You are trying to add a media item that is already part of %@";
 "ADD_ALERT_MESSAGE_MULTIPLE" = "You are trying to add %d media that are already part of %@";
 
 //MARK: - Last played playlist indicator
@@ -944,7 +944,7 @@
 
 // MARK: - Media library corruption
 "MEDIALIBRARY_CORRUPTION_TITLE" = "Media Library damaged";
-"MEDIALIBRARY_CORRUPTION_MESSAGE" = "VLC needs to rebuild its media library due to corruption. Playlists and playback positions may be lost. Send us the damaged database, which includes the names of your media and playlists, so we can find out why?";
+"MEDIALIBRARY_CORRUPTION_MESSAGE" = "VLC needs to rebuild its media library due to corruption. Playlists and playback positions may be lost. Would you like to send us the damaged database, which includes the names of your media and playlists, so we can find out why?";
 "MEDIALIBRARY_CORRUPTION_SEND" = "Send Report";
 "MEDIALIBRARY_CORRUPTION_DISMISS" = "Don't Send";
 "MEDIALIBRARY_CORRUPTION_EMAIL_TITLE" = "Damaged media library database";
