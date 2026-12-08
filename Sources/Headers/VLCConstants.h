@@ -105,6 +105,8 @@
 #define kVLCSettingShowArtworksDefaultValue @YES
 #define kVLCSettingPlaybackHistory @"PlaybackHistory"
 #define kVLCSettingPlaybackHistoryDefaultValue @YES
+#define kVLCSettingShowTransferStatusBanner @"ShowTransferStatusBanner"
+#define kVLCSettingShowTransferStatusBannerDefaultValue @YES
 #define kVLCSettingsDisableGrouping @"MLDisableGrouping"
 #define kVLCkVLCSettingsDisableGroupingDefaultValue @NO
 #define kVLCSettingCastingAudioPassthrough @"sout-chromecast-audio-passthrough"

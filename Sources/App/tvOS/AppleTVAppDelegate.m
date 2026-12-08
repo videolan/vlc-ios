@@ -71,6 +71,7 @@
                                   kVLCSettingShowThumbnails : kVLCSettingShowThumbnailsDefaultValue,
                                   kVLCSettingShowArtworks : kVLCSettingShowArtworksDefaultValue,
                                   kVLCSettingPlaybackHistory : kVLCSettingPlaybackHistoryDefaultValue,
+                                  kVLCSettingShowTransferStatusBanner : kVLCSettingShowTransferStatusBannerDefaultValue,
                                   kVLCPlayerShouldRememberState: @(YES),
                                   kVLCPlayerUIShouldHide : @(NO),
                                   kVLCForceSMBV1 : @(NO),

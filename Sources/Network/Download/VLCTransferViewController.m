@@ -2,7 +2,7 @@
  * VLCTransferViewController.m
  * VLC for iOS
  *****************************************************************************
- * Copyright (c) 2013-2022 VideoLAN. All rights reserved.
+ * Copyright (c) 2013-2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Authors: Felix Paul Kühne <fkuehne # videolan.org>
@@ -27,6 +27,8 @@
     NSArray<VLCTransferItem *> *_completed;
     NSArray<VLCTransferItem *> *_failed;
     NSDateFormatter *_dateFormatter;
+    UILabel *_bannerLabel;
+    UISwitch *_bannerSwitch;
 }
 @property (strong, nonatomic) UITextField *urlField;
 @property (strong, nonatomic) UIButton *downloadButton;
@@ -92,6 +94,24 @@
     urlField.rightView = rightContainer;
     urlField.rightViewMode = UITextFieldViewModeAlways;
 
+    UILabel *bannerLabel = [[UILabel alloc] init];
+    bannerLabel.translatesAutoresizingMaskIntoConstraints = NO;
+    bannerLabel.font = [UIFont preferredFontForTextStyle:UIFontTextStyleBody];
+    bannerLabel.adjustsFontForContentSizeCategory = YES;
+    bannerLabel.numberOfLines = 0;
+    bannerLabel.text = NSLocalizedString(@"TRANSFER_BANNER_SHOW", nil);
+    bannerLabel.isAccessibilityElement = NO;
+    [fieldsContainer addSubview:bannerLabel];
+    _bannerLabel = bannerLabel;
+
+    UISwitch *bannerSwitch = [[UISwitch alloc] init];
+    bannerSwitch.translatesAutoresizingMaskIntoConstraints = NO;
+    bannerSwitch.accessibilityLabel = bannerLabel.text;
+    [bannerSwitch setContentCompressionResistancePriority:UILayoutPriorityRequired forAxis:UILayoutConstraintAxisHorizontal];
+    [bannerSwitch addTarget:self action:@selector(toggleStatusBanner:) forControlEvents:UIControlEventValueChanged];
+    [fieldsContainer addSubview:bannerSwitch];
+    _bannerSwitch = bannerSwitch;
+
     UITableView *downloadsTable = [[UITableView alloc] initWithFrame:CGRectZero style:UITableViewStylePlain];
     downloadsTable.translatesAutoresizingMaskIntoConstraints = NO;
     downloadsTable.alwaysBounceVertical = YES;
@@ -123,7 +143,14 @@
         [urlField.leadingAnchor constraintEqualToAnchor:contentGuide.leadingAnchor],
         [urlField.trailingAnchor constraintEqualToAnchor:contentGuide.trailingAnchor],
         [urlField.heightAnchor constraintGreaterThanOrEqualToConstant:50],
-        [fieldsContainer.bottomAnchor constraintEqualToAnchor:urlField.bottomAnchor constant:14],
+
+        [bannerLabel.topAnchor constraintEqualToAnchor:urlField.bottomAnchor constant:8],
+        [bannerLabel.leadingAnchor constraintEqualToAnchor:contentGuide.leadingAnchor],
+        [bannerLabel.trailingAnchor constraintEqualToAnchor:bannerSwitch.leadingAnchor constant:-12],
+        [bannerLabel.heightAnchor constraintGreaterThanOrEqualToConstant:44],
+        [bannerSwitch.trailingAnchor constraintEqualToAnchor:contentGuide.trailingAnchor],
+        [bannerSwitch.centerYAnchor constraintEqualToAnchor:bannerLabel.centerYAnchor],
+        [fieldsContainer.bottomAnchor constraintEqualToAnchor:bannerLabel.bottomAnchor constant:6],
 
         [downloadsTable.topAnchor constraintEqualToAnchor:fieldsContainer.bottomAnchor],
         [downloadsTable.leadingAnchor constraintEqualToAnchor:safe.leadingAnchor],
@@ -174,6 +201,7 @@
     [sharedMenuController setMenuItems:@[pasteAndLoadItem]];
     [sharedMenuController update];
 
+    _bannerSwitch.on = [[NSUserDefaults standardUserDefaults] boolForKey:kVLCSettingShowTransferStatusBanner];
     [self _reloadTransfers];
     [super viewWillAppear:animated];
 }
@@ -200,6 +228,7 @@
     self.downloadButton.tintColor = [UIColor whiteColor];
     [self.downloadButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     self.fieldClearButton.tintColor = colors.textfieldPlaceholderColor;
+    _bannerLabel.textColor = colors.cellTextColor;
     self.downloadsTable.backgroundColor = colors.background;
     self.view.backgroundColor = colors.background;
     [self.downloadsTable reloadData];
@@ -241,6 +270,11 @@
         container.frame = CGRectMake(0, 0, downloadSize + trailingPad, downloadSize);
     }
     self.urlField.rightView = container;
+}
+
+- (void)toggleStatusBanner:(UISwitch *)sender
+{
+    [[NSUserDefaults standardUserDefaults] setBool:sender.on forKey:kVLCSettingShowTransferStatusBanner];
 }
 
 - (BOOL)canPerformAction:(SEL)action withSender:(id)sender

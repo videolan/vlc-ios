@@ -134,6 +134,9 @@
 "TRANSFERS_IN_PROGRESS" = "In progress";
 "TRANSFER_FAILED" = "Transfer failed";
 "TRANSFERS_COUNT_FORMAT" = "%lu transfers";
+"SHOW_TRANSFERS" = "Show Transfers";
+"TRANSFER_BANNER_DONT_SHOW_AGAIN" = "Don't Show Again";
+"TRANSFER_BANNER_SHOW" = "Show Status Banner";
 "DOWNLOADS_SECTION_COMPLETED" = "Completed";
 "DOWNLOAD_FILE_UNAVAILABLE" = "This file is no longer available. It may have been moved, renamed or deleted.";
 "ERROR_NUMBER" = "Error %i occured";

@@ -26,8 +26,14 @@
     NSLayoutConstraint *_bannerTopConstraint;
     BOOL _hideScheduled;
     BOOL _dismissed;
+    BOOL _enabled;
 }
 @end
+
+#if !TARGET_OS_TV
+@interface VLCTransferStatusBannerController () <UIContextMenuInteractionDelegate>
+@end
+#endif
 
 @implementation VLCTransferStatusBannerController
 
@@ -38,6 +44,7 @@
     if (self) {
         _containerView = containerView;
         _delegate = delegate;
+        _enabled = [[NSUserDefaults standardUserDefaults] boolForKey:kVLCSettingShowTransferStatusBanner];
 
         _bannerLayoutGuide = [[UILayoutGuide alloc] init];
         [containerView addLayoutGuide:_bannerLayoutGuide];
@@ -59,8 +66,22 @@
                                selector:@selector(themeDidChange:)
                                    name:kVLCThemeDidChangeNotification
                                  object:nil];
+        [notificationCenter addObserver:self
+                               selector:@selector(userDefaultsDidChange:)
+                                   name:NSUserDefaultsDidChangeNotification
+                                 object:nil];
     }
     return self;
+}
+
+- (void)userDefaultsDidChange:(NSNotification *)notification
+{
+    BOOL enabled = [[NSUserDefaults standardUserDefaults] boolForKey:kVLCSettingShowTransferStatusBanner];
+    if (enabled == _enabled) {
+        return;
+    }
+    _enabled = enabled;
+    [self _updateBanner];
 }
 
 - (void)transferStateDidChange:(NSNotification *)notification
@@ -85,6 +106,10 @@
         return;
     }
     if (_dismissed) {
+        return;
+    }
+    if (!_enabled) {
+        [self _hideBanner];
         return;
     }
     _hideScheduled = NO;
@@ -186,6 +211,16 @@
                 typeof(self) strongSelf = weakSelf;
                 [strongSelf->_delegate transferStatusBannerWasTapped:strongSelf];
             };
+#if !TARGET_OS_TV
+            [banner addInteraction:[[UIContextMenuInteraction alloc] initWithDelegate:self]];
+            banner.accessibilityCustomActions = [banner.accessibilityCustomActions arrayByAddingObject:
+                [[UIAccessibilityCustomAction alloc] initWithName:NSLocalizedString(@"TRANSFER_BANNER_DONT_SHOW_AGAIN", nil)
+                                                    actionHandler:^BOOL(UIAccessibilityCustomAction *action) {
+                    [[NSUserDefaults standardUserDefaults] setBool:NO forKey:kVLCSettingShowTransferStatusBanner];
+                    UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, nil);
+                    return YES;
+                }]];
+#endif
         } else {
             banner.userInteractionEnabled = NO;
         }
@@ -255,5 +290,29 @@
     }
     return guide ?: container.safeAreaLayoutGuide;
 }
+
+#if !TARGET_OS_TV
+- (UIContextMenuConfiguration *)contextMenuInteraction:(UIContextMenuInteraction *)interaction
+                        configurationForMenuAtLocation:(CGPoint)location
+{
+    return [UIContextMenuConfiguration configurationWithIdentifier:nil
+                                                   previewProvider:nil
+                                                    actionProvider:^UIMenu *(NSArray<UIMenuElement *> *suggestedActions) {
+        UIAction *showTransfers = [UIAction actionWithTitle:NSLocalizedString(@"SHOW_TRANSFERS", nil)
+                                                      image:nil
+                                                 identifier:nil
+                                                    handler:^(UIAction *action) {
+            [self->_delegate transferStatusBannerWasTapped:self];
+        }];
+        UIAction *dontShowAgain = [UIAction actionWithTitle:NSLocalizedString(@"TRANSFER_BANNER_DONT_SHOW_AGAIN", nil)
+                                                      image:nil
+                                                 identifier:nil
+                                                    handler:^(UIAction *action) {
+            [[NSUserDefaults standardUserDefaults] setBool:NO forKey:kVLCSettingShowTransferStatusBanner];
+        }];
+        return [UIMenu menuWithChildren:@[showTransfers, dontShowAgain]];
+    }];
+}
+#endif
 
 @end
