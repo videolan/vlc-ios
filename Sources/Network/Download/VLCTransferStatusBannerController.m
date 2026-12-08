@@ -209,6 +209,9 @@
         if ([_delegate respondsToSelector:@selector(transferStatusBannerWasTapped:)]) {
             banner.onTap = ^{
                 typeof(self) strongSelf = weakSelf;
+                if (!strongSelf) {
+                    return;
+                }
                 [strongSelf->_delegate transferStatusBannerWasTapped:strongSelf];
             };
 #if !TARGET_OS_TV
