@@ -17,6 +17,7 @@
 @interface VLCDownloadStatusBanner ()
 {
     VLCDownloadProgressView *_progressView;
+    UIPanGestureRecognizer *_panRecognizer;
 }
 @end
 
@@ -55,9 +56,16 @@
 
     UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc] initWithTarget:self action:@selector(handleTap)];
     [self addGestureRecognizer:tap];
+    _panRecognizer = [[UIPanGestureRecognizer alloc] initWithTarget:self action:@selector(handlePan:)];
+    [self addGestureRecognizer:_panRecognizer];
     self.userInteractionEnabled = YES;
     self.isAccessibilityElement = YES;
     self.accessibilityTraits = UIAccessibilityTraitButton;
+    self.accessibilityCustomActions = @[
+        [[UIAccessibilityCustomAction alloc] initWithName:NSLocalizedString(@"BUTTON_DISMISS", nil)
+                                                   target:self
+                                                 selector:@selector(accessibilityDismiss)],
+    ];
 
     [self applyTheme];
 
@@ -113,6 +121,86 @@
     if (self.onTap) {
         self.onTap();
     }
+}
+
+- (BOOL)gestureRecognizerShouldBegin:(UIGestureRecognizer *)gestureRecognizer
+{
+    if (gestureRecognizer != _panRecognizer) {
+        return [super gestureRecognizerShouldBegin:gestureRecognizer];
+    }
+    CGPoint velocity = [_panRecognizer velocityInView:self];
+    return fabs(velocity.x) > fabs(velocity.y);
+}
+
+- (void)handlePan:(UIPanGestureRecognizer *)recognizer
+{
+    CGFloat width = CGRectGetWidth(self.bounds);
+    if (width <= 0.0) {
+        return;
+    }
+    CGFloat translation = [recognizer translationInView:self.superview].x;
+
+    switch (recognizer.state) {
+        case UIGestureRecognizerStateBegan:
+        case UIGestureRecognizerStateChanged:
+            self.transform = CGAffineTransformMakeTranslation(translation, 0.0);
+            self.alpha = 1.0 - fmin(fabs(translation) / width, 1.0);
+            break;
+        case UIGestureRecognizerStateEnded: {
+            CGFloat velocity = [recognizer velocityInView:self.superview].x;
+            BOOL dismiss = fabs(velocity) > 500.0 ? velocity * translation > 0.0 : fabs(translation) > width * 0.3;
+            if (dismiss) {
+                [self dismissAnimated];
+            } else {
+                [self restorePosition];
+            }
+            break;
+        }
+        default:
+            [self restorePosition];
+            break;
+    }
+}
+
+- (void)restorePosition
+{
+    [UIView animateWithDuration:0.25
+                          delay:0.0
+         usingSpringWithDamping:1.0
+          initialSpringVelocity:0.0
+                        options:UIViewAnimationOptionAllowUserInteraction | UIViewAnimationOptionBeginFromCurrentState
+                     animations:^{
+        self.transform = CGAffineTransformIdentity;
+        self.alpha = 1.0;
+    } completion:nil];
+}
+
+- (void)dismissAnimated
+{
+    CGFloat offset = self.transform.tx;
+    CGAffineTransform target = self.transform;
+    if (offset != 0.0 && !UIAccessibilityIsReduceMotionEnabled()) {
+        CGFloat distance = CGRectGetWidth(self.superview.bounds);
+        target = CGAffineTransformMakeTranslation(offset > 0.0 ? distance : -distance, 0.0);
+    }
+    [UIView animateWithDuration:0.2
+                          delay:0.0
+                        options:UIViewAnimationOptionCurveEaseOut | UIViewAnimationOptionBeginFromCurrentState
+                     animations:^{
+        self.transform = target;
+        self.alpha = 0.0;
+    } completion:^(BOOL finished) {
+        if (self.onDismiss) {
+            self.onDismiss();
+        }
+        UIAccessibilityPostNotification(UIAccessibilityLayoutChangedNotification, nil);
+    }];
+}
+
+- (BOOL)accessibilityDismiss
+{
+    [self dismissAnimated];
+    return YES;
 }
 
 @end

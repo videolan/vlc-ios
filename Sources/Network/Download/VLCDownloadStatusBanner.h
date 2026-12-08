@@ -25,6 +25,7 @@
 @property (nonatomic, assign) BOOL progressKnown;
 
 @property (nonatomic, copy, nullable) void (^onTap)(void);
+@property (nonatomic, copy, nullable) void (^onDismiss)(void);
 
 - (void)applyTheme;
 

@@ -25,6 +25,7 @@
     NSLayoutConstraint *_bottomConstraint;
     NSLayoutConstraint *_bannerTopConstraint;
     BOOL _hideScheduled;
+    BOOL _dismissed;
 }
 @end
 
@@ -79,7 +80,11 @@
     NSUInteger totalCount = items.count;
 
     if (totalCount == 0) {
+        _dismissed = NO;
         [self _scheduleHide];
+        return;
+    }
+    if (_dismissed) {
         return;
     }
     _hideScheduled = NO;
@@ -129,26 +134,38 @@
             [self _updateBanner];
             return;
         }
-        VLCDownloadStatusBanner *banner = self->_banner;
-        if (!banner) {
-            return;
-        }
-        [UIView animateWithDuration:0.25 animations:^{
-            banner.alpha = 0.0;
-            self->_bannerTopConstraint.active = NO;
-            [self->_containerView layoutIfNeeded];
-        } completion:^(BOOL finished) {
-            if (banner.alpha == 0.0) {
-                [banner removeFromSuperview];
-                if (self->_banner == banner) {
-                    self->_banner = nil;
-                    self->_bottomConstraint = nil;
-                    self->_bannerTopConstraint = nil;
-                }
-            }
-            self->_hideScheduled = NO;
-        }];
+        [self _hideBanner];
     });
+}
+
+- (void)_dismissBanner
+{
+    _dismissed = YES;
+    _hideScheduled = NO;
+    [self _hideBanner];
+}
+
+- (void)_hideBanner
+{
+    VLCDownloadStatusBanner *banner = _banner;
+    if (!banner) {
+        return;
+    }
+    [UIView animateWithDuration:0.25 animations:^{
+        banner.alpha = 0.0;
+        self->_bannerTopConstraint.active = NO;
+        [self->_containerView layoutIfNeeded];
+    } completion:^(BOOL finished) {
+        if (banner.alpha == 0.0) {
+            [banner removeFromSuperview];
+            if (self->_banner == banner) {
+                self->_banner = nil;
+                self->_bottomConstraint = nil;
+                self->_bannerTopConstraint = nil;
+            }
+        }
+        self->_hideScheduled = NO;
+    }];
 }
 
 - (void)_ensureBannerInstalled
@@ -163,8 +180,8 @@
     if (!_banner) {
         VLCDownloadStatusBanner *banner = [[VLCDownloadStatusBanner alloc] init];
         banner.alpha = 0.0;
+        __weak typeof(self) weakSelf = self;
         if ([_delegate respondsToSelector:@selector(transferStatusBannerWasTapped:)]) {
-            __weak typeof(self) weakSelf = self;
             banner.onTap = ^{
                 typeof(self) strongSelf = weakSelf;
                 [strongSelf->_delegate transferStatusBannerWasTapped:strongSelf];
@@ -172,6 +189,9 @@
         } else {
             banner.userInteractionEnabled = NO;
         }
+        banner.onDismiss = ^{
+            [weakSelf _dismissBanner];
+        };
         _banner = banner;
     }
     [container addSubview:_banner];
