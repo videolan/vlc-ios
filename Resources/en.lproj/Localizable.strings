@@ -150,7 +150,7 @@
 
 
 "SHARING_ACTION_SHEET_TITLE_CHOOSE_FILE" = "Choose a file to open:";
-"SHARING_ACTIVITY_OPEN_IN_TITLE" = "Open In...";
+"SHARING_ACTIVITY_OPEN_IN_TITLE" = "Open In…";
 "SHARING_ERROR_NO_FILES" = "Could not find any files to share";
 "SHARING_ERROR_NO_APPLICATIONS" = "Could not find any applications to open this type of file";
 "SHARING_SUCCESS_CAMERA_ROLL" = "File was successfully saved to the Camera Roll";
@@ -239,7 +239,7 @@
 "NUM_OF_FILES" = "%i files";
 "ONE_FILE" = "1 file";
 "NO_FILES" = "No supported files";
-"DOWNLOADING" = "Downloading...";
+"DOWNLOADING" = "Downloading…";
 "REMAINING_TIME" = "Remaining time: %@";
 "BIOMETRIC_UNLOCK" = "Unlock Media Library\nCancel to enter Passcode";
 
@@ -367,7 +367,7 @@
 "HTTP_UPLOAD_QR_CODE" = "QR code for the server address";
 "CACHED_MEDIA" = "Cached Media";
 "CACHED_MEDIA_LONG" = "Media shown here is stored locally on your Apple TV. The system may remove it without notice while VLC is not running if your Apple TV runs low on storage.";
-"DOWNLOAD_SUBS_FROM_OSO" = "Download Subtitles...";
+"DOWNLOAD_SUBS_FROM_OSO" = "Download Subtitles…";
 "FOUND_SUBS" = "Found Subtitles";
 "NO_SUB_FOUND_OSO" = "No subtitles were found for your media item \"%@\".";
 "LOAD_EXTERNAL" = "Load External";
@@ -598,7 +598,7 @@
 
 // MARK: - VideoPlayerControls
 
-"SECONDARY_SUBTITLE" = "Secondary Subtitle...";
+"SECONDARY_SUBTITLE" = "Secondary Subtitle…";
 "SUBTITLE_AND_TRACK_BUTTON" = "Subtitles and audio tracks";
 "SUBTITLE_AND_TRACK_HINT" = "Shows the subtitle and audio track options.";
 
