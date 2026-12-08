@@ -2,7 +2,7 @@
 * URL+isHidden.swift
 * VLC for iOS
 *****************************************************************************
-* Copyright (c) 2020 VideoLAN. All rights reserved.
+* Copyright (c) 2020-2026 VideoLAN. All rights reserved.
 *
 * Authors: Edgar Fouillet <vlc # edgar.fouillet.eu>
 *
@@ -29,7 +29,8 @@ extension URL {
             resourceValue.isHidden = hidden
             if path != documentPath
                 && lastPathComponent != NSLocalizedString("MEDIALIBRARY_FILES_PLACEHOLDER", comment: "")
-                && lastPathComponent != NSLocalizedString("MEDIALIBRARY_ADDING_PLACEHOLDER", comment: "") {
+                && lastPathComponent != NSLocalizedString("MEDIALIBRARY_ADDING_PLACEHOLDER", comment: "")
+                && isHidden() != hidden {
                 // Hiding Documents folder is a nonsense, therefore we hide its content.
                 // Do not hide MEDIALIBRARY_ files, this one should always be shown so VLC directory will appear
                 // in Files.app and show feedback there.
@@ -45,7 +46,7 @@ extension URL {
                 recursive = false
             }
             do {
-                let content = try FileManager.default.contentsOfDirectory(at: self, includingPropertiesForKeys: nil, options: [])
+                let content = try FileManager.default.contentsOfDirectory(at: self, includingPropertiesForKeys: [.isHiddenKey], options: [])
                 for var element in content {
                     element.setHidden(hidden, recursive: recursive)
                 }
