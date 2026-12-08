@@ -33,6 +33,7 @@
 
     NSString *_customerID;
     NSString *_uuid;
+    NSMutableArray<NSInvocation *> *_pendingCustomerContinuations;
 
     NSString *_paymentMethod;
 
@@ -567,25 +568,34 @@
 
 - (void)handleCustomerToContinueWithTarget:(id)target selector:(SEL)action
 {
+    NSInvocation *continuation = [NSInvocation invocationWithMethodSignature:[target methodSignatureForSelector:action]];
+    continuation.target = target;
+    continuation.selector = action;
+    [continuation retainArguments];
+
+    if (_pendingCustomerContinuations) {
+        [_pendingCustomerContinuations addObject:continuation];
+        return;
+    }
+
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     _customerID = [defaults stringForKey:kVLCDonationAnonymousCustomerID];
 
     if (_customerID != nil && _customerID.length > 0) {
         if (!self->_uuid) {
+            _pendingCustomerContinuations = [NSMutableArray arrayWithObject:continuation];
             [_client GET:[NSString stringWithFormat:@"customers/%@", _customerID]
               parameters:nil
                  headers:[self secretKeyHeaders]
                  success:^(NSDictionary *jsonResponse) {
                 APLog(@"Reloaded customer");
                 self->_uuid = jsonResponse[@"name"];
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-                [target performSelector:action];
-#pragma clang diagnostic pop
+                [self continuePendingCustomerActions];
             }
                  failure:^(NSError *error) {
                 if (![error.domain isEqualToString:VLCHTTPClientErrorDomain] || error.code != 404) {
                     APLog(@"Error reloading customer: %@", error.localizedDescription);
+                    self->_pendingCustomerContinuations = nil;
                     dispatch_async(dispatch_get_main_queue(), ^{
                         [self.delegate stripeProcessingFailedWithError:error.localizedDescription];
                     });
@@ -594,21 +604,19 @@
                 APLog(@"Customer not found: %@, deleting...", error.localizedDescription);
                 self->_customerID = nil;
                 [defaults removeObjectForKey:kVLCDonationAnonymousCustomerID];
-                [self createCustomerToContinueWithTarget:target selector:action];
+                [self createCustomer];
             }];
         } else {
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-            [target performSelector:action];
-#pragma clang diagnostic pop
+            [continuation invoke];
         }
         return;
     }
 
-    [self createCustomerToContinueWithTarget:target selector:action];
+    _pendingCustomerContinuations = [NSMutableArray arrayWithObject:continuation];
+    [self createCustomer];
 }
 
-- (void)createCustomerToContinueWithTarget:(id)target selector:(SEL)action
+- (void)createCustomer
 {
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     _uuid = [[NSUUID UUID] UUIDString];
@@ -621,17 +629,24 @@
         self->_customerID = jsonResponse[@"id"];
         [defaults setObject:self->_customerID forKey:kVLCDonationAnonymousCustomerID];
         APLog(@"Created customer");
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Warc-performSelector-leaks"
-        [target performSelector:action];
-#pragma clang diagnostic pop
+        [self continuePendingCustomerActions];
     }
           failure:^(NSError *error) {
         APLog(@"Error creating customer: %@", error.localizedDescription);
+        self->_pendingCustomerContinuations = nil;
         dispatch_async(dispatch_get_main_queue(), ^{
             [self.delegate stripeProcessingFailedWithError:error.localizedDescription];
         });
     }];
+}
+
+- (void)continuePendingCustomerActions
+{
+    NSArray<NSInvocation *> *continuations = _pendingCustomerContinuations;
+    _pendingCustomerContinuations = nil;
+    for (NSInvocation *continuation in continuations) {
+        [continuation invoke];
+    }
 }
 
 - (NSString *)customerName
