@@ -584,7 +584,14 @@
 #pragma clang diagnostic pop
             }
                  failure:^(NSError *error) {
-                APLog(@"Error reloading customer: %@, deleting...", error.localizedDescription);
+                if (![error.domain isEqualToString:VLCHTTPClientErrorDomain] || error.code != 404) {
+                    APLog(@"Error reloading customer: %@", error.localizedDescription);
+                    dispatch_async(dispatch_get_main_queue(), ^{
+                        [self.delegate stripeProcessingFailedWithError:error.localizedDescription];
+                    });
+                    return;
+                }
+                APLog(@"Customer not found: %@, deleting...", error.localizedDescription);
                 self->_customerID = nil;
                 [defaults removeObjectForKey:kVLCDonationAnonymousCustomerID];
                 [self createCustomerToContinueWithTarget:target selector:action];
