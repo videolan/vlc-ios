@@ -877,12 +877,17 @@ extension MediaLibraryService {
         // This could lead to disk space issues.
         // For now since we do not handle restoration, we delete the `.Trash` folder every time.
         // Run this on a background queue to not block the main thread and have the app killed on launch for taking too long
+        let isReturningToForeground = didSetupMediaLibrary
         DispatchQueue.global(qos: .userInitiated).async {
             _ = try? FileManager.default.removeItem(atPath: documentPath + "/.Trash")
 
 #if os(iOS)
             InboxManager.drainSharedInbox()
 #endif
+
+            guard isReturningToForeground else {
+                return
+            }
 
             DispatchQueue.main.async {
                 // Reload in order to make sure that there is no old artifacts left
