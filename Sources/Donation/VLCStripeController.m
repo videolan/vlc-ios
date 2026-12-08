@@ -586,8 +586,8 @@
                  failure:^(NSError *error) {
                 APLog(@"Error reloading customer: %@, deleting...", error.localizedDescription);
                 self->_customerID = nil;
-                self->_uuid = nil;
                 [defaults removeObjectForKey:kVLCDonationAnonymousCustomerID];
+                [self createCustomerToContinueWithTarget:target selector:action];
             }];
         } else {
 #pragma clang diagnostic push
@@ -595,11 +595,15 @@
             [target performSelector:action];
 #pragma clang diagnostic pop
         }
-    }
-    if (_uuid != nil) {
         return;
     }
 
+    [self createCustomerToContinueWithTarget:target selector:action];
+}
+
+- (void)createCustomerToContinueWithTarget:(id)target selector:(SEL)action
+{
+    NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
     _uuid = [[NSUUID UUID] UUIDString];
     [_client POST:@"customers"
        parameters:@{@"name" : _uuid,
