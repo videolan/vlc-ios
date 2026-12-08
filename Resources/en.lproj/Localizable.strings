@@ -52,7 +52,7 @@
 "FILL_TO_SCREEN" = "Crop to Fill Screen";
 "PLAYBACK_SPEED" = "Playback Speed";
 "PLAYBACK_SPEED_FORMAT" = "%@×";
-"SPU_DELAY" = "Subtitles Delay";
+"SPU_DELAY" = "Subtitle Delay";
 "AUDIO_DELAY" = "Audio Delay";
 "PLAYBACK_SPEED_THIS_VIDEO" = "This Video";
 "PLAYBACK_SPEED_ALL_VIDEOS" = "All Videos";
@@ -231,7 +231,7 @@
 "GDRIVE_MY_DRIVE" = "My Drive";
 "GDRIVE_SHARED_WITH_ME" = "Shared with me";
 
-"ONEDRIVE_MEDIA_WITHOUT_URL" = "The selected Media doesn't have a playable url";
+"ONEDRIVE_MEDIA_WITHOUT_URL" = "The selected media doesn't have a playable URL.";
 
 "DISK_FULL" = "Storage Limit Reached";
 "DISK_FULL_FORMAT" = "%@ cannot be stored on your %@, because you don't have enough free space left.";
@@ -286,8 +286,8 @@
 "VIDEO_FILTER" = "Video Filters";
 "VIDEO_FILTER_RESET_BUTTON" = "Reset Video Filters";
 "VIDEO_ASPECT_RATIO_BUTTON" = "Video aspect ratio";
-"BWD_BUTTON" = "Jump Backwards";
-"FWD_BUTTON" = "Jump Forwards";
+"BWD_BUTTON" = "Jump Backward";
+"FWD_BUTTON" = "Jump Forward";
 "PLAY_BUTTON" = "Play";
 "NEXT_BUTTON" = "Next";
 "PREV_BUTTON" = "Previous";
@@ -770,7 +770,7 @@
 "DONATION_APPLE_PAY_NOT_POSSIBLE" = "Failure Configuring Apple Pay";
 "DONATION_APPLE_PAY_NOT_POSSIBLE_LONG" = "VLC failed to configure Apple Pay to perform your donation. Please choose a different payment provider to continue.";
 "DONATION_DONATE_BUTTON" = "Donate";
-"PURCHASE_FAILED" = "Purchase Failed.";
+"PURCHASE_FAILED" = "Donation Failed";
 "SEND_DONATION" = "Send Your Donation";
 "PURCHASE_SUCESS_TITLE" = "Donation Sent";
 "PURCHASE_SUCESS_DESCRIPTION" = "Thank you for your donation!";
@@ -800,8 +800,8 @@
 
 // MARK: - Playback keyboard shortcuts
 
-"KEY_JUMP_BACKWARDS" = "Jump Backwards";
-"KEY_JUMP_FORWARDS" = "Jump Forwards";
+"KEY_JUMP_BACKWARDS" = "Jump Backward";
+"KEY_JUMP_FORWARDS" = "Jump Forward";
 "KEY_INCREASE_PLAYBACK_SPEED" = "Increase Playback Speed";
 "KEY_DECREASE_PLAYBACK_SPEED" = "Decrease Playback Speed";
 "KEY_RESET_PLAYBACK_SPEED" = "Reset Playback Speed";
