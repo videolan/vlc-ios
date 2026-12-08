@@ -23,9 +23,9 @@
 
 - (instancetype)init {
 #if TARGET_OS_TV
-    NSString *name = NSLocalizedString(@"UPNP_SHORT", nil);
+    NSString *name = @"UPnP";
 #else
-    NSString *name = NSLocalizedString(@"UPNP_LONG", nil);
+    NSString *name = @"Universal Plug and Play (UPnP)";
 #endif
 
     return [super initWithName:name

@@ -382,9 +382,6 @@
 "RESET_NETWORK_STREAM_LIST_TEXT" = "Permanently reset the list of recently played network streams.";
 
 // MARK: - Local Network Service Names
-"UPNP_LONG" = "Universal Plug'n'Play (UPnP)";
-"UPNP_SHORT" = "UPnP";
-
 "PLEX_LONG" = "Plex Media Server (via Bonjour)";
 "PLEX_SHORT" = "Plex";
 

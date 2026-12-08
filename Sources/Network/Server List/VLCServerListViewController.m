@@ -293,7 +293,7 @@ static CGFloat const kVLCBrowseSectionSpacing = 16.0;
 - (NSString *)pillTitleForBrowserClass:(Class)browserClass
 {
     if (browserClass == [VLCLocalNetworkServiceBrowserUPnP class]) {
-        return NSLocalizedString(@"UPNP_SHORT", nil);
+        return @"UPnP";
     }
     if (browserClass == [VLCLocalNetworkServiceBrowserPlex class]) {
         return NSLocalizedString(@"PLEX_SHORT", nil);
@@ -335,7 +335,7 @@ static CGFloat const kVLCBrowseSectionSpacing = 16.0;
         return NSLocalizedString(@"WEBDAV_SHORT", nil);
     }
     if ([identifier isEqualToString:@"UPNP"]) {
-        return NSLocalizedString(@"UPNP_SHORT", nil);
+        return @"UPnP";
     }
 
     return identifier;
