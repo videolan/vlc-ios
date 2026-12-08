@@ -87,7 +87,7 @@
 "BUTTON_CONTACT" = "Contact Us";
 "BUTTON_CONNECT" = "Connect";
 "BUTTON_LEARN_MORE" = "Learn More";
-"BUTTON_LOGOUT" = "Logout";
+"BUTTON_LOGOUT" = "Log Out";
 "BUTTON_CONTINUE" = "Continue";
 "BUTTON_DEACTIVATE" = "Deactivate";
 "BUTTON_RESET" = "Reset";
@@ -203,7 +203,7 @@
 "USER_LABEL" = "User";
 "PASSWORD_LABEL" = "Password";
 "DISABLE_LABEL" = "Disable";
-"BUTTON_ANONYMOUS_LOGIN" = "Anonymous Login";
+"BUTTON_ANONYMOUS_LOGIN" = "Log In Anonymously";
 
 "LOCAL_SERVER_REFRESH" = "Refresh";
 "LOCAL_SERVER_LAST_UPDATE" = "Last Updated on %@";
@@ -216,12 +216,12 @@
 "PHOTO_LIBRARY_IMPORT_FAILED_MESSAGE" = "VLC could not import %d of the selected videos from your photo library.";
 
 "CLOUD_SERVICES" = "Cloud Services";
-"LOGIN" = "Login";
+"LOGIN" = "Log In";
 "LOGGED_IN" = "Logged in";
 
 "DROPBOX_DOWNLOAD" = "Download file?";
 "DROPBOX_DL_LONG" = "Would you like to download \"%@\" to your %@?";
-"DROPBOX_LOGIN" = "Login";
+"DROPBOX_LOGIN" = "Log In";
 
 "GDRIVE_ERROR_FETCHING_FILES" = "Error while fetching files";
 "GDRIVE_DOWNLOAD_SUCCESSFUL" = "Your file has been successfully downloaded";
