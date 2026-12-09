@@ -254,7 +254,8 @@
 "4-Digit Numeric Code" = "4-Digit Numeric Code"; /* Passcode 4 digit numeric code */
 "6-Digit Numeric Code" = "6-Digit Numeric Code"; /* Passcode 6 digit numeric code */
 
-"Settings" = "Settings"; // plain text key to keep compatibility with InAppSettingsKit's upstream
+/* plain text key to keep compatibility with InAppSettingsKit's upstream */
+"Settings" = "Settings";
 "ON" = "On";
 "OFF" = "Off";
 
