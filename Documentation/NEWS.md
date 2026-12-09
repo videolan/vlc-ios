@@ -2,95 +2,88 @@
 
 ## iOS [4.0.0]
 
-Known issues:
-· Files stored in Google Drive fail to stream, download them instead
-· Chromecast fails to connect and render
-· Subtitles do not show correctly in Picture-in-Picture mode
+New features since beta 6:
+· Settings: add an option to turn off the playback history
+· Settings: add an option to show subtitles over the video instead of in the black bars
+· Shortcuts: add a play/pause action
+· Add hardware decoding of AV1 and ProRes
+· Media library: show the selection actions in the toolbar and redesign the Add to Playlist sheet
+· Media library: swipe and long-press actions in search results, search inside folders
+· Podcasts: seek forward and back in the player and on the Lock Screen, stream single episodes from the directory
+· Transfers: swipe the status banner away or turn it off
+· Onboarding: add pages for importing from Photos and adding external folders
+· iOS Settings app: add the podcast options and the rotation lock
+· VoiceOver: adjust the brightness and volume sliders, scrub from the seek bar thumb
+· Show the Christmas cone at the end of the year
 
-New features since beta 5:
-· Player: rewritten UI for Liquid Glass
-· Player: show the play queue and bookmarks as cards, the more options and aspect ratios as menus, pick AirPlay devices from the system picker
-· Player: seek by tapping the seek bar
-· Mini player: move into the tab bar on iOS 26+
-· Media library: rework the navigation bar for selection, folder addition and view options, add Folders to the iPad sidebar
-· Playlists: move History into its own page with an audio and video filter
-· Settings: add an option to disable live video previews
-· Show the options in Settings, cloud services and donations as menus instead of action sheets
-· iPhone Duo: show album and playlist artwork beside the tracks, support the tabletop, tent and book postures in the players
-· Add hardware decoding of VP9 on supported devices
-· Add support for Dolby Vision profiles 5, 8.1 and 8.4
-· Greatly improve HDR accuracy on supported devices
-
-Bug fixes since beta 4:
-· Play queue: expand playlists without restarting playback, fix titles, durations and shuffle
-· Subtitles: follow a file's default track, select downloaded subtitle files, keep the selection when tracks change
-· Fix showing the video on external displays on iOS 27
-· Albums and playlists: update the track count and duration live, fix removing several items at once
-· Wi-Fi Sharing: respect the autoplay setting for playlist uploads, clean up interrupted uploads
-· Fix fill to screen, the seek time summary, the idle timer after rotation and browsing by folder
+Bug fixes since beta 6:
+· Chromecast: discover devices again, keep the player controls visible while casting
+· Fix streaming files stored in Google Drive
+· Fix subtitles in Picture-in-Picture mode
+· Play queue: skip items that fail to play instead of stopping, switch between the audio and video player as tracks appear
+· Restore the last played queue reliably and start it with the item that was playing
+· Keep the remembered shuffle and repeat modes and the playback speed, including through Siri
+· Player: scrub and step frames by swipe distance, restore the fixed-length swipe seek
+· Search: refresh results on library changes, show when nothing matches, keep the keyboard on rotation
+· Share extension: hand imports to VLC while it is running
+· Favorites: title UPnP folders with their saved name
+· Passcode: ignore a passcode left over from a previous install, fix garbled passcode errors in Wi-Fi Sharing
+· Fix crashes when deleting queued items and in the library pager
+· Update translations, fix spelling and wording throughout the app
 
 ---
 
+· A new look for iOS 26 with Liquid Glass: redesigned video and audio players, and a mini player that lives in the tab bar
+· On Air: a new tab for podcasts and internet radio
+· Podcasts: subscribe from a directory of shows, RSS or OPML, download new episodes automatically on Wi-Fi, pick up where you left off with Continue Listening
+· Radio: discover and favorite stations from around the world, wake up to a station with an alarm (iOS 26.1 and later)
+· HDR playback including Dolby Vision, hardware decoding of VP9, AV1 and ProRes
+· Picture-in-Picture playback
+· Multi-channel and spatial audio
+· Cast to Chromecast and DLNA/UPnP renderers
+· Siri, Shortcuts and Spotlight: play your media, radio stations and videos, pause and resume by voice, find more of your media in search (iOS 16.4 and later)
+· Media library: browse by folder, add folders from outside VLC, search a whole tab at once, mark as played or unplayed, preview videos, enqueue or delete with a swipe
+· Player: dual subtitles, frame-by-frame playback forward and backward, sync audio and subtitles with sync marks, remember the delays and speed of each media
+· Player: redesigned track selector, playback speed, sleep timer, equalizer and video filters
+· Playlists: reorder with drag and drop, more sorting options, M3U export and a History page
+· Restore the play queue on the next launch, resume the last played media from the Home Screen
+· Import videos from Photos, receive files and folders from apps such as Voice Memos or Telegram through the share sheet
+· Browse: redesigned with artwork tiles, swipe to favorite, find and add WebDAV servers, sort network shares by name, date or size, iCloud Drive and local files in one place
+· Cloud services: Google Drive shared drives, folder downloads and favorites, Dropbox and Box thumbnails
+· Wi-Fi Sharing: redesigned web interface with dark mode, download all or a selection of files at once
+· CarPlay: browse by album and folder, a Library section, podcasts and radio in On Air
+· Kids Mode: Parental Control prevents accidental deletions and changes
+· Home Screen widget with your last played audio
+· Sidebar navigation on iPad, layouts for the iPhone Duo including the tabletop, tent and book postures
+· Control playback with a game controller; on a keyboard, seek with the number keys, sync with G, H, J and K, close panels with Escape
+· Lock Screen, headphones and car controls can skip forward and back instead of changing tracks
+· Save a video snapshot to Photos with a three-finger tap
+· Accessibility: adjust the seek bar, brightness and volume with VoiceOver, and many more improvements to the player
+· Privacy: hide the playing media from the Lock Screen while a passcode is set, turn off the playback history, use four- or six-digit passcodes
+· Settings: show subtitles over the video or in the black bars, force the orientation lock, enter custom playback speeds and seek lengths, export your settings into a feedback email
+· Recover automatically from a corrupted media library
+· Better metadata and artwork for WAV, AIFF and FLAC files
+· libVLC 4: a new clock for smoother audio and video sync, better subtitle rendering with font fallback and right-to-left text, no more silence when playback starts
+· New formats: HEIF, AVIF and WebP images, DASH WebM, DVB subtitles in MKV, ARIB captions, chapters in MP3, IMM4, AGM, VP4, DMX audio, RAR 5 archives
+· New protocols: RIST, AMT, Gopher and RTSP over TLS
+· Network: better FTP directory listings and HLS compatibility, improved proxy handling, SMBv1 disabled by default
 · VLC now requires iOS 15 or later
-· 32bit iOS devices are no longer supported :(
-· Update to libvlc v4 with all its features (new clock, player, playlist and more)
-· Add HDR playback including Dolby Vision
-· Add multi-channel and spatial audio
-· Add Picture-in-Picture playback
-· Siri, Shortcuts and Spotlight: play media, radio stations and videos through App Intents (iOS 16.4 and later), adopt the iOS 27 audio intents
-· Add Parental Control ("Kids Mode") to prevent accidental deletions and modifications
-· Add support for passcodes with four and six digits
-· Add swipe-to-favorite while browsing, including for non-downloadable streams
-· Major accessbility improvements for the playback interface
-· Playlists: more sorting options and M3U export
-· Improve brightness restoration and handling
-· New support for the IMM4, 708, AGM, VP4 codecs
-· New support for HEIF images, DASH WebM, DVBSUB in mkv, chapters in mp3 files, DMX audio
-· New support for the RIST, AMT and Gopher protocols
-· Add WebDAV support
-· Disable SMBv1 by default
-· Remove support for the real player dialect of RTSP
-· Improve proxy configuration handling
-· Fix silence for a split second when starting playback
-· Add option to force the video playback orientation lock
-· Seek playback using the number keys on external keyboards
-· Add options to skip forward/back instead of go to next/previous track
-    - on lockscreen and when using external controls (like headphones and car controls)
-· Add Frame-by-Frame playback, forward and backward
-· Customize playback speed option
-· Customize seeking options
-· Add option to export settings and include in feedback email
-· Dual subtitles
-· Add widget displaying the last played audio content
-· Add gamepad support to control the playback
-· Add the side bar navigation on iPadOS
-· Audio player: major redesign with seek backward/forward buttons
-· Player: redesigned track selector, switch to the audio interface for audio-only network streams
-· Media library: mark as played or unplayed, section index for songs, video preview, enqueue with a swipe
-· Restore the last played media list on the next launch
-· Import videos directly from the Photos library
-· Add a share extension to receive files from apps such as Voice Memos or Telegram
-· Browse: redesigned with artwork tiles, sort network shares by name, date or size, unify iCloud Drive and Local Files
-· Open Network Streams: redesigned interface
-· Cloud services: add pCloud, Google Drive shared drives, folder downloads and favorites, Dropbox and Box thumbnails
-· Wi-Fi Sharing: redesigned web interface, download all or a selection of files at once
-· Add an On Air tab with podcasts: subscribe through RSS or a directory of shows, browse shows and episodes, download, stream, play and search
-· Radio: discover and favorite stations, wake up with a station alarm (iOS 26.1 and later)
-· CarPlay: browse by album and folder, show artist names and add a Library section
-· Improve Spotlight search by indexing more media metadata
 
 ## visionOS [4.0.0]
 · Initial release
 
 ## tvOS [4.0.0]
 
-New features since beta 5:
-· Player: restore the audio and subtitle tracks of each media
+New features since beta 6:
+· Player: step frames with left and right while paused
+· Settings: add an option to show subtitles over the video instead of in the black bars
 
-Bug fixes since beta 5:
-· Respect the Disable Subtitles setting, fix subtitle track selection
-· Play queue: expand playlists without restarting playback, fix titles and keep the focus while it updates
-· Wi-Fi Sharing: respect the autoplay setting for playlist uploads, clean up interrupted uploads
+Bug fixes since beta 6:
+· Play queue: skip items that fail to play instead of stopping, fix a crash when deleting queued items
+· Restore the remembered shuffle mode when playback starts
+· Favorites: title UPnP folders with their saved name
+· Wi-Fi Sharing: fix garbled passcode errors
+· Update translations
 
 ---
 
@@ -119,7 +112,7 @@ Bug fixes since beta 5:
 · Player: add granular playback speed control
 · Player: add an aspect ratio button
 · Player: inline information and pop-up menu panel
-· Player: remember the audio and subtitle delay per media
+· Player: remember the audio and subtitle tracks and delays per media
 · Wi-Fi sharing: add transfer status banner and option to disable auto-playing uploaded files while receiving
 · Wi-Fi Sharing: show a QR code for the sharing address
 · Wi-Fi Sharing: add download all or a selection of files at once
