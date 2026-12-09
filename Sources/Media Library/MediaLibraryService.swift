@@ -210,6 +210,8 @@ class MediaLibraryService: NSObject {
     }
 
     private static let didForceRescan: String = "MediaLibraryDidForceRescan"
+    private static let appliedHideLibrary: String = "MediaLibraryAppliedHideLibraryInFilesApp"
+    private let hidingQueue = DispatchQueue(label: "org.videolan.vlc-ios.medialibrary-hiding")
     private var initRecoveryAttempt = 0
     private var currentDatabasePath = ""
     private var currentMediaPath = ""
@@ -411,7 +413,11 @@ private extension MediaLibraryService {
         includeInDeviceBackup(includeMediaLibrary)
 
         let hideML = UserDefaults.standard.bool(forKey: kVLCSettingHideLibraryInFilesApp)
-        hideMediaLibrary(hideML)
+        if UserDefaults.standard.object(forKey: MediaLibraryService.appliedHideLibrary) as? Bool != hideML {
+            hideMediaLibrary(hideML)
+        } else if hideML {
+            hideMediaLibrary(true, onlyFirstLevel: true)
+        }
 
         if UserDefaults.standard.bool(forKey: MediaLibraryService.didForceRescan) == false {
             privateMediaLib.forceRescan()
@@ -778,14 +784,17 @@ private extension MediaLibraryService {
 #endif
     }
 
-    @objc func hideMediaLibrary(_ hide: Bool) {
+    @objc func hideMediaLibrary(_ hide: Bool, onlyFirstLevel: Bool = false) {
 #if os(iOS)
         if let documentPath = NSSearchPathForDirectoriesInDomains(.documentDirectory, .userDomainMask, true).first {
             var documentURL = URL(fileURLWithPath: documentPath)
             isHidingLibrary = true
             hidingDelegate?.medialibraryDidStartHiding()
-            DispatchQueue.global().async {
-                documentURL.setHidden(hide, recursive: true, onlyFirstLevel: false) {
+            hidingQueue.async {
+                documentURL.setHidden(hide, recursive: true, onlyFirstLevel: onlyFirstLevel) {
+                    DispatchQueue.main.async {
+                        UserDefaults.standard.set(hide, forKey: MediaLibraryService.appliedHideLibrary)
+                    }
                     self.isHidingLibrary = false
                     self.hidingDelegate?.medialibraryDidCompleteHiding()
                 }
