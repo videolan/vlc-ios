@@ -307,7 +307,7 @@ class MediaCategoryViewController: UICollectionViewController, UISearchBarDelega
 
     private var playbackCache: PlaybackCacheHelper = PlaybackCacheHelper.shared
 
-    private let editToolBar = EditToolbar()
+    private lazy var editToolBar = EditToolbar()
 
     private var autoScrolledCellIndex: IndexPath?
 
