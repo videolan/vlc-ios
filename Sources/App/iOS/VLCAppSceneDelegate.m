@@ -2,7 +2,7 @@
  * VLCAppSceneDelegate.m
  * VLC for iOS
  *****************************************************************************
- * Copyright (c) 2022-2023 VideoLAN. All rights reserved.
+ * Copyright (c) 2022-2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Author: Felix Paul Kühne <fkuehne # videolan.org>
@@ -29,13 +29,21 @@
 
     UIWindow *window = [[UIWindow alloc] initWithWindowScene:(UIWindowScene *)scene];
     window.rootViewController = [VLCBottomTabBarController new];
+
+    VLCAppDelegate *appDelegate = (VLCAppDelegate *)[UIApplication sharedApplication].delegate;
+    appDelegate.window = window;
+    BOOL locked = [VLCKeychainCoordinator passcodeService].hasSecret;
+    if (!locked) {
+        [appDelegate setupTabBarAppearance];
+    }
+
     [window makeKeyAndVisible];
 
     [VLCAppearanceManager setupUserInterfaceStyleWithTheme:PresentationTheme.current];
 
-    VLCAppDelegate *appDelegate = (VLCAppDelegate *)[UIApplication sharedApplication].delegate;
-    appDelegate.window = window;
-    [appDelegate setupTabBarAppearance];
+    if (locked) {
+        [appDelegate setupTabBarAppearance];
+    }
 
     [self scene:scene openURLContexts:connectionOptions.URLContexts];
 
