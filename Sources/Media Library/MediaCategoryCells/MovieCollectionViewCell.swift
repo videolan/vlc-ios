@@ -23,6 +23,7 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
     @IBOutlet weak var descriptionLabel: UILabel!
     @IBOutlet weak var progressView: UIProgressView!
     @IBOutlet weak var sizeLabel: UILabel!
+    @IBOutlet weak var resolutionClassBackground: UIVisualEffectView!
     @IBOutlet weak var resolutionClassLabel: UILabel!
 
     @IBOutlet weak var selectionOverlay: UIView!
@@ -43,6 +44,7 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
     private var thumbnailsArray: [VLCArtworkImageView] = []
     private let itemCornerRadius: CGFloat = 5.0
     private let groupCornerRadius: CGFloat = 3.0
+    private let resolutionClassCornerRadius: CGFloat = 4.0
     var lastPlayed: Bool = false
     override class var edgePadding: CGFloat {
         return 12.5
@@ -109,9 +111,9 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
         thumbnailView.layer.cornerRadius = itemCornerRadius
 
         resolutionClassLabel.textAlignment = .center
-        resolutionClassLabel.layer.cornerRadius = itemCornerRadius
-        resolutionClassLabel.layer.masksToBounds = true
-        resolutionClassLabel.isHidden = true
+        resolutionClassBackground.layer.cornerRadius = resolutionClassCornerRadius
+        resolutionClassBackground.clipsToBounds = true
+        resolutionClassBackground.isHidden = true
 
         thumbnailsArray = [firstThumbnail, secondThumbnail, thirdThumbnail, fourthThumbnail]
         dynamicFontSizeChange()
@@ -142,7 +144,6 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
         groupTitleLabel.backgroundColor = backgroundColor
         groupSizeLabel.backgroundColor = backgroundColor
         resolutionClassLabel.textColor = UIColor.white
-        resolutionClassLabel.backgroundColor = colors.transparentDarkBackgroundColor
         mediaView.backgroundColor = backgroundColor
         groupView.backgroundColor = backgroundColor
         newIndicator.tintColor = colors.orangeUI
@@ -155,7 +156,7 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
         groupTitleLabel.font = UIFont.preferredFont(forTextStyle: .headline)
         descriptionLabel.font = UIFont.preferredFont(forTextStyle: .subheadline)
         sizeLabel.font = UIFont.preferredFont(forTextStyle: .subheadline)
-        resolutionClassLabel.font = UIFont.preferredCustomFont(forTextStyle: .caption1).semibolded
+        resolutionClassLabel.font = UIFont.preferredCustomFont(forTextStyle: .caption2).bolded
         groupSizeLabel.font = UIFont.preferredFont(forTextStyle: .subheadline)
         groupLastPlayedLabel.font = UIFont.preferredCustomFont(forTextStyle: .caption1).bolded
     }
@@ -193,9 +194,9 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
         sizeLabel.text = movie.formatSize()
         if let resolutionClass = movie.resolutionClass() {
             resolutionClassLabel.text = resolutionClass
-            resolutionClassLabel.isHidden = false
+            resolutionClassBackground.isHidden = false
         } else {
-            resolutionClassLabel.isHidden = true
+            resolutionClassBackground.isHidden = true
         }
         groupLastPlayedLabel.isHidden = true
 
@@ -329,7 +330,7 @@ class MovieCollectionViewCell: BaseCollectionViewCell {
         selectionOverlay.isHidden = true
         sizeLabel.isHidden = true
         resolutionClassLabel.text = ""
-        resolutionClassLabel.isHidden = true
+        resolutionClassBackground.isHidden = true
         mediaView.isHidden = false
 
         firstThumbnail.setImage(nil, placeholderName: nil)

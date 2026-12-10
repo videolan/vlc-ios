@@ -39,13 +39,29 @@
                                 <nil key="highlightedColor"/>
                                 <size key="shadowOffset" width="0.0" height="0.0"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2dW-NN-qcG" userLabel="resolutionClassLabel">
-                                <rect key="frame" x="8" y="8" width="50" height="20.5"/>
-                                <fontDescription key="fontDescription" style="UICTFontTextStyleHeadline"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                                <size key="shadowOffset" width="0.0" height="0.0"/>
-                            </label>
+                            <visualEffectView opaque="NO" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Rcb-Fx-8aA" userLabel="resolutionClassBackground">
+                                <rect key="frame" x="6" y="6" width="30" height="15"/>
+                                <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="Rcb-Cv-8aB">
+                                    <rect key="frame" x="0.0" y="0.0" width="30" height="15"/>
+                                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                                    <subviews>
+                                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="HD" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="2dW-NN-qcG" userLabel="resolutionClassLabel">
+                                            <rect key="frame" x="4" y="1" width="22" height="13"/>
+                                            <fontDescription key="fontDescription" style="UICTFontTextStyleCaption2"/>
+                                            <nil key="textColor"/>
+                                            <nil key="highlightedColor"/>
+                                            <size key="shadowOffset" width="0.0" height="0.0"/>
+                                        </label>
+                                    </subviews>
+                                    <constraints>
+                                        <constraint firstItem="2dW-NN-qcG" firstAttribute="leading" secondItem="Rcb-Cv-8aB" secondAttribute="leading" constant="4" id="Rcb-Lc-8aC"/>
+                                        <constraint firstAttribute="trailing" secondItem="2dW-NN-qcG" secondAttribute="trailing" constant="4" id="Rcb-Tc-8aD"/>
+                                        <constraint firstItem="2dW-NN-qcG" firstAttribute="top" secondItem="Rcb-Cv-8aB" secondAttribute="top" constant="1" id="Rcb-Tp-8aE"/>
+                                        <constraint firstAttribute="bottom" secondItem="2dW-NN-qcG" secondAttribute="bottom" constant="1" id="Rcb-Bt-8aF"/>
+                                    </constraints>
+                                </view>
+                                <blurEffect style="systemUltraThinMaterialDark"/>
+                            </visualEffectView>
                             <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" verticalCompressionResistancePriority="500" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="oac-dS-Qcd" userLabel="descriptionLabel">
                                 <rect key="frame" x="0.0" y="218.5" width="37.5" height="18"/>
                                 <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
@@ -82,9 +98,8 @@
                             <constraint firstItem="X8l-k0-1oc" firstAttribute="top" secondItem="jmi-G0-XOo" secondAttribute="bottom" constant="-2" id="xAe-Nt-pj9"/>
                             <constraint firstAttribute="trailing" secondItem="X8l-k0-1oc" secondAttribute="trailing" id="ybU-Nj-waj"/>
                             <constraint firstItem="Mvd-Ic-8aA" firstAttribute="centerY" secondItem="oac-dS-Qcd" secondAttribute="centerY" id="Mvd-Cy-8aC"/>
-                            <constraint firstItem="2dW-NN-qcG" firstAttribute="leading" secondItem="jmi-G0-XOo" secondAttribute="leading" constant="8" id="rcl-Ld-001"/>
-                            <constraint firstItem="2dW-NN-qcG" firstAttribute="top" secondItem="jmi-G0-XOo" secondAttribute="top" constant="8" id="rcl-Tp-002"/>
-                            <constraint firstItem="2dW-NN-qcG" firstAttribute="width" relation="greaterThanOrEqual" constant="30" id="rcl-Wd-003"/>
+                            <constraint firstItem="Rcb-Fx-8aA" firstAttribute="leading" secondItem="jmi-G0-XOo" secondAttribute="leading" constant="6" id="rcl-Ld-001"/>
+                            <constraint firstItem="Rcb-Fx-8aA" firstAttribute="top" secondItem="jmi-G0-XOo" secondAttribute="top" constant="6" id="rcl-Tp-002"/>
                         </constraints>
                     </view>
                     <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="5eL-fF-57J" userLabel="Group View">
@@ -235,6 +250,7 @@
                 <outlet property="newIndicator" destination="Mvd-Ic-8aA" id="Mvd-Ot-8aD"/>
                 <outlet property="numberLabel" destination="vRq-Xx-voS" id="ipJ-kY-HXZ"/>
                 <outlet property="progressView" destination="X8l-k0-1oc" id="mf9-zf-3ya"/>
+                <outlet property="resolutionClassBackground" destination="Rcb-Fx-8aA" id="Rcb-Ot-8aG"/>
                 <outlet property="resolutionClassLabel" destination="2dW-NN-qcG" id="YLd-gv-68B"/>
                 <outlet property="secondThumbnail" destination="cIO-qN-iRz" id="fom-c3-yGk"/>
                 <outlet property="selectionOverlay" destination="UTe-u3-NWI" id="h7a-Ck-88y"/>
