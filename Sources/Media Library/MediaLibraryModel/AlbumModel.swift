@@ -190,10 +190,17 @@ extension VLCMLAlbum {
         return artist.artistName()
     }
 
+    var showsNewBadge: Bool {
+        guard VLCAppCoordinator.sharedInstance().mediaLibraryService.isPlaybackHistoryEnabled else {
+            return false
+        }
+        return tracks?.allSatisfy { $0.isNew } ?? false
+    }
+
     func accessibilityText(editing: Bool) -> String? {
         if editing {
             return albumName() + " " + albumArtistName() + " " + numberOfTracksString()
         }
-        return albumName() + " " + albumArtistName()
+        return albumName() + " " + albumArtistName() + (showsNewBadge ? " " + NSLocalizedString("NEW", comment: "") : "")
     }
 }

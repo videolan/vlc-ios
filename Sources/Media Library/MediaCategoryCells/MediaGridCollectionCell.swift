@@ -42,20 +42,19 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
         return imageView
     }()
 
-    private let newLabel: UILabel = {
-        let label = UILabel()
-        label.textColor = PresentationTheme.current.colors.orangeUI
-        label.text = NSLocalizedString("NEW", comment: "")
-        label.font = UIFont.preferredCustomFont(forTextStyle: .headline).bolded
-        label.translatesAutoresizingMaskIntoConstraints = false
-        return label
-    }()
-
     private let titleLabel: VLCMarqueeLabel = {
         let label = VLCMarqueeLabel()
         label.font = UIFont.preferredCustomFont(forTextStyle: .headline).semibolded
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
+    }()
+
+    private let newIndicator: UIImageView = {
+        let imageView = UIImageView(image: BaseCollectionViewCell.newIndicatorImage)
+        imageView.tintColor = PresentationTheme.current.colors.orangeUI
+        imageView.isHidden = true
+        imageView.translatesAutoresizingMaskIntoConstraints = false
+        return imageView
     }()
 
     private let descriptionLabel: VLCMarqueeLabel = {
@@ -85,6 +84,7 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
     private let descriptionStackView: UIStackView = {
         let stackView = UIStackView()
         stackView.axis = .vertical
+        stackView.alignment = .leading
         stackView.translatesAutoresizingMaskIntoConstraints = false
         return stackView
     }()
@@ -99,8 +99,20 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
 
     private let separatorLabel = UILabel()
 
+    private lazy var titleLabelTrailingConstraint = descriptionStackView.trailingAnchor.constraint(greaterThanOrEqualTo: titleLabel.trailingAnchor)
+
+    private var showsNewIndicator: Bool = false {
+        didSet {
+            newIndicator.isHidden = !showsNewIndicator
+            titleLabelTrailingConstraint.constant = showsNewIndicator
+                ? newIndicator.intrinsicContentSize.width + BaseCollectionViewCell.newIndicatorSpacing
+                : 0
+        }
+    }
+
     override var media: VLCMLObject? {
         didSet {
+            showsNewIndicator = false
             if let media = media as? VLCMLMedia {
                 if media.subtype() == .albumTrack {
                     update(audioTrack: media)
@@ -186,9 +198,9 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
         addSubview(contentStackView)
         addSubview(selectionOverlay)
         addSubview(separatorLabel)
+        addSubview(newIndicator)
 
         contentStackView.addArrangedSubview(thumbnailView)
-        descriptionStackView.addArrangedSubview(newLabel)
         subDescriptionStack.addArrangedSubview(sizeLabel)
         subDescriptionStack.addArrangedSubview(separatorLabel)
         subDescriptionStack.addArrangedSubview(descriptionLabel)
@@ -208,6 +220,10 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
             selectionOverlay.trailingAnchor.constraint(equalTo: thumbnailView.trailingAnchor),
             selectionOverlay.topAnchor.constraint(equalTo: thumbnailView.topAnchor),
             selectionOverlay.bottomAnchor.constraint(equalTo: thumbnailView.bottomAnchor),
+            subDescriptionStack.widthAnchor.constraint(equalTo: descriptionStackView.widthAnchor),
+            titleLabelTrailingConstraint,
+            newIndicator.leadingAnchor.constraint(equalTo: titleLabel.trailingAnchor, constant: BaseCollectionViewCell.newIndicatorSpacing),
+            newIndicator.centerYAnchor.constraint(equalTo: titleLabel.centerYAnchor),
         ])
 
         selectionOverlay.isHidden = true
@@ -233,17 +249,16 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
         let colors = PresentationTheme.current.colors
         backgroundColor = colors.background
         titleLabel.textColor = colors.cellTextColor
+        newIndicator.tintColor = colors.orangeUI
         titleLabel.backgroundColor = backgroundColor
         descriptionLabel.textColor = colors.cellDetailTextColor
         descriptionLabel.backgroundColor = backgroundColor
         sizeLabel.textColor = colors.cellDetailTextColor
         sizeLabel.backgroundColor = backgroundColor
-        newLabel.backgroundColor = backgroundColor
         applyRadius()
     }
 
     @objc private func dynamicFontSizeChange() {
-        newLabel.font = UIFont.preferredCustomFont(forTextStyle: .headline).bolded
         titleLabel.font = UIFont.preferredCustomFont(forTextStyle: .headline).semibolded
         descriptionLabel.font = UIFont.preferredFont(forTextStyle: .subheadline)
         sizeLabel.font = UIFont.preferredFont(forTextStyle: .subheadline)
@@ -259,7 +274,6 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
             descriptionText += " · " + albumTitle
         }
         descriptionLabel.text = descriptionText
-        newLabel.isHidden = !audioTrack.showsNewBadge
         thumbnailView.setImage(audioTrack.thumbnailImage(), placeholderName: audioTrack.placeholderName())
         sizeLabel.text = audioTrack.formatSize()
         sizeLabel.isHidden = true
@@ -268,7 +282,7 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
     }
 
     func update(album: VLCMLAlbum) {
-        newLabel.isHidden = true
+        showsNewIndicator = album.showsNewBadge
         titleLabel.text = album.albumName()
         accessibilityLabel = album.accessibilityText(editing: false)
         descriptionLabel.text = album.albumArtistName()
@@ -276,7 +290,6 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
     }
 
     private func update(artist: VLCMLArtist) {
-        newLabel.isHidden = true
         titleLabel.text = artist.artistName()
         accessibilityLabel = artist.accessibilityText()
         let numberOfAlbums = artist.albumsCount()
@@ -286,7 +299,6 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
     }
 
     func update(playlist: VLCMLPlaylist) {
-        newLabel.isHidden = true
         titleLabel.text = playlist.name
         accessibilityLabel = playlist.accessibilityText()
         descriptionLabel.text = playlist.numberOfTracksString()
@@ -294,7 +306,6 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
     }
 
     func update(mediaGroup: VLCMLMediaGroup) {
-        newLabel.isHidden = true
         titleLabel.text = mediaGroup.title()
         accessibilityLabel = mediaGroup.accessibilityText()
         descriptionLabel.text = mediaGroup.numberOfTracksString()
@@ -302,7 +313,6 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
     }
 
     func update(genre: VLCMLGenre) {
-        newLabel.isHidden = true
         titleLabel.text = genre.name
         accessibilityLabel = genre.accessibilityText()
         thumbnailView.setImage(genre.thumbnail(), placeholderName: genre.placeholderName())
@@ -310,7 +320,6 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
     }
 
     func update(folder: VLCMLFolder) {
-        newLabel.isHidden = true
         titleLabel.isHidden = false
         titleLabel.text = folder.displayName
 
@@ -358,8 +367,7 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
         let overallCellWidthWithoutPadding = overallWidth - (numberOfCells + 1) * interItemPadding
         let cellWidth = max(floor(overallCellWidthWithoutPadding / numberOfCells), 1)
         let titleHeight = UIFont.preferredCustomFont(forTextStyle: .headline).semibolded.lineHeight
-        let newHeight = UIFont.preferredCustomFont(forTextStyle: .headline).bolded.lineHeight
-        let finalHeight = cellWidth * aspectRatio + (titleHeight * 2) + newHeight + (3 * 3)
+        let finalHeight = cellWidth * aspectRatio + (titleHeight * 2) + (3 * 3)
 
         return CGSize(width: cellWidth, height: finalHeight)
     }
@@ -375,7 +383,6 @@ class MediaGridCollectionCell: BaseCollectionViewCell {
         thumbnailView.contentMode = .scaleAspectFill
         thumbnailView.setImage(nil, placeholderName: nil)
         descriptionLabel.isHidden = false
-        newLabel.isHidden = true
         checkboxImageView.isHidden = true
         selectionOverlay.isHidden = true
         sizeLabel.isHidden = true

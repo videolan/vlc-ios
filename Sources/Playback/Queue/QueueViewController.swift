@@ -747,7 +747,8 @@ extension QueueViewController: UICollectionViewDataSource {
         let isCurrentlyPlaying = media == currentlyPlayingMedia
         cell.setNowPlaying(isCurrentlyPlaying)
         updateCollectionViewCellAppearance(cell)
-        cell.newLabel.isHidden = true
+        cell.lastPlayedLabel.isHidden = true
+        cell.showsNewIndicator = false
 
         return cell
     }

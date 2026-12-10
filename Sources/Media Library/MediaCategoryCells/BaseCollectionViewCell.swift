@@ -24,6 +24,10 @@ class BaseCollectionViewCell: UICollectionViewCell {
         return String(describing:self)
     }
 
+    static let newIndicatorImage = UIImage(systemName: "circle.fill",
+                                           withConfiguration: UIImage.SymbolConfiguration(pointSize: 6, weight: .regular))
+    static let newIndicatorSpacing: CGFloat = 6
+
     var media: VLCMLObject?
 
     private(set) var checkImageView: UIImageView?

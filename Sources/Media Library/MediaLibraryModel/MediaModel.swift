@@ -56,7 +56,7 @@ extension VLCMLMedia {
     }
 
     var showsNewBadge: Bool {
-        return isNew && VLCAppCoordinator.sharedInstance().mediaLibraryService.isPlaybackHistoryEnabled
+        return isNew && type() == .video && VLCAppCoordinator.sharedInstance().mediaLibraryService.isPlaybackHistoryEnabled
     }
 
     @objc func videoDimensions() -> String {
@@ -120,7 +120,7 @@ extension VLCMLMedia {
         if editing {
             return title + " " + mediaDuration() + " " + formatSize()
         }
-        return title + " " + albumTrackArtistName() + " " + (isNew ? NSLocalizedString("NEW", comment: "") : "")
+        return title + " " + albumTrackArtistName() + " " + (showsNewBadge ? NSLocalizedString("NEW", comment: "") : "")
     }
 
     func title() -> String {

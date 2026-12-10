@@ -45,7 +45,9 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
     @IBOutlet weak var animationImageView: UIImageView!
     @IBOutlet private(set) weak var titleLabel: VLCMarqueeLabel!
     @IBOutlet private(set) weak var sizeDescriptionLabel: VLCMarqueeLabel!
-    @IBOutlet private(set) weak var newLabel: UILabel!
+    @IBOutlet private(set) weak var lastPlayedLabel: UILabel!
+    @IBOutlet private weak var newIndicator: UIImageView!
+    @IBOutlet private weak var titleNewIndicator: UIImageView!
     @IBOutlet weak var deleteButton: UIButton!
     @IBOutlet private(set) weak var deleteButtonHeight: NSLayoutConstraint!
     @IBOutlet weak var enqueueButton: UIButton!
@@ -60,6 +62,7 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
 
     @IBOutlet weak var labelsViewTrailingConstraint: NSLayoutConstraint!
     @IBOutlet weak var sizeDescriptionLabelTrailingConstraint: NSLayoutConstraint!
+    @IBOutlet private weak var titleLabelTrailingConstraint: NSLayoutConstraint!
     @IBOutlet weak var scrollViewLeadingConstraint: NSLayoutConstraint!
     private var defaultTrailingConstant: CGFloat = -4.0
 
@@ -96,8 +99,26 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
     var lastPlayed: Bool = false
     weak var delegate: MediaCollectionViewCellDelegate?
 
+    var showsNewIndicator: Bool = false {
+        didSet {
+            newIndicator.isHidden = !showsNewIndicator
+            updateSizeDescriptionLabelConstraint()
+        }
+    }
+
+    private var showsTitleNewIndicator: Bool = false {
+        didSet {
+            titleNewIndicator.isHidden = !showsTitleNewIndicator
+            titleLabelTrailingConstraint.constant = showsTitleNewIndicator
+                ? titleNewIndicator.intrinsicContentSize.width + BaseCollectionViewCell.newIndicatorSpacing
+                : 0
+        }
+    }
+
     override var media: VLCMLObject? {
         didSet {
+            showsNewIndicator = false
+            showsTitleNewIndicator = false
             if let media = media as? VLCMLMedia {
                 if media.subtype() == .albumTrack {
                     update(audiotrack: media)
@@ -153,11 +174,13 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
         super.awakeFromNib()
         thumbnailView.accessibilityIgnoresInvertColors = true
 
-        newLabel.text = NSLocalizedString("NEW", comment: "")
-        newLabel.textColor = PresentationTheme.current.colors.orangeUI
+        lastPlayedLabel.text = NSLocalizedString("LAST_PLAYED_PLAYLIST_LABEL_TITLE", comment: "")
+        lastPlayedLabel.textColor = PresentationTheme.current.colors.orangeUI
         NSLayoutConstraint.activate([
-            newLabel.widthAnchor.constraint(greaterThanOrEqualToConstant: newLabel.intrinsicContentSize.width)
+            lastPlayedLabel.widthAnchor.constraint(greaterThanOrEqualToConstant: lastPlayedLabel.intrinsicContentSize.width)
         ])
+        newIndicator.image = BaseCollectionViewCell.newIndicatorImage
+        titleNewIndicator.image = BaseCollectionViewCell.newIndicatorImage
 
         titleLabel.labelize = enableMarquee
         sizeDescriptionLabel.labelize = enableMarquee
@@ -293,7 +316,9 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
         titleLabel?.backgroundColor = backgroundColor
         sizeDescriptionLabel?.textColor = colors.cellDetailTextColor
         sizeDescriptionLabel?.backgroundColor = backgroundColor
-        newLabel.backgroundColor = backgroundColor
+        lastPlayedLabel.backgroundColor = backgroundColor
+        newIndicator.tintColor = colors.orangeUI
+        titleNewIndicator.tintColor = colors.orangeUI
         dragIndicatorImageView.tintColor = colors.cellDetailTextColor
         updateMediaGroupIndicator()
     }
@@ -329,14 +354,10 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
         let textColor: UIColor
         if delegate is QueueViewController {
             textColor = QueueViewController.queueTextColor
-            newLabel.isHidden = true
         } else {
             textColor = PresentationTheme.current.colors.cellTextColor
-            newLabel.isHidden = !audiotrack.showsNewBadge
-            if audiotrack.showsNewBadge {
-                setMediaNew()
-            }
         }
+        lastPlayedLabel.isHidden = true
 
         titleLabel.textColor = isMediaBeingPlayed ? PresentationTheme.current.colors.orangeUI : textColor
 
@@ -405,7 +426,8 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
     }
 
     func update(album: VLCMLAlbum) {
-        newLabel.isHidden = true
+        lastPlayedLabel.isHidden = true
+        showsTitleNewIndicator = album.showsNewBadge
         titleLabel.text = album.albumName()
         accessibilityLabel = album.accessibilityText(editing: false)
         sizeDescriptionLabel.text = album.albumArtistName()
@@ -416,7 +438,7 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
     }
 
     func update(artist: VLCMLArtist) {
-        newLabel.isHidden = true
+        lastPlayedLabel.isHidden = true
         thumbnailView.layer.masksToBounds = true
         thumbnailView.layer.cornerRadius = thumbnailView.frame.size.width / 2.0
         titleLabel.text = artist.artistName()
@@ -434,11 +456,8 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
         accessibilityLabel = media.accessibilityText(editing: false)
         thumbnailView.layer.cornerRadius = MediaCollectionViewCell.thumbnailCornerRadius
         thumbnailView.setImage(media.thumbnailImage(), placeholderName: media.placeholderName())
-        newLabel.isHidden = !media.showsNewBadge
-
-        if media.showsNewBadge {
-            setMediaNew()
-        }
+        lastPlayedLabel.isHidden = true
+        showsNewIndicator = media.showsNewBadge
 
         if lastPlayed {
             handleLastPlayed()
@@ -464,7 +483,7 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
     func update(folder: VLCMLFolder) {
         titleLabel.text = folder.displayName
         scrollView.isScrollEnabled = false
-        newLabel.isHidden = true
+        lastPlayedLabel.isHidden = true
         thumbnailView.layer.cornerRadius = MediaCollectionViewCell.thumbnailCornerRadius
 
         let symbolConfiguration = UIImage.SymbolConfiguration(weight: .thin)
@@ -484,7 +503,7 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
     }
 
     func update(playlist: VLCMLPlaylist) {
-        newLabel.isHidden = true
+        lastPlayedLabel.isHidden = true
         dragIndicatorImageView.isHidden = false
 
         let isCurrentlyPlayingPlaylist = UserDefaults.standard.bool(forKey: kVLCIsCurrentlyPlayingPlaylist)
@@ -537,14 +556,14 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
         dragIndicatorImageView.image = UIImage(named: "disclosureChevron")
         dragIndicatorImageView.tintColor = PresentationTheme.current.colors.orangeUI
 
-        newLabel.isHidden = true
+        lastPlayedLabel.isHidden = true
         dragIndicatorImageView.isHidden = false
         scrollView.isScrollEnabled = true
         updateSizeDescriptionLabelConstraint()
     }
 
     func update(genre: VLCMLGenre) {
-        newLabel.isHidden = true
+        lastPlayedLabel.isHidden = true
         titleLabel.text = genre.name
         accessibilityLabel = genre.accessibilityText()
 
@@ -659,7 +678,7 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
     }
 
     @objc fileprivate func dynamicFontSizeChange() {
-        newLabel.font = UIFont.preferredCustomFont(forTextStyle: .footnote).semibolded
+        lastPlayedLabel.font = UIFont.preferredCustomFont(forTextStyle: .footnote).semibolded
         titleLabel.font = isMediaBeingPlayed ? UIFont.preferredFont(forTextStyle: .title3).bolded : UIFont.preferredFont(forTextStyle: .title3)
         sizeDescriptionLabel.font = UIFont.preferredFont(forTextStyle: .subheadline)
         updateMediaGroupIndicator()
@@ -677,8 +696,11 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
     }
 
     private func updateSizeDescriptionLabelConstraint() {
-        if newLabel.isHidden {
-            sizeDescriptionLabelTrailingConstraint.constant = newLabel.intrinsicContentSize.width
+        if lastPlayedLabel.isHidden {
+            let newIndicatorWidth = showsNewIndicator
+                ? newIndicator.intrinsicContentSize.width + BaseCollectionViewCell.newIndicatorSpacing
+                : 0
+            sizeDescriptionLabelTrailingConstraint.constant = lastPlayedLabel.intrinsicContentSize.width - newIndicatorWidth
         } else {
             sizeDescriptionLabelTrailingConstraint.constant = defaultTrailingConstant
         }
@@ -738,18 +760,16 @@ class MediaCollectionViewCell: BaseCollectionViewCell, UIScrollViewDelegate {
         return CGSize(width: cellWidth, height: finalHeight)
     }
 
-    // MARK: - Handle  New label Text
+    // MARK: - Handle Last Played label
 
     func handleLastPlayed() {
         let isCurrentlyPlayingPlaylist = UserDefaults.standard.bool(forKey: kVLCIsCurrentlyPlayingPlaylist)
         let shouldDisplayLastPlayedLabel = (!playbackService.isPlaying && playbackService.currentlyPlayingMedia == nil) || !isCurrentlyPlayingPlaylist
-        newLabel.isHidden = !shouldDisplayLastPlayedLabel
+        lastPlayedLabel.isHidden = !shouldDisplayLastPlayedLabel
+        if shouldDisplayLastPlayedLabel {
+            showsNewIndicator = false
+        }
         dragIndicatorImageView.isHidden = true
-        newLabel.text = NSLocalizedString("LAST_PLAYED_PLAYLIST_LABEL_TITLE", comment: "")
-    }
-
-    func setMediaNew() {
-        newLabel.text = NSLocalizedString("NEW", comment: "")
     }
 
     func showMediaGroup(named mediaGroupName: String) {

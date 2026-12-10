@@ -49,15 +49,21 @@
                                                 <rect key="frame" x="69" y="12" width="378" height="56"/>
                                                 <subviews>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="252" verticalCompressionResistancePriority="753" text="Label" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Zkn-vN-SN4" userLabel="Titlelabel" customClass="VLCMarqueeLabel" customModule="VLC" customModuleProvider="target">
-                                                        <rect key="frame" x="0.0" y="0.0" width="378" height="24"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="366" height="24"/>
                                                         <fontDescription key="fontDescription" style="UICTFontTextStyleTitle3"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
+                                                    <imageView hidden="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" placeholderIntrinsicWidth="6" placeholderIntrinsicHeight="6" translatesAutoresizingMaskIntoConstraints="NO" id="Tnd-Ic-8aA" userLabel="TitleNewIndicator">
+                                                        <rect key="frame" x="372" y="9" width="6" height="6"/>
+                                                    </imageView>
                                                     <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="WIy-sV-YQZ" userLabel="DetailContainer">
                                                         <rect key="frame" x="0.0" y="24" width="378" height="35"/>
                                                         <subviews>
-                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="new" textAlignment="natural" lineBreakMode="clip" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Klo-Bq-5nI" userLabel="NewLabel">
+                                                            <imageView hidden="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" placeholderIntrinsicWidth="6" placeholderIntrinsicHeight="6" translatesAutoresizingMaskIntoConstraints="NO" id="Nwd-Ic-8aA" userLabel="NewIndicator">
+                                                                <rect key="frame" x="355.5" y="14.5" width="6" height="6"/>
+                                                            </imageView>
+                                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="new" textAlignment="natural" lineBreakMode="clip" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Klo-Bq-5nI" userLabel="LastPlayedLabel">
                                                                 <rect key="frame" x="354.5" y="0.0" width="23.5" height="35"/>
                                                                 <fontDescription key="fontDescription" style="UICTFontTextStyleCaption1"/>
                                                                 <nil key="textColor"/>
@@ -77,8 +83,10 @@
                                                             <constraint firstAttribute="trailing" secondItem="Klo-Bq-5nI" secondAttribute="trailing" id="ba2-s2-0Ag"/>
                                                             <constraint firstAttribute="bottom" secondItem="Klo-Bq-5nI" secondAttribute="bottom" id="giC-mK-ELC"/>
                                                             <constraint firstAttribute="bottom" secondItem="WKd-DQ-8Uh" secondAttribute="bottom" id="nFw-vV-AkW"/>
-                                                            <constraint firstItem="WKd-DQ-8Uh" firstAttribute="trailing" secondItem="Klo-Bq-5nI" secondAttribute="leading" constant="-5" id="sOv-PL-A7d"/>
+                                                            <constraint firstItem="WKd-DQ-8Uh" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="Klo-Bq-5nI" secondAttribute="leading" constant="-5" id="sOv-PL-A7d"/>
                                                             <constraint firstItem="Klo-Bq-5nI" firstAttribute="top" secondItem="WIy-sV-YQZ" secondAttribute="top" id="vr2-VU-dTu"/>
+                                                            <constraint firstItem="Nwd-Ic-8aA" firstAttribute="leading" secondItem="WKd-DQ-8Uh" secondAttribute="trailing" constant="6" id="Nwd-Ld-8aB"/>
+                                                            <constraint firstItem="Nwd-Ic-8aA" firstAttribute="centerY" secondItem="WKd-DQ-8Uh" secondAttribute="centerY" id="Nwd-Cy-8aC"/>
                                                         </constraints>
                                                     </view>
                                                 </subviews>
@@ -88,7 +96,9 @@
                                                     <constraint firstItem="Zkn-vN-SN4" firstAttribute="bottom" secondItem="WIy-sV-YQZ" secondAttribute="top" id="NdE-17-NBL"/>
                                                     <constraint firstAttribute="bottom" secondItem="WIy-sV-YQZ" secondAttribute="bottom" constant="-3" id="Pnp-QX-0ch"/>
                                                     <constraint firstItem="Zkn-vN-SN4" firstAttribute="leading" secondItem="mSi-lw-k0S" secondAttribute="leading" id="ey4-Jv-9ri"/>
-                                                    <constraint firstAttribute="trailing" secondItem="Zkn-vN-SN4" secondAttribute="trailing" id="fZq-Z4-CT5"/>
+                                                    <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Zkn-vN-SN4" secondAttribute="trailing" id="fZq-Z4-CT5"/>
+                                                    <constraint firstItem="Tnd-Ic-8aA" firstAttribute="leading" secondItem="Zkn-vN-SN4" secondAttribute="trailing" constant="6" id="Tnd-Ld-8aB"/>
+                                                    <constraint firstItem="Tnd-Ic-8aA" firstAttribute="centerY" secondItem="Zkn-vN-SN4" secondAttribute="centerY" id="Tnd-Cy-8aC"/>
                                                     <constraint firstItem="WIy-sV-YQZ" firstAttribute="leading" secondItem="mSi-lw-k0S" secondAttribute="leading" id="i3N-vL-fus"/>
                                                     <constraint firstAttribute="trailing" secondItem="WIy-sV-YQZ" secondAttribute="trailing" id="mjv-Vn-yVj"/>
                                                 </constraints>
@@ -199,7 +209,10 @@
                 <outlet property="enqueueButton" destination="Qb1-Ke-8fA" id="Qo6-Pi-3kF"/>
                 <outlet property="enqueueButtonWidth" destination="Qw2-Le-9gB" id="Qo7-Qj-4lG"/>
                 <outlet property="labelsViewTrailingConstraint" destination="uJY-5b-en0" id="HFJ-WP-rh2"/>
-                <outlet property="newLabel" destination="Klo-Bq-5nI" id="8jr-y0-SoR"/>
+                <outlet property="lastPlayedLabel" destination="Klo-Bq-5nI" id="8jr-y0-SoR"/>
+                <outlet property="newIndicator" destination="Nwd-Ic-8aA" id="Nwd-Ot-8aD"/>
+                <outlet property="titleNewIndicator" destination="Tnd-Ic-8aA" id="Tnd-Ot-8aD"/>
+                <outlet property="titleLabelTrailingConstraint" destination="fZq-Z4-CT5" id="Tnd-Ot-8aE"/>
                 <outlet property="scrollContentView" destination="bhw-Aa-3Q7" id="7zP-ye-wWO"/>
                 <outlet property="scrollView" destination="D61-Eo-fsB" id="U9i-Sk-ZRH"/>
                 <outlet property="scrollViewLeadingConstraint" destination="qHM-AJ-bQi" id="DN9-jV-KHZ"/>

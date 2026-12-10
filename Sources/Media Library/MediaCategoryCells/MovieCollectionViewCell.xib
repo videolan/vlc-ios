@@ -59,13 +59,9 @@
                                 <nil key="textColor"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" horizontalCompressionResistancePriority="1000" text="new" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Aby-eq-q1j" userLabel="NewLabel">
-                                <rect key="frame" x="280.5" y="218.5" width="28.5" height="18"/>
-                                <fontDescription key="fontDescription" style="UICTFontTextStyleSubhead"/>
-                                <nil key="textColor"/>
-                                <nil key="highlightedColor"/>
-                                <size key="shadowOffset" width="0.0" height="0.0"/>
-                            </label>
+                            <imageView hidden="YES" userInteractionEnabled="NO" contentMode="center" horizontalHuggingPriority="1000" verticalHuggingPriority="1000" horizontalCompressionResistancePriority="1000" verticalCompressionResistancePriority="1000" placeholderIntrinsicWidth="6" placeholderIntrinsicHeight="6" translatesAutoresizingMaskIntoConstraints="NO" id="Mvd-Ic-8aA" userLabel="NewIndicator">
+                                <rect key="frame" x="43.5" y="224.5" width="6" height="6"/>
+                            </imageView>
                         </subviews>
                         <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                         <constraints>
@@ -73,19 +69,19 @@
                             <constraint firstAttribute="trailing" secondItem="jmi-G0-XOo" secondAttribute="trailing" id="7Rf-gu-4LK"/>
                             <constraint firstItem="5vI-Rw-ybg" firstAttribute="centerY" secondItem="oac-dS-Qcd" secondAttribute="centerY" id="7eg-IJ-luO"/>
                             <constraint firstItem="jmi-G0-XOo" firstAttribute="leading" secondItem="RvZ-lz-hs5" secondAttribute="leading" id="9cM-EG-Qzt"/>
-                            <constraint firstItem="Aby-eq-q1j" firstAttribute="leading" relation="greaterThanOrEqual" secondItem="oac-dS-Qcd" secondAttribute="trailing" constant="10" id="Nzp-lc-dG4"/>
+                            <constraint firstItem="Mvd-Ic-8aA" firstAttribute="leading" secondItem="oac-dS-Qcd" secondAttribute="trailing" constant="6" id="Mvd-Tr-8aF"/>
                             <constraint firstItem="5vI-Rw-ybg" firstAttribute="leading" secondItem="oac-dS-Qcd" secondAttribute="trailing" constant="6" id="RnP-WD-fsK"/>
                             <constraint firstItem="4zQ-Mf-dw7" firstAttribute="leading" secondItem="RvZ-lz-hs5" secondAttribute="leading" id="SQg-Bd-Hc3"/>
                             <constraint firstItem="jmi-G0-XOo" firstAttribute="top" secondItem="RvZ-lz-hs5" secondAttribute="top" id="WA9-yf-Bz6"/>
                             <constraint firstItem="oac-dS-Qcd" firstAttribute="leading" secondItem="RvZ-lz-hs5" secondAttribute="leading" id="cm4-5M-BGG"/>
                             <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="oac-dS-Qcd" secondAttribute="bottom" id="hJ0-vG-nd5"/>
                             <constraint firstItem="X8l-k0-1oc" firstAttribute="leading" secondItem="RvZ-lz-hs5" secondAttribute="leading" id="hzU-df-DZ5"/>
-                            <constraint firstAttribute="trailing" secondItem="Aby-eq-q1j" secondAttribute="trailing" id="kRC-ED-LaV"/>
+                            <constraint firstAttribute="trailing" relation="greaterThanOrEqual" secondItem="Mvd-Ic-8aA" secondAttribute="trailing" id="Mvd-Ld-8aB"/>
                             <constraint firstAttribute="trailing" secondItem="4zQ-Mf-dw7" secondAttribute="trailing" id="kUf-Nf-bbr"/>
                             <constraint firstItem="4zQ-Mf-dw7" firstAttribute="top" secondItem="X8l-k0-1oc" secondAttribute="bottom" constant="3" id="vWZ-wi-vGM"/>
                             <constraint firstItem="X8l-k0-1oc" firstAttribute="top" secondItem="jmi-G0-XOo" secondAttribute="bottom" constant="-2" id="xAe-Nt-pj9"/>
                             <constraint firstAttribute="trailing" secondItem="X8l-k0-1oc" secondAttribute="trailing" id="ybU-Nj-waj"/>
-                            <constraint firstItem="Aby-eq-q1j" firstAttribute="centerY" secondItem="oac-dS-Qcd" secondAttribute="centerY" id="z3Y-j7-jSm"/>
+                            <constraint firstItem="Mvd-Ic-8aA" firstAttribute="centerY" secondItem="oac-dS-Qcd" secondAttribute="centerY" id="Mvd-Cy-8aC"/>
                             <constraint firstItem="2dW-NN-qcG" firstAttribute="leading" secondItem="jmi-G0-XOo" secondAttribute="leading" constant="8" id="rcl-Ld-001"/>
                             <constraint firstItem="2dW-NN-qcG" firstAttribute="top" secondItem="jmi-G0-XOo" secondAttribute="top" constant="8" id="rcl-Tp-002"/>
                             <constraint firstItem="2dW-NN-qcG" firstAttribute="width" relation="greaterThanOrEqual" constant="30" id="rcl-Wd-003"/>
@@ -236,7 +232,7 @@
                 <outlet property="groupTitleLabel" destination="UIV-SU-9UQ" id="XJm-TL-693"/>
                 <outlet property="groupView" destination="5eL-fF-57J" id="vbh-vA-xtN"/>
                 <outlet property="mediaView" destination="RvZ-lz-hs5" id="NYI-3K-nf6"/>
-                <outlet property="newLabel" destination="Aby-eq-q1j" id="4rD-oo-gdq"/>
+                <outlet property="newIndicator" destination="Mvd-Ic-8aA" id="Mvd-Ot-8aD"/>
                 <outlet property="numberLabel" destination="vRq-Xx-voS" id="ipJ-kY-HXZ"/>
                 <outlet property="progressView" destination="X8l-k0-1oc" id="mf9-zf-3ya"/>
                 <outlet property="resolutionClassLabel" destination="2dW-NN-qcG" id="YLd-gv-68B"/>
