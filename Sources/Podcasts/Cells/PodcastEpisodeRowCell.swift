@@ -34,7 +34,7 @@ class PodcastEpisodeRowCell: UITableViewCell {
     private static let artworkRadius: CGFloat = 9
     private static let artworkTextGap: CGFloat = 12
     private static let textLineGap: CGFloat = 3
-    private static let statusIndicatorSize: CGFloat = 8
+    private static let statusIndicatorSize: CGFloat = 6
     private static let statusIndicatorGap: CGFloat = 6
     private static let playButtonSize: CGFloat = 44
     private static let downloadButtonWidth: CGFloat = 44
