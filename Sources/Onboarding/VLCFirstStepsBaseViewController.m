@@ -133,7 +133,7 @@
             for (UIView *view in self.centralView.subviews) {
                 [view removeFromSuperview];
             }
-            UIGraphicsBeginImageContext(part.frame.size);
+            UIGraphicsBeginImageContextWithOptions(part.frame.size, NO, 0.0);
             [part.layer renderInContext:UIGraphicsGetCurrentContext()];
             UIImage *img = UIGraphicsGetImageFromCurrentImageContext();
             UIImageView *imageView = [[UIImageView alloc] initWithImage:img];
