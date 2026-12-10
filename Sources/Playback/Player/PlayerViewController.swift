@@ -1106,7 +1106,7 @@ class PlayerViewController: UIViewController {
     }
 
     private func setupObservers() {
-        try? AVAudioSession.sharedInstance().setActive(true)
+        AVAudioSession.sharedInstance().requestActivation()
         AVAudioSession.sharedInstance().addObserver(self, forKeyPath: "outputVolume", options: NSKeyValueObservingOptions.new, context: nil)
 
         notificationCenter.addObserver(self, selector: #selector(updatePlaybackSpeedIcon), name: Notification.Name(VLCPlaybackServicePlaybackRateDidChange), object: nil)

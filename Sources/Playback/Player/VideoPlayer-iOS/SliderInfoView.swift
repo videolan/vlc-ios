@@ -14,10 +14,23 @@
 import UIKit
 import MediaPlayer
 
+extension AVAudioSession {
+
+    func requestActivation() {
+#if canImport(MediaIntents) // iOS 27 SDK
+        if #available(iOS 27.0, visionOS 27.0, *) {
+            activate(options: []) { _, _ in }
+            return
+        }
+#endif
+        try? setActive(true)
+    }
+}
+
 extension MPVolumeView {
 
     func setVolume(_ volume: Float) {
-        try? AVAudioSession.sharedInstance().setActive(true)
+        AVAudioSession.sharedInstance().requestActivation()
         let slider = self.subviews.first(where: { $0 is UISlider }) as? UISlider
 
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + 0.01) {
