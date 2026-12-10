@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://code.videolan.org/videolan/VLCKit.git",
       "state" : {
-        "revision" : "b6c74182c7b73b497b0072ac6730a290508881ec",
-        "version" : "4.0.0-a27"
+        "revision" : "84c293abe04ffdbeba8a2de9cab5f199be2cbebd",
+        "version" : "4.0.0-a28"
       }
     },
     {
@@ -69,8 +69,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://code.videolan.org/videolan/VLCMediaLibraryKit.git",
       "state" : {
-        "revision" : "70960c78dcecc572a73f99bdeb3885298fa6e371",
-        "version" : "0.15.0-b5"
+        "revision" : "c48a054f84981609a89d51ff9c5981181e6b11b2",
+        "version" : "0.15.0-b6"
       }
     },
     {
