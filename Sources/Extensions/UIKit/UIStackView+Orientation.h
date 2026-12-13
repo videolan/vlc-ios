@@ -2,7 +2,7 @@
  * UIStackView+Orientation.h
  * VLC for iOS
  *****************************************************************************
- * Copyright (c) 2024 VideoLAN. All rights reserved.
+ * Copyright (c) 2024-2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Authors: Felix Paul Kühne <fkuehne # videolan org>
@@ -29,11 +29,5 @@ NS_ASSUME_NONNULL_BEGIN
 - (void)setNeedsUpdateOfSupportedInterfaceOrientations API_AVAILABLE(ios(16.0));
 @end
 #endif
-
-@interface UIStackView(Orientation)
-
-- (void)vlc_toggleOrientation;
-
-@end
 
 NS_ASSUME_NONNULL_END

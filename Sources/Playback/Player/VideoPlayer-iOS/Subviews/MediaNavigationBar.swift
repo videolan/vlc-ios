@@ -271,10 +271,6 @@ protocol MediaNavigationBarDelegate {
                                                        : NSLocalizedString("ADD_FAVORITE", comment: "")
     }
 
-    func toggleOrientation() {
-        vlc_toggleOrientation()
-    }
-
     private var closeButtonTouchArea: CGRect {
         return closePlaybackButton.frame.insetBy(dx: -Self.closeButtonTouchOutset, dy: -Self.closeButtonTouchOutset)
     }
