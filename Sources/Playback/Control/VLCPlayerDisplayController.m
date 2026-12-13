@@ -18,8 +18,6 @@
 #import "VLC-Swift.h"
 #if TARGET_OS_TV
 #import "VLCFullscreenMovieTVViewController.h"
-#else
-#import "UIStackView+Orientation.h"
 #endif
 
 static NSString *const VLCPlayerDisplayControllerDisplayModeKey = @"VLCPlayerDisplayControllerDisplayMode";
@@ -535,7 +533,7 @@ static NSString *const VLCPlayerDisplayControllerDisplayModeKey = @"VLCPlayerDis
     if (@available(iOS 16, *)) {
         UIWindowScene *windowScene = self.view.window.windowScene;
         if (windowScene) {
-            id geometry = [[VLCWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:UIInterfaceOrientationMaskAllButUpsideDown];
+            UIWindowSceneGeometryPreferencesIOS *geometry = [[UIWindowSceneGeometryPreferencesIOS alloc] initWithInterfaceOrientations:UIInterfaceOrientationMaskAllButUpsideDown];
             [windowScene requestGeometryUpdateWithPreferences:geometry errorHandler:nil];
             [self setNeedsUpdateOfSupportedInterfaceOrientations];
         }
