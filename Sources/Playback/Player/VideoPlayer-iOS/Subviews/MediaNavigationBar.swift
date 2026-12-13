@@ -38,7 +38,7 @@ protocol MediaNavigationBarDelegate {
     private static let closeButtonTouchOutset: CGFloat = 16
 
     static let closeImage = UIImage(systemName: "xmark",
-                                    withConfiguration: UIImage.SymbolConfiguration(pointSize: 20, weight: .semibold))
+                                    withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .semibold))
 
     lazy var closePlaybackButton: UIButton = {
         var closeButton = UIButton(type: .system)
