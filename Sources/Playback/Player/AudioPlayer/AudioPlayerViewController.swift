@@ -121,7 +121,7 @@ class AudioPlayerViewController: PlayerViewController {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        navigationController?.navigationBar.isHidden = true
+        navigationController?.isNavigationBarHidden = true
         playbackService.delegate = self
         playbackService.recoverPlaybackState()
         audioPlayerView.updateThumbnailImageView()

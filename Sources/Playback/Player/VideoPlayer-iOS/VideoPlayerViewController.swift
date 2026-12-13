@@ -423,7 +423,7 @@ class VideoPlayerViewController: PlayerViewController {
         super.viewWillAppear(animated)
         playbackService.delegate = self
         playbackService.recoverPlaybackState()
-        navigationController?.navigationBar.isHidden = true
+        navigationController?.isNavigationBarHidden = true
         mediaScrubProgressBar.updateInterfacePosition()
 
         setControlsHidden(false, animated: false)
@@ -613,7 +613,7 @@ class VideoPlayerViewController: PlayerViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        navigationController?.navigationBar.isHidden = true
+        navigationController?.isNavigationBarHidden = true
         setupViews()
         setupAccessibility()
         setupConstraints()
