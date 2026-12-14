@@ -53,7 +53,17 @@ class VideoPlayerViewController: PlayerViewController {
 
     @objc override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
         get { return self.orientations }
-        set { self.orientations = newValue }
+        set {
+            self.orientations = newValue
+#if os(iOS)
+            // UIKit caches the supported orientations, it has to be notified when they change.
+            if #available(iOS 16.0, *) {
+                setNeedsUpdateOfSupportedInterfaceOrientations()
+            } else {
+                UIViewController.attemptRotationToDeviceOrientation()
+            }
+#endif
+        }
     }
 
     override var prefersHomeIndicatorAutoHidden: Bool {
@@ -475,6 +485,8 @@ class VideoPlayerViewController: PlayerViewController {
         setupForMediaProjection()
 
         gameControllerManager.startMonitoring()
+
+        applyRotationLockSettingIfNeeded()
     }
 
     override func viewWillLayoutSubviews() {
@@ -1040,6 +1052,16 @@ class VideoPlayerViewController: PlayerViewController {
         }
     }
 
+    private func applyRotationLockSettingIfNeeded() {
+        guard UserDefaults.standard.bool(forKey: kVLCSettingRotationLock),
+              view.window != nil,
+              supportedInterfaceOrientations == .allButUpsideDown else {
+            return
+        }
+
+        videoPlayerControls.handleRotationLockButton(videoPlayerControls)
+    }
+
     // MARK: - Accessibility
 
     @objc private func handleAccessibilityPlayPause() -> Bool {
@@ -1595,9 +1617,7 @@ extension VideoPlayerViewController {
 
         if currentState == .opening {
             updateAudioInterface(with: playbackService.metadata)
-            if UserDefaults.standard.bool(forKey: kVLCSettingRotationLock) {
-                videoPlayerControls.handleRotationLockButton(videoPlayerControls)
-            }
+            applyRotationLockSettingIfNeeded()
         }
 
         if currentState == .stopped {
