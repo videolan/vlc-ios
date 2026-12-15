@@ -16,14 +16,18 @@ import MediaPlayer
 
 extension AVAudioSession {
 
-    func requestActivation() {
+    func requestActivation(completion: (() -> Void)? = nil) {
 #if canImport(MediaIntents) // iOS 27 SDK
         if #available(iOS 27.0, visionOS 27.0, *) {
-            activate(options: []) { _, _ in }
+            activate(options: []) { _, _ in
+                guard let completion else { return }
+                DispatchQueue.main.async(execute: completion)
+            }
             return
         }
 #endif
         try? setActive(true)
+        completion?()
     }
 }
 
