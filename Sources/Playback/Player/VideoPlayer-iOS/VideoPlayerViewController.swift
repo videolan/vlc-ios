@@ -1515,6 +1515,8 @@ class VideoPlayerViewController: PlayerViewController {
         mediaNavigationBar.favoriteButton.isEnabled = enabled
         mediaNavigationBar.queueButton.isEnabled = enabled
 #if os(iOS)
+        mediaNavigationBar.deviceButton.isEnabled = enabled
+        mediaNavigationBar.pictureInPictureButton.isEnabled = enabled
         mediaNavigationBar.airplayRoutePickerView.isUserInteractionEnabled = enabled
         mediaNavigationBar.airplayRoutePickerView.alpha = !enabled ? 0.5 : 1
 #endif
