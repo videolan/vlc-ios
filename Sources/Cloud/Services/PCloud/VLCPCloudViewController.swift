@@ -27,7 +27,7 @@ class VLCPCloudViewController: VLCCloudStorageTableViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        let imageView = UIImageView(image: UIImage(named: "pCloud"))
+        let imageView = UIImageView(image: logoImage)
         imageView.contentMode = .scaleAspectFit
         imageView.clipsToBounds = true
         imageView.translatesAutoresizingMaskIntoConstraints = false
@@ -38,7 +38,7 @@ class VLCPCloudViewController: VLCCloudStorageTableViewController {
 
         self.navigationItem.titleView = imageView
 
-        cloudStorageLogo.image = UIImage(named: "pCloud")
+        cloudStorageLogo.image = logoImage
         cloudStorageLogo.contentMode = .scaleAspectFit
         cloudStorageLogo.clipsToBounds = true
         cloudStorageLogo.sizeToFit()
@@ -57,6 +57,9 @@ class VLCPCloudViewController: VLCCloudStorageTableViewController {
 
         pcloudController.setupData()
         self.requestInformationForCurrentPath()
+
+        NotificationCenter.default.addObserver(self, selector: #selector(updateLogoForTheme),
+                                               name: .VLCThemeDidChangeNotification, object: nil)
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -68,6 +71,16 @@ class VLCPCloudViewController: VLCCloudStorageTableViewController {
     }
 
     // MARK: - Helpers
+
+    private var logoImage: UIImage? {
+        return UIImage(named: PresentationTheme.current.isDark ? "pCloudWhiteText" : "pCloudDarkText")
+    }
+
+    @objc private func updateLogoForTheme() {
+        let logo = logoImage
+        (navigationItem.titleView as? UIImageView)?.image = logo
+        cloudStorageLogo.image = logo
+    }
 
     override func goBack() {
         // Check authorization status
