@@ -182,7 +182,9 @@ protocol MediaNavigationBarDelegate {
         closeButtonBackground.setVisible(visible)
         favoriteButton.alpha = itemAlpha
 #if os(iOS)
-        airplayRoutePickerView.alpha = itemAlpha
+        if airplayRoutePickerView.isUserInteractionEnabled {
+            airplayRoutePickerView.alpha = itemAlpha
+        }
         deviceButton.alpha = itemAlpha
         pictureInPictureButton.alpha = itemAlpha
 #endif
