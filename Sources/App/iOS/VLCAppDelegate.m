@@ -85,6 +85,7 @@
                                   kVLCSettingOpenAppForPlayback : kVLCSettingOpenAppForPlaybackDefaultValue,
                                   kVLCAutomaticallyPlayNextItem : @(YES),
                                   kVLCPlaylistPlayNextItem: @(YES),
+                                  kVLCPlayNextItemMode : @(VLCPlayNextItemModeAlways),
                                   kVLCSettingEnableMediaCellTextScrolling : @(NO),
                                   kVLCSettingShowThumbnails : kVLCSettingShowThumbnailsDefaultValue,
                                   kVLCSettingPlayVideoPreviews : kVLCSettingPlayVideoPreviewsDefaultValue,

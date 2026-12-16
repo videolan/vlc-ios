@@ -353,7 +353,8 @@
 {
     id<VLCNetworkServerBrowserItem> item;
     NSInteger row = indexPath.row;
-    BOOL singlePlayback = ![[NSUserDefaults standardUserDefaults] boolForKey:kVLCAutomaticallyPlayNextItem];
+    VLCPlayNextItemMode playNextItemMode = [[NSUserDefaults standardUserDefaults] integerForKey:kVLCPlayNextItemMode];
+    BOOL singlePlayback = playNextItemMode == VLCPlayNextItemModePlaylistsOnly || playNextItemMode == VLCPlayNextItemModeNever;
     if (_isSearching) {
         if (row < _searchArray.count) {
             item = _searchArray[row];

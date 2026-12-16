@@ -1864,7 +1864,7 @@ extension MediaCategoryViewController: LibraryTabSearchDataSourceDelegate {
             mediaLibraryService.currentlyPlayingCollection = nil
 #endif
 
-            if userDefaults.bool(forKey: kVLCAutomaticallyPlayNextItem) {
+            if VLCPlayNextItemMode.current.playsNextItemInCollections {
                 let index = tracks.firstIndex { $0.identifier() == media.identifier() } ?? 0
                 playbackService.playMedia(at: index, fromCollection: tracks)
             } else {
@@ -2946,13 +2946,14 @@ extension MediaCategoryViewController: MediaLibraryBaseModelObserver {
 extension MediaCategoryViewController {
     func play(media: VLCMLMedia, at indexPath: IndexPath) {
         let playbackController = PlaybackService.sharedInstance()
-        var autoPlayNextItem: Bool = userDefaults.bool(forKey: kVLCAutomaticallyPlayNextItem)
+        let playNextItemMode = VLCPlayNextItemMode.current
+        var autoPlayNextItem = playNextItemMode.playsNextItemInCollections
 
         playbackController.fullscreenSessionRequested = media.type() != .audio
 
         if let model = model as? CollectionModel,
            model.mediaCollection is VLCMLPlaylist {
-            autoPlayNextItem = userDefaults.bool(forKey: kVLCPlaylistPlayNextItem)
+            autoPlayNextItem = playNextItemMode.playsNextItemInPlaylists
         }
 
         if !autoPlayNextItem {

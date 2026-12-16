@@ -195,13 +195,13 @@
 		</dict>
 		<dict>
 			<key>Key</key>
-			<string>AutomaticallyPlayNextItem</string>
+			<string>PlayNextItemMode</string>
 			<key>Title</key>
 			<string>SETTINGS_NETWORK_PLAY_ALL</string>
 			<key>Type</key>
 			<string>PSMultiValueSpecifier</string>
 			<key>DefaultValue</key>
-			<false/>
+			<integer>0</integer>
 		</dict>
 		<dict>
 			<key>DefaultValue</key>

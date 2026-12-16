@@ -112,7 +112,7 @@ final class PodcastSubscriptionModel: NSObject {
             let list = VLCMediaList()
             list.add(partialMedia)
             playbackService.playMediaList(list, firstIndex: 0, subtitlesFilePath: nil)
-        } else if UserDefaults.standard.bool(forKey: kVLCAutomaticallyPlayNextItem) {
+        } else if VLCPlayNextItemMode.current.playsNextItemInCollections {
             var mediaList: [VLCMLMedia]
             if query.isEmpty {
                 mediaList = subscription.media(with: sort, desc: descending) ?? []

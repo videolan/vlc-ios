@@ -230,43 +230,10 @@ enum PlaybackOptions {
                      action: .showMenu(title: "SETTINGS_CONTINUE_VIDEO_PLAYBACK", preferenceKey: k, hasInfo: true))
     }
 
-    enum PlayNextItem: CaseIterable {
-        case always
-        case collectionsOnly
-        case playlistsOnly
-        case never
-
-        static var current: Self {
-            let userDefaults = UserDefaults.standard
-            switch (userDefaults.bool(forKey: kVLCAutomaticallyPlayNextItem),
-                    userDefaults.bool(forKey: kVLCPlaylistPlayNextItem)) {
-            case (true, true): return .always
-            case (true, false): return .collectionsOnly
-            case (false, true): return .playlistsOnly
-            case (false, false): return .never
-            }
-        }
-
-        var title: String {
-            switch self {
-            case .always: return NSLocalizedString("SETTINGS_PLAY_ALL_ALWAYS", comment: "")
-            case .collectionsOnly: return NSLocalizedString("SETTINGS_PLAY_ALL_COLLECTIONS_ONLY", comment: "")
-            case .playlistsOnly: return NSLocalizedString("SETTINGS_PLAY_ALL_PLAYLISTS_ONLY", comment: "")
-            case .never: return NSLocalizedString("SETTINGS_PLAY_ALL_NEVER", comment: "")
-            }
-        }
-
-        func select() {
-            let userDefaults = UserDefaults.standard
-            userDefaults.set(self == .always || self == .collectionsOnly, forKey: kVLCAutomaticallyPlayNextItem)
-            userDefaults.set(self == .always || self == .playlistsOnly, forKey: kVLCPlaylistPlayNextItem)
-        }
-    }
-
     static var automaticallyPlayNextItem: SettingsItem {
-        let k = kVLCAutomaticallyPlayNextItem
+        let k = kVLCPlayNextItemMode
         return .init(title: "SETTINGS_NETWORK_PLAY_ALL",
-                     subtitle: PlayNextItem.current.title,
+                     subtitle: VLCPlayNextItemMode.current.title,
                      action: .showMenu(title: "SETTINGS_NETWORK_PLAY_ALL", preferenceKey: k, hasInfo: false))
     }
 
@@ -944,5 +911,39 @@ private enum Localizer {
 
     static func getSubtitle(for preferenceKey: String) -> String? {
         localizer.getSubtitle(for: preferenceKey)
+    }
+}
+
+// MARK: - VLCPlayNextItemMode
+
+@objc enum VLCPlayNextItemMode: Int, CaseIterable {
+    case always = 0
+    case collectionsOnly = 1
+    case playlistsOnly = 2
+    case never = 3
+
+    static var current: Self {
+        Self(rawValue: UserDefaults.standard.integer(forKey: kVLCPlayNextItemMode)) ?? .always
+    }
+
+    var playsNextItemInCollections: Bool {
+        self == .always || self == .collectionsOnly
+    }
+
+    var playsNextItemInPlaylists: Bool {
+        self == .always || self == .playlistsOnly
+    }
+
+    var title: String {
+        switch self {
+        case .always: return NSLocalizedString("SETTINGS_PLAY_ALL_ALWAYS", comment: "")
+        case .collectionsOnly: return NSLocalizedString("SETTINGS_PLAY_ALL_COLLECTIONS_ONLY", comment: "")
+        case .playlistsOnly: return NSLocalizedString("SETTINGS_PLAY_ALL_PLAYLISTS_ONLY", comment: "")
+        case .never: return NSLocalizedString("SETTINGS_PLAY_ALL_NEVER", comment: "")
+        }
+    }
+
+    func select() {
+        UserDefaults.standard.set(rawValue, forKey: kVLCPlayNextItemMode)
     }
 }
