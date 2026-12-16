@@ -83,8 +83,8 @@ class SettingsController: UITableViewController {
     private func setupTabBarItem() {
         title = NSLocalizedString("Settings", comment: "")
         tabBarItem = UITabBarItem(title: NSLocalizedString("Settings", comment: ""),
-                                  image: UIImage(named: "Settings"),
-                                  selectedImage: UIImage(named: "Settings"))
+                                  image: UIImage(systemName: "gear"),
+                                  selectedImage: UIImage(systemName: "gear"))
         tabBarItem.accessibilityIdentifier = VLCAccessibilityIdentifier.settings
     }
 
