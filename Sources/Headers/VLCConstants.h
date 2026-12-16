@@ -24,8 +24,6 @@
 #define kVLCSettingAppThemeBlack @"blackTheme"
 #define kVLCOptimizeItemNamesForDisplay @"MLDecrapifyTitles"
 #define kVLCSettingAbout @"about"
-#define kVLCAutomaticallyPlayNextItem @"AutomaticallyPlayNextItem"
-#define kVLCPlaylistPlayNextItem @"PlaylistPlayNextItem"
 #define kVLCPlayNextItemMode @"PlayNextItemMode"
 #define kVLCLastPlayedPlaylist @"LastPlayedPlaylist"
 #define kVLCIsCurrentlyPlayingPlaylist @"isPlaylistCurrentlyPlaying"

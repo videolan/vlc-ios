@@ -73,8 +73,6 @@ class VLCWatchAppDelegate: NSObject, WKApplicationDelegate {
             kVLCSettingPlaybackLockscreenSkip : false,
             kVLCSettingPlaybackRemoteControlSkip : false,
             kVLCSettingOpenAppForPlayback : true,
-            kVLCAutomaticallyPlayNextItem : true,
-            kVLCPlaylistPlayNextItem: true,
             kVLCSettingEnableMediaCellTextScrolling : false,
             kVLCSettingShowThumbnails : true,
             kVLCSettingShowArtworks : true,
