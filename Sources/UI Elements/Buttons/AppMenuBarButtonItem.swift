@@ -49,7 +49,7 @@ class AppMenuBarButtonItem: UIBarButtonItem {
         donation.subtitle = NSLocalizedString("SETTINGS_DONATE_LONG", comment: "")
 
         let settings = UIAction(title: NSLocalizedString("Settings", comment: ""),
-                                image: UIImage(systemName: "gearshape")) { [weak self] _ in
+                                image: UIImage(systemName: "gear")) { [weak self] _ in
             self?.showSettings()
         }
         settings.accessibilityIdentifier = VLCAccessibilityIdentifier.openSettings
