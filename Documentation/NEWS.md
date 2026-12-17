@@ -2,37 +2,6 @@
 
 ## iOS [4.0.0]
 
-New features since beta 6:
-· Settings: add an option to turn off the playback history
-· Settings: add an option to show subtitles over the video instead of in the black bars
-· Shortcuts: add a play/pause action
-· Add hardware decoding of AV1 and ProRes
-· Media library: show the selection actions in the toolbar and redesign the Add to Playlist sheet
-· Media library: swipe and long-press actions in search results, search inside folders
-· Podcasts: seek forward and back in the player and on the Lock Screen, stream single episodes from the directory
-· Transfers: swipe the status banner away or turn it off
-· Onboarding: add pages for importing from Photos and adding external folders
-· iOS Settings app: add the podcast options and the rotation lock
-· VoiceOver: adjust the brightness and volume sliders, scrub from the seek bar thumb
-· Show the Christmas cone at the end of the year
-
-Bug fixes since beta 6:
-· Chromecast: discover devices again, keep the player controls visible while casting
-· Fix streaming files stored in Google Drive
-· Fix subtitles in Picture-in-Picture mode
-· Play queue: skip items that fail to play instead of stopping, switch between the audio and video player as tracks appear
-· Restore the last played queue reliably and start it with the item that was playing
-· Keep the remembered shuffle and repeat modes and the playback speed, including through Siri
-· Player: scrub and step frames by swipe distance, restore the fixed-length swipe seek
-· Search: refresh results on library changes, show when nothing matches, keep the keyboard on rotation
-· Share extension: hand imports to VLC while it is running
-· Favorites: title UPnP folders with their saved name
-· Passcode: ignore a passcode left over from a previous install, fix garbled passcode errors in Wi-Fi Sharing
-· Fix crashes when deleting queued items and in the library pager
-· Update translations, fix spelling and wording throughout the app
-
----
-
 · A new look for iOS 26 with Liquid Glass: redesigned video and audio players, and a mini player that lives in the tab bar
 · On Air: a new tab for podcasts and internet radio
 · Podcasts: subscribe from a directory of shows, RSS or OPML, download new episodes automatically on Wi-Fi, pick up where you left off with Continue Listening
