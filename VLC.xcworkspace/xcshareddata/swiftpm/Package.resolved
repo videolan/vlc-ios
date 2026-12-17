@@ -60,8 +60,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://code.videolan.org/videolan/VLCKit.git",
       "state" : {
-        "revision" : "84c293abe04ffdbeba8a2de9cab5f199be2cbebd",
-        "version" : "4.0.0-a28"
+        "revision" : "56354b86dcb3a2d0900f9d70fb9a5f725211260d",
+        "version" : "4.0.0-b1"
       }
     },
     {
