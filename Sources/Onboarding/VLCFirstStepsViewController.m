@@ -138,6 +138,15 @@
     }
 
     UIPageViewControllerNavigationDirection direction = targetPage > currentPage ? UIPageViewControllerNavigationDirectionForward : UIPageViewControllerNavigationDirectionReverse;
+    [self switchToPage:targetPage direction:direction];
+}
+
+- (void)switchToPage:(VLCFirstStepsPage)targetPage
+           direction:(UIPageViewControllerNavigationDirection)direction
+{
+    if (!pageControl.enabled) {
+        return;
+    }
     UIViewController *targetVC = [[VLCFirstStepsBaseViewController.pageClasses[targetPage] alloc] initWithNibName:nil bundle:nil];
     pageControl.enabled = NO;
     [pageVC setViewControllers:@[targetVC] direction:direction animated:YES completion:^(BOOL finished) {
@@ -164,6 +173,35 @@
 - (void)setupNavigationBar
 {
     self.navigationController.navigationBar.prefersLargeTitles = NO;
+}
+
+- (void)movePageInDirection:(UIPageViewControllerNavigationDirection)direction
+{
+    VLCFirstStepsPage currentPage = [self currentPage];
+    NSInteger pageOffset = direction == UIPageViewControllerNavigationDirectionForward ? 1 : -1;
+    NSUInteger targetPage = (VLCFirstStepsPageCount + currentPage + pageOffset ) % VLCFirstStepsPageCount;
+    [self switchToPage:targetPage direction:direction];
+}
+
+#pragma mark - KeyCommands
+
+- (void)keyRightArrow
+{
+    [self movePageInDirection:UIPageViewControllerNavigationDirectionForward];
+}
+
+- (void)keyLeftArrow
+{
+    [self movePageInDirection:UIPageViewControllerNavigationDirectionReverse];
+}
+
+- (NSArray<UIKeyCommand *> *)keyCommands
+{
+    UIKeyCommand *escapeKeyCommand = [UIKeyCommand keyCommandWithInput:UIKeyInputEscape modifierFlags:0 action:@selector(dismissFirstSteps)];
+    UIKeyCommand *rightArrowKeyCommand = [UIKeyCommand keyCommandWithInput:UIKeyInputRightArrow modifierFlags:0 action:@selector(keyRightArrow)];
+    UIKeyCommand *leftArrowKeyCommand = [UIKeyCommand keyCommandWithInput:UIKeyInputLeftArrow modifierFlags:0 action:@selector(keyLeftArrow)];
+    NSArray<UIKeyCommand *> *commands = @[escapeKeyCommand, rightArrowKeyCommand, leftArrowKeyCommand];
+    return commands;
 }
 
 @end
