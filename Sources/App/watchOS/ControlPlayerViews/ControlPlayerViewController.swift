@@ -32,6 +32,7 @@ class ControlPlayerViewController: NSObject, ObservableObject {
     
     @Published private(set)var currentMedia: VLCMLMedia?
     @Published private(set)var nowPlayingTitle: String = ""
+    @Published private(set)var nowPlayingArtist: String = ""
     @Published private(set)var nowPlayingArtworkURL: URL?
     @Published private(set)var nowPlayingRadioStation: RadioStation?
     
@@ -46,13 +47,16 @@ class ControlPlayerViewController: NSObject, ObservableObject {
     @Published private(set)var hasError: Bool = false
     
     @Published private(set)var repeatMode: VLCRepeatMode = VLCRepeatMode.doNotRepeat
-    
+
+    @Published var playbackPosition: Float = 0.0
+    @Published var elapsedTime: VLCTime?
+    @Published var totalTime: VLCTime?
+
     private var queue: [VLCMLMedia] = []
     private var currentIndex: Int = 0
 
     override init() {
         super.init()
-        
         isPlaying = playbackService.isPlaying
         isMedia = playbackService.currentlyPlayingMedia != nil
         playbackService.delegate = self
@@ -60,7 +64,11 @@ class ControlPlayerViewController: NSObject, ObservableObject {
         shuffle = false
         repeatMode = playbackService.repeatMode
     }
-    
+
+    func playPause() {
+        playbackService.playPause()
+    }
+
     // MARK: Media Player methods
     
     /// Method used for playing radio stations. It recieved the radio stations and starts the player
@@ -157,11 +165,13 @@ class ControlPlayerViewController: NSObject, ObservableObject {
             return
         }
         nowPlayingTitle = queue[index].title
+        nowPlayingArtist = queue[index].artist?.artistName() ?? ""
         nowPlayingArtworkURL = queue[index].thumbnail()
     }
     
     private func setNowPlaying(mlMedia: VLCMLMedia) {
         nowPlayingTitle = mlMedia.title
+        nowPlayingArtist = mlMedia.artist?.artistName() ?? ""
         nowPlayingArtworkURL = mlMedia.thumbnail()
     }
     
@@ -188,6 +198,17 @@ class ControlPlayerViewController: NSObject, ObservableObject {
 
 /// Extension of ControlPlayerViewController for separating the Playback Service Delegate
 extension ControlPlayerViewController: VLCPlaybackServiceDelegate {
+
+    func playbackPositionUpdated(_ playbackService: PlaybackService) {
+        updateTimeSlider()
+    }
+
+    func updateTimeSlider() {
+        playbackPosition = playbackService.playbackPosition
+        elapsedTime = playbackService.playedTime()
+        totalTime = playbackService.mediaLength
+    }
+
     func mediaPlayerStateChanged(_ currentState: VLCMediaPlayerState, isPlaying: Bool, currentMediaHasTrackToChooseFrom: Bool, currentMediaHasChapters: Bool, for playbackService: PlaybackService) {
         
         DispatchQueue.main.async { [weak self] in

@@ -17,6 +17,7 @@ struct TrackView: View {
     @ObservedObject var tracksViewModel: TracksViewModel
     var mediaSyncIds: [MLSyncID]
     @EnvironmentObject var router: WatchNavigationRouter
+    @EnvironmentObject var playerController: ControlPlayerViewController
 
     var body: some View {
         TrackListView(
@@ -25,10 +26,19 @@ struct TrackView: View {
             didTapMedia: { media in
                 guard let mediaId = mediaSyncIds.first(where: { $0.iphoneMediaId == media.id })?.watchMediaId else { return }
                 tracksViewModel.play(mediaID: mediaId)
-                router.path.append(media)
             }
         )
         .navigationTitle(NSLocalizedString("TRACKS_WO_COUNTER", comment: ""))
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    router.path.append(WatchRoute.nowPlaying)
+                } label: {
+                    RadioPlayingAnimationView(isPlaying: playerController.isPlaying)
+                        .scaleEffect(0.6)
+                }
+            }
+        }
         .onAppear {
             guard tracksViewModel.isFirstLoad else { return }
             tracksViewModel.loadData(mlSyncIds: mediaSyncIds)

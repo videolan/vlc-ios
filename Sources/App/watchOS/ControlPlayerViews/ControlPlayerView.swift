@@ -14,9 +14,9 @@ import SwiftUI
 import WatchKit
 
 struct ControlPlayerView: View {
+    @EnvironmentObject var playerController: ControlPlayerViewController
     @State private var marqueeOffset: CGFloat = 0
 
-    @StateObject var playerController = ControlPlayerViewController.shared
     let playerInstance = PlaybackService.sharedInstance()
 
     private var title: String { playerController.nowPlayingTitle}
@@ -28,106 +28,33 @@ struct ControlPlayerView: View {
     }
 
     var body: some View {
-        ZStack {
-            
-            VStack {
-                GeometryReader { geo in
-                    let availableWidth = geo.size.width
-                    let shouldAnimate = titleWidth > availableWidth
-                    
-                    ZStack(alignment: .center) {
-                        if shouldAnimate {
-                            HStack(spacing: 48) {
-                                Text(title).font(.headline).fixedSize()
-                                Text(title).font(.headline).fixedSize()
-                            }
-                            .offset(x: -marqueeOffset)
-                            .frame(width: availableWidth, alignment: .leading)
-                        } else {
-                            Text(title)
-                                .font(.headline)
-                                .lineLimit(1)
-                                .frame(maxWidth: .infinity, alignment: .center)
-                        }
-                    }
-                    .frame(width: availableWidth, height: titleHeight)
-                    .clipped()
-                }
-                .frame(height: titleHeight)
-                .padding(.bottom)
-                .task(id: title) {
-                    marqueeOffset = 0
-                    let band = titleWidth + 48
-                    while !Task.isCancelled {
-                        while marqueeOffset < band {
-                            try? await Task.sleep(nanoseconds: 33_000_000) // 33ms
-                            if Task.isCancelled { return }
-                            marqueeOffset += 1
-                        }
-                        marqueeOffset = 0
-                        try? await Task.sleep(nanoseconds: 5_000_000_000) // 5s
-                        if Task.isCancelled { return }
-                    }
-                }
-                
-                ProgressBarView(
-                    currentTime: playerInstance.playedTime(),
-                    totalTime: playerInstance.mediaLength,
-                    isPlaying: playerController.isPlaying,
-                    text: ""
-                )
-            }
-            .padding(.horizontal, 12)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-            
-            
-            VStack {
-                Spacer()
-                HStack {
-                    if playerInstance.isNextMediaAvailable {
-                        Button(action: {
-                            playerController.playPrevious()
-                        }) {
-                            Image(systemName: "backward.end.fill")
-                                .frame(width: 32, height: 32)
-                                .padding(.all, 2)
-                        }
-                        .buttonStyle(.plain)
-                        .liquidGlassStyle()
-                    }
-                    
-                    Spacer()
-                    
-                    Button(action: {
-                        playerController.pauseResumeToggle()
-                    }) {
-                        Image(systemName: playerController.isPlaying ? "pause.fill" : "play.fill")
-                            .frame(width: 32, height: 32)
-                            .id(playerController.isPlaying)
-                            .transition(.opacity)
-                            .padding(.all, 2)
-                    }
-                    .buttonStyle(.plain)
-                    .liquidGlassStyle()
-                    
-                    Spacer()
-                    
-                    Button(action: {
-                        playerController.playNext()
-                    }) {
-                        Image(systemName: "forward.end.fill")
-                            .frame(width: 32, height: 32)
-                            .padding(.all, 2)
-                    }
-                    .buttonStyle(.plain)
-                    .liquidGlassStyle()
-                }
-                .padding(.horizontal, 16)
-                .padding(.bottom, 8)
-            }
+        VStack {
+            AsyncThumbnailView(
+                thumbnail: playerController.nowPlayingArtworkURL,
+                placeholderName: playerController.currentMedia?.placeholderName() ?? "-",
+                artworkSide: 64
+            )
+
+            MarqueeText(text: playerController.nowPlayingTitle)
+
+            Text(playerController.nowPlayingArtist)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.85)
+
+            ProgressBarView(
+                progress: playerController.playbackPosition,
+                elapsedTime: playerController.elapsedTime,
+                totalTime: playerController.totalTime,
+                isPlaying: playerController.isPlaying
+            )
+
+            Spacer()
         }
-        .ignoresSafeArea()
-        .toolbar() {
+        .padding(.horizontal)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 NavigationLink {
                     ExtrasControlPlayerView()
@@ -135,47 +62,48 @@ struct ControlPlayerView: View {
                     Image(systemName: "ellipsis")
                 }
             }
+
+            ToolbarItemGroup(placement: .bottomBar) {
+                Button {
+                    playerController.playPrevious()
+                } label: {
+                    Image(systemName: "backward.end.fill")
+                }
+
+                Button(action: {
+                    playerController.playPause()
+                }) {
+                    Image(systemName: playerController.isPlaying ? "pause.fill" : "play.fill")
+                }
+                .controlSize(.large)
+
+                Button {
+                    playerController.playNext()
+                } label: {
+                    Image(systemName: "forward.end.fill")
+                }
+            }
         }
         .background {
-            ZStack {
-                Color.black
-                    .ignoresSafeArea()
-
-                if let url = playerController.nowPlayingArtworkURL {
-                    AsyncImage(url: url) { image in
-                        image
-                            .resizable()
-                            .aspectRatio(contentMode: .fill)
-                    } placeholder: {
-                        Color.black
-                    }
-                    .containerRelativeFrame([.horizontal, .vertical])
-                    .scaleEffect(0.92)
-                    .clipped()
-                    .blur(radius: 10)
-                } else {
-                    Color.black
+            GeometryReader { geometry in
+                AsyncImage(url: playerController.nowPlayingArtworkURL) { image in
+                    image
+                        .resizable()
+                        .scaledToFill()
+                } placeholder: {
+                    Color.clear
+                }
+                .frame(
+                    width: geometry.size.width,
+                    height: geometry.size.height
+                )
+                .clipped()
+                .overlay {
+                    Rectangle()
+                        .fill(.ultraThinMaterial)
                 }
             }
             .ignoresSafeArea()
-        }
-        .blur(radius: playerController.hasError ? 10 : 0)
-        .disabled(playerController.hasError)
-        .overlay {
-            if playerController.hasError {
-                VStack {
-                    Image(systemName: "exclamationmark.triangle.fill")
-                        .font(.largeTitle)
-
-                    Text(playerController.errorMessage)
-                        .font(.caption)
-                        .multilineTextAlignment(.center)
-                }
-                .padding(.all, 16)
-            }
-        }
-        .onDisappear {
-            playerController.dismissError()
         }
     }
 }

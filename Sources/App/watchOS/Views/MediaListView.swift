@@ -20,30 +20,39 @@ struct MediaCellView<Title: View, Subtitle: View>: View {
     let subtitleView: Subtitle
     let thumbnail: URL?
     let placeholderName: String
-
     private let artworkSide: CGFloat = 42
 
     var body: some View {
         HStack {
-            AsyncImage(url: thumbnail) { image in
-                image
-                    .resizable()
-                    .scaledToFit()
-            } placeholder: {
-                ZStack {
-                    Color(uiColor: VLCPlaceholderArtwork.backgroundColor(forName: placeholderName))
-                    Text(VLCPlaceholderArtwork.initials(forName: placeholderName))
-                        .font(.system(size: VLCPlaceholderArtwork.fontSize(forSide: artworkSide), weight: .heavy))
-                        .foregroundStyle(Color(uiColor: VLCPlaceholderArtwork.foregroundColor(forName: placeholderName)))
-                }
-            }
-            .frame(width: artworkSide, height: artworkSide)
-            .clipShape(RoundedRectangle(cornerRadius: 8))
+            AsyncThumbnailView(thumbnail: thumbnail, placeholderName: placeholderName, artworkSide: artworkSide)
 
             VStack(alignment: .leading, spacing: 0) {
                 titleView
                 subtitleView
             }
         }
+    }
+}
+
+struct AsyncThumbnailView: View {
+    let thumbnail: URL?
+    let placeholderName: String
+    var artworkSide: CGFloat = 42
+
+    var body: some View {
+        AsyncImage(url: thumbnail) { image in
+            image
+                .resizable()
+                .scaledToFill()
+        } placeholder: {
+            ZStack {
+                Color(uiColor: VLCPlaceholderArtwork.backgroundColor(forName: placeholderName))
+                Text(VLCPlaceholderArtwork.initials(forName: placeholderName))
+                    .font(.system(size: VLCPlaceholderArtwork.fontSize(forSide: artworkSide), weight: .heavy))
+                    .foregroundStyle(Color(uiColor: VLCPlaceholderArtwork.foregroundColor(forName: placeholderName)))
+            }
+        }
+        .frame(width: artworkSide, height: artworkSide)
+        .clipShape(RoundedRectangle(cornerRadius: 8))
     }
 }

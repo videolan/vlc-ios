@@ -89,55 +89,50 @@ struct VLCWatchContentView<MLSyncManager>: View where MLSyncManager: ObservableM
     @ObservedObject var artistsViewModel: ArtistsViewModel
     @ObservedObject var albumsViewModel: AlbumsViewModel
     @ObservedObject var tracksViewModel: TracksViewModel
-    
+
     @StateObject var playerController = ControlPlayerViewController.shared
     @EnvironmentObject var router: WatchNavigationRouter
 
     var body: some View {
         NavigationStack(path: $router.path) {
-            Grid(horizontalSpacing: 4, verticalSpacing: 4) {
-                GridRow {
-                    NavigationLink(value: WatchRoute.tracks) {
-                        MainScreenTileView(
-                            iconName: "music.note.square.stack.fill",
-                            tileColor: .mainTileBackground,
-                            tileText: NSLocalizedString("TRACKS_WO_COUNTER", comment: "")
-                        )
+            List {
+                NavigationLink(value: WatchRoute.artists) {
+                    HStack {
+                        Image(systemName: "person.2.fill")
+                            .foregroundStyle(.accent)
+                            .frame(width: 24, height: 24)
+                            .font(.system(size: 16))
+                        Text("Artists")
                     }
-                    .buttonStyle(.plain)
-                    
-                    NavigationLink(value: WatchRoute.artists) {
-                        MainScreenTileView(
-                            iconName: "music.note.list",
-                            tileColor: .lightTileBackground,
-                            tileText: NSLocalizedString("ARTISTS", comment: "")
-                        )
-                    }
-                    .buttonStyle(.plain)
                 }
-                
-                GridRow {
-                    NavigationLink(value: WatchRoute.albums) {
-                        MainScreenTileView(
-                            iconName: "music.pages.fill",
-                            tileColor: .mediumTileBackground,
-                            tileText: NSLocalizedString("ALBUMS", comment: "")
-                        )
+                NavigationLink(value: WatchRoute.albums) {
+                    HStack {
+                        Image(systemName: "square.stack.fill")
+                            .foregroundStyle(.accent)
+                            .frame(width: 24, height: 24)
+                            .font(.system(size: 16))
+                        Text("Albums")
                     }
-                    .buttonStyle(.plain)
-                    
-                    NavigationLink(value: WatchRoute.radio) {
-                        MainScreenTileView(
-                            iconName: "dot.radiowaves.left.and.right",
-                            tileColor: .tileAccent,
-                            tileText: NSLocalizedString("RADIO", comment: "")
-                        )
+                }
+                NavigationLink(value: WatchRoute.tracks) {
+                    HStack {
+                        Image(systemName: "music.note")
+                            .foregroundStyle(.accent)
+                            .frame(width: 24, height: 24)
+                            .font(.system(size: 16))
+                        Text("Songs")
                     }
-                    .buttonStyle(.plain)
+                }
+                NavigationLink(value: WatchRoute.radio) {
+                    HStack {
+                        Image(systemName: "antenna.radiowaves.left.and.right")
+                            .foregroundStyle(.accent)
+                            .frame(width: 24, height: 24)
+                            .font(.system(size: 16))
+                        Text("Radio")
+                    }
                 }
             }
-            .padding(.horizontal, 2)
-            .padding(.bottom, 4)
             .navigationDestination(for: WatchRoute.self) { route in
                 switch route {
                 case .tracks:
@@ -145,6 +140,7 @@ struct VLCWatchContentView<MLSyncManager>: View where MLSyncManager: ObservableM
                         tracksViewModel: tracksViewModel,
                         mediaSyncIds: mlSyncManager.state.mediaSyncIds
                     )
+                    .environmentObject(playerController)
                 case .artists:
                     ArtistView(
                         artistsViewModel: artistsViewModel,
@@ -159,9 +155,10 @@ struct VLCWatchContentView<MLSyncManager>: View where MLSyncManager: ObservableM
                     RadioView()
                 case .nowPlaying:
                     ControlPlayerView()
+                        .environmentObject(playerController)
                 }
             }
-            .padding(.horizontal)
+            .navigationTitle("Library")
             .navigationDestination(for: VLCWatchMLArtist.self) { artist in
                 ArtistDetailView(
                     artist: artist,
@@ -177,18 +174,24 @@ struct VLCWatchContentView<MLSyncManager>: View where MLSyncManager: ObservableM
             }
             .navigationDestination(for: VLCWatchMLMedia.self) { _ in
                 ControlPlayerView()
+                    .environmentObject(playerController)
             }
             .toolbar {
-                if playerController.isMedia {
-                    ToolbarItem(placement: .topBarTrailing) {
-                        Button {
-                            router.path.append(WatchRoute.nowPlaying)
-                        } label: {
-                            RadioPlayingAnimationView(isPlaying: playerController.isPlaying)
-                                .scaleEffect(0.6)
-                        }
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        // TODO: Settings view
+                    } label: {
+                        Image("MenuCone")
                     }
-                    
+                }
+
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        router.path.append(WatchRoute.nowPlaying)
+                    } label: {
+                        RadioPlayingAnimationView(isPlaying: playerController.isPlaying)
+                            .scaleEffect(0.6)
+                    }
                 }
             }
         }

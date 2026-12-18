@@ -14,45 +14,28 @@ import SwiftUI
 import VLCKit
 
 struct ProgressBarView: View {
-    var currentTime: VLCTime
-    var totalTime: VLCTime
-
+    var progress: Float
+    var elapsedTime: VLCTime?
+    var totalTime: VLCTime?
     var isPlaying: Bool
-    var text: String
-    
-    var progress: Double {
-        guard Double(totalTime.intValue) > 0 else { return 0 }
-        return min(max(Double(currentTime.intValue) / Double(totalTime.intValue), 0), 1)
-    }
 
     var body: some View {
-        VStack {
-            HStack {
-                Text(currentTime.stringValue)
-                    .font(.footnote)
-                    .foregroundStyle(isPlaying ? Color.primary : Color.secondary)
+        HStack {
+            Text(elapsedTime?.stringValue ?? "-")
+                .font(.system(size: 8))
+                .foregroundStyle(isPlaying ? Color.primary : Color.secondary)
 
-                Spacer()
-
-                Text(text)
-                    .font(.footnote)
-                    .foregroundStyle(isPlaying ? Color.primary : Color.secondary)
-                    .lineLimit(1)
-
-                Spacer()
-
-                Text(totalTime.stringValue)
-                    .font(.footnote)
-                    .foregroundStyle(isPlaying ? Color.primary : Color.secondary)
-
-            }
-            .animation(.easeInOut, value: isPlaying)
 
             ProgressView(value: progress)
-                .frame(height: 5)
+                .scaleEffect(x: 1, y: 0.5, anchor: .center)   // frame(height:) is ignored by ProgressView
                 .foregroundStyle(isPlaying ? Color.primary : Color.secondary)
                 .animation(.easeInOut, value: isPlaying)
 
+            Text(totalTime?.stringValue ?? "-")
+                .font(.system(size: 8))
+                .foregroundStyle(isPlaying ? Color.primary : Color.secondary)
+
         }
+        .animation(.easeInOut, value: isPlaying)
     }
 }

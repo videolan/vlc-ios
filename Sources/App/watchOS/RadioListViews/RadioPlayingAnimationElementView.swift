@@ -19,7 +19,8 @@ struct RadioPlayingAnimationElementView: View {
     var isPlaying: Bool
 
     @State private var lineSize: CGFloat = 20
-    
+    private let idleSize: CGFloat = 5
+
     @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
     var body: some View {
@@ -28,7 +29,12 @@ struct RadioPlayingAnimationElementView: View {
             .opacity(1.0)
             .frame(width: lineSize, height: 3)
             .task(id: isPlaying) {
-                guard isPlaying else { return }
+                guard isPlaying else {
+                    withAnimation(.easeInOut(duration: 0.25)) {
+                        lineSize = idleSize
+                    }
+                    return
+                }
                 while !Task.isCancelled {
                     withAnimation(.easeInOut(duration: 0.25)) {
                         lineSize = CGFloat.random(in: lowerLimit...higherLimit)
