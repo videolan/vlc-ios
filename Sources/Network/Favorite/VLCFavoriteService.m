@@ -87,6 +87,10 @@ NSString *const VLCFavoriteServiceContentDidChange = @"VLCFavoriteServiceContent
         if (login.username == nil) {
             /* in case the username wasn't saved per directory, try for the entire server */
             NSString *identifier = [NSString stringWithFormat:@"%@://%@", self.protocolIdentifier, self.url.host];
+            /* a saved server keeps its port in its keychain identifier */
+            if (self.url.port.integerValue > 0) {
+                identifier = [identifier stringByAppendingFormat:@":%@", self.url.port];
+            }
             login = [VLCNetworkServerLoginInformation loginInformationWithKeychainIdentifier:identifier];
             [login loadLoginInformationFromKeychainWithError:&error];
             /* restore the trick from above so we open the actually requested directory */
