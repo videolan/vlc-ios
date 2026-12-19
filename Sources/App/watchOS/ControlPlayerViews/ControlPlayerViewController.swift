@@ -31,8 +31,10 @@ class ControlPlayerViewController: NSObject, ObservableObject {
     lazy var playbackService = PlaybackService.sharedInstance()
     
     @Published private(set)var currentMedia: VLCMLMedia?
-    @Published private(set)var nowPlayingTitle: String = ""
-    @Published private(set)var nowPlayingArtist: String = ""
+    @Published private(set)var nowPlayingTitle: String?
+    @Published private(set)var nowPlayingArtist: String?
+    @Published private(set)var nowPlayingAlbum: String?
+
     @Published private(set)var nowPlayingArtworkURL: URL?
     @Published private(set)var nowPlayingRadioStation: RadioStation?
     
@@ -165,13 +167,14 @@ class ControlPlayerViewController: NSObject, ObservableObject {
             return
         }
         nowPlayingTitle = queue[index].title
-        nowPlayingArtist = queue[index].artist?.artistName() ?? ""
+        nowPlayingArtist = queue[index].artist?.artistName()
+        nowPlayingAlbum = queue[index].album?.albumName()
         nowPlayingArtworkURL = queue[index].thumbnail()
     }
     
     private func setNowPlaying(mlMedia: VLCMLMedia) {
         nowPlayingTitle = mlMedia.title
-        nowPlayingArtist = mlMedia.artist?.artistName() ?? ""
+        nowPlayingArtist = mlMedia.artist?.artistName()
         nowPlayingArtworkURL = mlMedia.thumbnail()
     }
     

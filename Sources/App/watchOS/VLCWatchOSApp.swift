@@ -93,6 +93,8 @@ struct VLCWatchContentView<MLSyncManager>: View where MLSyncManager: ObservableM
     @StateObject var playerController = ControlPlayerViewController.shared
     @EnvironmentObject var router: WatchNavigationRouter
 
+    @State var isShowingSettingsView = false
+
     var body: some View {
         NavigationStack(path: $router.path) {
             List {
@@ -179,7 +181,7 @@ struct VLCWatchContentView<MLSyncManager>: View where MLSyncManager: ObservableM
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
-                        // TODO: Settings view
+                        isShowingSettingsView.toggle()
                     } label: {
                         Image("MenuCone")
                     }
@@ -192,6 +194,11 @@ struct VLCWatchContentView<MLSyncManager>: View where MLSyncManager: ObservableM
                         RadioPlayingAnimationView(isPlaying: playerController.isPlaying)
                             .scaleEffect(0.6)
                     }
+                }
+            }
+            .sheet(isPresented: $isShowingSettingsView) {
+                NavigationStack {
+                    SettingsView()
                 }
             }
         }

@@ -20,20 +20,23 @@ struct ProgressBarView: View {
     var isPlaying: Bool
 
     var body: some View {
-        HStack {
-            Text(elapsedTime?.stringValue ?? "-")
-                .font(.system(size: 8))
-                .foregroundStyle(isPlaying ? Color.primary : Color.secondary)
+        VStack {
+            HStack {
+                Text(elapsedTime?.stringValue ?? "-")
+                    .font(.caption2)
+                    .foregroundStyle(isPlaying ? Color.primary : Color.secondary)
 
+                Spacer()
+
+                Text(totalTime?.stringValue ?? "-")
+                    .font(.caption2)
+                    .foregroundStyle(isPlaying ? Color.primary : Color.secondary)
+            }
 
             ProgressView(value: progress)
                 .scaleEffect(x: 1, y: 0.5, anchor: .center)   // frame(height:) is ignored by ProgressView
                 .foregroundStyle(isPlaying ? Color.primary : Color.secondary)
                 .animation(.easeInOut, value: isPlaying)
-
-            Text(totalTime?.stringValue ?? "-")
-                .font(.system(size: 8))
-                .foregroundStyle(isPlaying ? Color.primary : Color.secondary)
 
         }
         .animation(.easeInOut, value: isPlaying)

@@ -115,7 +115,11 @@
 		32B7A66D2FA02ED000879A4D /* Character+Utility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32B7A66A2FA02ED000879A4D /* Character+Utility.swift */; };
 		32B7A66E2FA02ED000879A4D /* Character+Utility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32B7A66A2FA02ED000879A4D /* Character+Utility.swift */; };
 		32B7A66F2FA02ED000879A4D /* Character+Utility.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32B7A66A2FA02ED000879A4D /* Character+Utility.swift */; };
+		32C91C2830D5CCC3005B4FD7 /* TextOnlyPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C91C2730D5CCC3005B4FD7 /* TextOnlyPlayerView.swift */; };
+		32C91C2A30D5CD50005B4FD7 /* ArtworkPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C91C2930D5CD50005B4FD7 /* ArtworkPlayerView.swift */; };
+		32C91C2C30D5CEFD005B4FD7 /* CompactProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32C91C2B30D5CEFD005B4FD7 /* CompactProgressBarView.swift */; };
 		32D003C630D4FD6000071C35 /* MarqueeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32D003C530D4FD6000071C35 /* MarqueeText.swift */; };
+		32D0203430D5B34B00698B66 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32D0203330D5B34B00698B66 /* SettingsView.swift */; };
 		32D467722FB6A68C0074F2B5 /* VLCWatchConnectivityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32D467712FB6A68C0074F2B5 /* VLCWatchConnectivityService.swift */; };
 		32D467732FB6A68C0074F2B5 /* VLCWatchConnectivityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32D467712FB6A68C0074F2B5 /* VLCWatchConnectivityService.swift */; };
 		32F050152FEBA42100FE4890 /* MLSyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32F050142FEBA42100FE4890 /* MLSyncManager.swift */; };
@@ -1849,7 +1853,11 @@
 		3282659D2FECABD600D3A097 /* MLSyncState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLSyncState.swift; sourceTree = "<group>"; };
 		32B2A2352F65E17300D5EFBC /* GameControllerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameControllerManager.swift; sourceTree = "<group>"; };
 		32B7A66A2FA02ED000879A4D /* Character+Utility.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Character+Utility.swift"; sourceTree = "<group>"; };
+		32C91C2730D5CCC3005B4FD7 /* TextOnlyPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextOnlyPlayerView.swift; sourceTree = "<group>"; };
+		32C91C2930D5CD50005B4FD7 /* ArtworkPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkPlayerView.swift; sourceTree = "<group>"; };
+		32C91C2B30D5CEFD005B4FD7 /* CompactProgressBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompactProgressBarView.swift; sourceTree = "<group>"; };
 		32D003C530D4FD6000071C35 /* MarqueeText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarqueeText.swift; sourceTree = "<group>"; };
+		32D0203330D5B34B00698B66 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		32D467712FB6A68C0074F2B5 /* VLCWatchConnectivityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VLCWatchConnectivityService.swift; sourceTree = "<group>"; };
 		32F050142FEBA42100FE4890 /* MLSyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MLSyncManager.swift; sourceTree = "<group>"; };
 		32F264362FB4E7F50046437D /* VLCSessionDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VLCSessionDelegate.swift; sourceTree = "<group>"; };
@@ -3099,6 +3107,7 @@
 				3280F8C63001934C00C7162C /* ArtistDetailView.swift */,
 				3280F8CA3001AF8900C7162C /* AlbumDetailView.swift */,
 				32D003C530D4FD6000071C35 /* MarqueeText.swift */,
+				32D0203330D5B34B00698B66 /* SettingsView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -4738,6 +4747,9 @@
 				7DCEB1A22FEAC1BC009F9BE4 /* ProgressBarView.swift */,
 				7D9EFBD02FEC540600908225 /* ControlPlayerViewController.swift */,
 				7D8F2C40300F894500C3E042 /* ExtrasControlPlayerView.swift */,
+				32C91C2730D5CCC3005B4FD7 /* TextOnlyPlayerView.swift */,
+				32C91C2930D5CD50005B4FD7 /* ArtworkPlayerView.swift */,
+				32C91C2B30D5CEFD005B4FD7 /* CompactProgressBarView.swift */,
 			);
 			path = ControlPlayerViews;
 			sourceTree = "<group>";
@@ -7302,6 +7314,7 @@
 				7DB189F9300A4C33004AF8F3 /* RadioView.swift in Sources */,
 				BE4D24822E32C10700434D7A /* APLog.swift in Sources */,
 				3217BE752FCFD5EA006D75BC /* FileManager+DeleteMediaFolder.swift in Sources */,
+				32C91C2A30D5CD50005B4FD7 /* ArtworkPlayerView.swift in Sources */,
 				7D9EFBD72FED1E5D00908225 /* RadioStation.swift in Sources */,
 				7D39B6E23005356700D95829 /* VLCMigrationCursor.m in Sources */,
 				BE4D24802E32BA8900434D7A /* MediaLibraryService.swift in Sources */,
@@ -7328,9 +7341,11 @@
 				321B3B4A2FB6B884007E4E8A /* CommandView.swift in Sources */,
 				BE4D24832E32C11400434D7A /* URL+isExcludedFromBackup.swift in Sources */,
 				BE4D247F2E32BA8300434D7A /* VLCMLMedia+App.m in Sources */,
+				32C91C2830D5CCC3005B4FD7 /* TextOnlyPlayerView.swift in Sources */,
 				328BB88B2FCE692F00E1FE19 /* VLCPlaybackService+MediaLibrary.m in Sources */,
 				7DCEB1A32FEAC1BC009F9BE4 /* ProgressBarView.swift in Sources */,
 				BE4D24952E43C28100434D7A /* MediaLibraryBaseModel.swift in Sources */,
+				32D0203430D5B34B00698B66 /* SettingsView.swift in Sources */,
 				3217BE732FCFD54B006D75BC /* AudioCollectionModel.swift in Sources */,
 				327973352FF62F790007E3EC /* AlbumListView.swift in Sources */,
 				BE4D24902E3BFB9D00434D7A /* VLCMediaFileDiscoverer.m in Sources */,
@@ -7343,6 +7358,7 @@
 				7D9EFBDE2FED30A200908225 /* RadioPlayingAnimationElementView.swift in Sources */,
 				BE4D24942E43C21300434D7A /* MediaModel.swift in Sources */,
 				BEB724ED2E56032E002A9729 /* CustomSwiftUIDialogProvider.swift in Sources */,
+				32C91C2C30D5CEFD005B4FD7 /* CompactProgressBarView.swift in Sources */,
 				32F050152FEBA42100FE4890 /* MLSyncManager.swift in Sources */,
 				32F264452FB50E0D0046437D /* VLCWatchMessage.swift in Sources */,
 				3282659F2FECABD700D3A097 /* MLSyncState.swift in Sources */,

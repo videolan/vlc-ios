@@ -12,12 +12,48 @@
 
 import SwiftUI
 
+extension Font.TextStyle {
+    var uiFont: UIFont {
+        switch self {
+        case .extraLargeTitle:
+            return .preferredFont(forTextStyle: .extraLargeTitle)
+        case .extraLargeTitle2:
+            return .preferredFont(forTextStyle: .extraLargeTitle2)
+        case .largeTitle:
+            return .preferredFont(forTextStyle: .largeTitle)
+        case .title:
+            return .preferredFont(forTextStyle: .title1)
+        case .title2:
+            return .preferredFont(forTextStyle: .title2)
+        case .title3:
+            return .preferredFont(forTextStyle: .title3)
+        case .headline:
+            return .preferredFont(forTextStyle: .headline)
+        case .subheadline:
+            return .preferredFont(forTextStyle: .subheadline)
+        case .body:
+            return .preferredFont(forTextStyle: .body)
+        case .callout:
+            return .preferredFont(forTextStyle: .callout)
+        case .footnote:
+            return .preferredFont(forTextStyle: .footnote)
+        case .caption:
+            return .preferredFont(forTextStyle: .caption1)
+        case .caption2:
+            return .preferredFont(forTextStyle: .caption2)
+        @unknown default:
+            return .preferredFont(forTextStyle: .body)
+        }
+    }
+}
+
 struct MarqueeText: View {
     let text: String
+    let font: Font.TextStyle
     @State private var marqueeOffset: CGFloat = 0
 
     private var titleWidth: CGFloat {
-        (text as NSString).size(withAttributes: [.font: UIFont.preferredFont(forTextStyle: .headline)]).width
+        (text as NSString).size(withAttributes: [.font: font.uiFont]).width
     }
 
     private var titleHeight: CGFloat {
@@ -33,22 +69,22 @@ struct MarqueeText: View {
                 ZStack(alignment: .center) {
                     if shouldAnimate {
                         HStack(spacing: 48) {
-                            Text(text).font(.headline).fixedSize()
-                            Text(text).font(.headline).fixedSize()
+                            Text(text).font(.system(font)).fixedSize()
+                            Text(text).font(.system(font)).fixedSize()
                         }
                         .offset(x: -marqueeOffset)
                         .frame(width: availableWidth, alignment: .leading)
                     } else {
                         Text(text)
-                            .font(.headline)
+                            .font(.system(font))
                             .lineLimit(1)
                             .frame(maxWidth: .infinity, alignment: .center)
                     }
                 }
-//                .frame(width: availableWidth, height: titleHeight)
+                .frame(width: availableWidth, height: titleHeight)
                 .clipped()
             }
-//            .frame(height: titleHeight)
+            .frame(height: titleHeight)
             .task(id: text) {
                 marqueeOffset = 0
                 let band = titleWidth + 48
