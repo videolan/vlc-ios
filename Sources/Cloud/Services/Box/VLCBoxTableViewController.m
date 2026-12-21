@@ -50,6 +50,7 @@
     self.controller.delegate = self;
 
     self.navigationItem.titleView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"BoxCell"]];
+    self.navigationItem.titleView.contentMode = UIViewContentModeScaleAspectFit;
 
     [self.cloudStorageLogo setImage:[UIImage imageNamed:@"box"]];
 

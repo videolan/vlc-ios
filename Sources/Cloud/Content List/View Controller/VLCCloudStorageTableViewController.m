@@ -63,8 +63,6 @@ typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
     _refreshControl = [[UIRefreshControl alloc] init];
     [_refreshControl addTarget:self action:@selector(handleRefresh) forControlEvents:UIControlEventValueChanged];
 
-    self.navigationItem.titleView.contentMode = UIViewContentModeScaleAspectFit;
-
     self.tableView.rowHeight = [VLCCloudStorageTableViewCell heightOfCell];
     
     _toolbarContainer = [[UIStackView alloc] init];

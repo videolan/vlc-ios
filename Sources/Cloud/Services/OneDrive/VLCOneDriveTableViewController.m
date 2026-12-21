@@ -38,6 +38,7 @@
     self.controller.delegate = self;
 
     self.navigationItem.titleView = [[UIImageView alloc] initWithImage:[UIImage imageNamed:@"OneDriveWhite"]];
+    self.navigationItem.titleView.contentMode = UIViewContentModeScaleAspectFit;
 
     [self.cloudStorageLogo setImage:[UIImage imageNamed:@"OneDriveWhite"]];
 
