@@ -22,7 +22,7 @@
 @property (nonatomic, strong) IBOutlet UIButton *loginButton;
 @property (nonatomic, strong) IBOutlet UIImageView *cloudStorageLogo;
 
-@property (nonatomic, strong) UIBarButtonItem *numberOfFilesBarButtonItem;
+@property (nonatomic, strong) UILabel *numberOfFilesLabel;
 @property (nonatomic, strong) UIBarButtonItem *sortBarButtonItem;
 @property (nonatomic, strong) VLCCloudStorageController *controller;
 @property (nonatomic, strong) NSString *currentPath;

@@ -20,20 +20,17 @@
 typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
     VLCToolbarStyleNone,
     VLCToolbarStyleProgress,
-    VLCToolbarStyleSortAndNumOfFiles,
     VLCToolbarStyleNumOfFiles
 };
 
 @interface VLCCloudStorageTableViewController()
 {
+    UIStackView *_toolbarContainer;
+    UIView *_progressViewSeperator;
     VLCProgressView *_progressView;
     UIRefreshControl *_refreshControl;
-    UIBarButtonItem *_progressBarButtonItem;
     UIBarButtonItem *_logoutButton;
-    UINavigationController *tempNav;
     NSString *_initialPath;
-    UIButton *_sortButton;
-    UIButton *_numberOfFilesButton;
 }
 
 @end
@@ -69,25 +66,47 @@ typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
     self.navigationItem.titleView.contentMode = UIViewContentModeScaleAspectFit;
 
     self.tableView.rowHeight = [VLCCloudStorageTableViewCell heightOfCell];
+    
+    _toolbarContainer = [[UIStackView alloc] init];
+    _toolbarContainer.translatesAutoresizingMaskIntoConstraints = NO;
+    _toolbarContainer.axis = UILayoutConstraintAxisVertical;
+    _toolbarContainer.alignment = UIStackViewAlignmentFill;
+    _toolbarContainer.distribution = UIStackViewDistributionEqualCentering;
+    _toolbarContainer.spacing = 4;
+    [_toolbarContainer setLayoutMarginsRelativeArrangement:YES];
+    [self.view addSubview:_toolbarContainer];
+    NSArray *toolbarContainerConstraints;
+    NSDirectionalEdgeInsets toolbarEdgeInsets;
+    if (@available(iOS 26.0, *)) {
+        toolbarEdgeInsets = NSDirectionalEdgeInsetsMake(0, 0, 8, 0);
+        toolbarContainerConstraints = @[
+            [_toolbarContainer.leadingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.leadingAnchor],
+            [_toolbarContainer.trailingAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.trailingAnchor],
+            [_toolbarContainer.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor]
+        ];
+    } else {
+        toolbarEdgeInsets = NSDirectionalEdgeInsetsMake(4, 0, 0, 0);
+        toolbarContainerConstraints = @[
+            [_toolbarContainer.leadingAnchor constraintEqualToAnchor:self.view.leadingAnchor],
+            [_toolbarContainer.trailingAnchor constraintEqualToAnchor:self.view.trailingAnchor],
+            [_toolbarContainer.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor]
+        ];
+    }
+    _toolbarContainer.directionalLayoutMargins = toolbarEdgeInsets;
+    [NSLayoutConstraint activateConstraints:toolbarContainerConstraints];
 
-    _numberOfFilesButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [_numberOfFilesButton setTitle:[NSString stringWithFormat:NSLocalizedString(@"NUM_OF_FILES", nil), 0] forState:UIControlStateNormal];
-    [_numberOfFilesButton setTitleColor:colors.orangeUI forState:UIControlStateNormal];
-    _numberOfFilesButton.translatesAutoresizingMaskIntoConstraints = NO;
+    if (!@available(iOS 26.0, *)) {
+        _numberOfFilesLabel = [[UILabel alloc] init];
+        _numberOfFilesLabel.translatesAutoresizingMaskIntoConstraints = NO;
+        _numberOfFilesLabel.text = [NSString stringWithFormat:NSLocalizedString(@"NUM_OF_FILES", nil), 0];
+        _numberOfFilesLabel.textAlignment = NSTextAlignmentCenter;
+        [_toolbarContainer addArrangedSubview:_numberOfFilesLabel];
+    }
 
-    _numberOfFilesBarButtonItem = [[UIBarButtonItem alloc] initWithCustomView:_numberOfFilesButton];
-
-    _sortButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [_sortButton setTitle:[NSString stringWithFormat:NSLocalizedString(@"SORT", nil), 0] forState:UIControlStateNormal];
-    [_sortButton setTitleColor:colors.orangeUI forState:UIControlStateNormal];
-    _sortButton.menu = [self sortMenu];
-    _sortButton.showsMenuAsPrimaryAction = YES;
-    _sortButton.translatesAutoresizingMaskIntoConstraints = NO;
-
-    _sortBarButtonItem = [[UIBarButtonItem alloc] initWithCustomView:_sortButton];
-
-    _sortBarButtonItem.tintColor = colors.orangeUI;
-    _numberOfFilesBarButtonItem.tintColor = colors.orangeUI;
+    _sortBarButtonItem = [[UIBarButtonItem alloc] init];
+    _sortBarButtonItem.title = [NSString stringWithFormat:NSLocalizedString(@"SORT", nil), 0];
+    _sortBarButtonItem.image = [UIImage systemImageNamed:@("arrow.up.arrow.down")];
+    _sortBarButtonItem.menu = [self sortMenu];
 
     _activityIndicator = [[UIActivityIndicatorView alloc] initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleWhiteLarge];
     _activityIndicator.hidesWhenStopped = YES;
@@ -99,9 +118,20 @@ typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
     [self.view addConstraint:[NSLayoutConstraint constraintWithItem:_activityIndicator attribute:NSLayoutAttributeCenterY relatedBy:NSLayoutRelationEqual toItem:self.view attribute:NSLayoutAttributeCenterY multiplier:1.0 constant:0]];
 
     _progressView = [VLCProgressView new];
-    _progressBarButtonItem = [[UIBarButtonItem alloc] initWithCustomView:_progressView];
     _progressView.tintColor = colors.orangeUI;
     _progressView.translatesAutoresizingMaskIntoConstraints = NO;
+    [_toolbarContainer addArrangedSubview:_progressView];
+    if (@available(iOS 26.0, *)) {
+        UIScrollEdgeElementContainerInteraction *scrollEdgeContainerInteraction = [[UIScrollEdgeElementContainerInteraction alloc] init];
+        scrollEdgeContainerInteraction.scrollView = self.tableView;
+        scrollEdgeContainerInteraction.edge = UIRectEdgeTop;
+        [_toolbarContainer addInteraction:scrollEdgeContainerInteraction];
+    } else {
+        _progressViewSeperator = [[UIView alloc] init];
+        _progressViewSeperator.translatesAutoresizingMaskIntoConstraints = NO;
+        [[_progressViewSeperator.heightAnchor constraintEqualToConstant:1.5] setActive:YES];
+        [_toolbarContainer addArrangedSubview:_progressViewSeperator];
+    }
 
     [self updateToolbarWithProgress:nil];
     [self updateForTheme];
@@ -118,8 +148,12 @@ typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
     _refreshControl.backgroundColor = colors.background;
     _activityIndicator.activityIndicatorViewStyle = PresentationTheme.current == PresentationTheme.brightTheme ? UIActivityIndicatorViewStyleGray : UIActivityIndicatorViewStyleWhiteLarge;
     self.loginToCloudStorageView.backgroundColor = colors.background;
-    self.navigationController.toolbar.barStyle = colors.toolBarStyle;
     _progressView.progressLabel.textColor = colors.cellTextColor;
+    if (!@available(iOS 26.0, *)) {
+        _numberOfFilesLabel.textColor = colors.cellDetailTextColor;
+        _toolbarContainer.backgroundColor = colors.background;
+        _progressViewSeperator.backgroundColor = colors.separatorColor;
+    }
 }
 
 - (void)updateForSizing
@@ -128,28 +162,9 @@ typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
     [self.tableView reloadData];
 }
 
-- (void)viewWillAppear:(BOOL)animated
-{
-    //Workaround since in viewWillDisappear self.navigationController can be nil which will lead to a lingering toolbar
-    tempNav = self.navigationController;
-    tempNav.toolbarHidden = NO;
-    [super viewWillAppear:animated];
-}
-
 - (UIStatusBarStyle)preferredStatusBarStyle
 {
     return PresentationTheme.current.colors.statusBarStyle;
-}
-
-- (void)viewWillDisappear:(BOOL)animated
-{
-    tempNav.toolbarHidden = YES;
-    tempNav = nil;
-    [super viewWillDisappear:animated];
-
-    if (@available(iOS 26.0, *)) {
-        [self.tabBarController setBottomAccessory:nil animated:YES];
-    }
 }
 
 -(void)handleRefresh
@@ -182,12 +197,19 @@ typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
 
     [self updateToolbarWithProgress:nil];
     NSUInteger count = self.controller.currentListFiles.count;
+    NSString *title;
     if (count == 0)
-        [_numberOfFilesButton setTitle:NSLocalizedString(@"NO_FILES", nil) forState:UIControlStateNormal];
+        title = NSLocalizedString(@"NO_FILES", nil);
     else if (count != 1)
-        [_numberOfFilesButton setTitle:[NSString stringWithFormat:NSLocalizedString(@"NUM_OF_FILES", nil), count] forState:UIControlStateNormal];
+        title = [NSString stringWithFormat:NSLocalizedString(@"NUM_OF_FILES", nil), count];
     else
-        [_numberOfFilesButton setTitle:NSLocalizedString(@"ONE_FILE", nil) forState:UIControlStateNormal];
+        title = NSLocalizedString(@"ONE_FILE", nil);
+    
+    if (@available(iOS 26.0, *)) {
+        self.navigationItem.subtitle = title;
+    } else {
+        _numberOfFilesLabel.text = title;
+    }
 }
 
 - (void)updateToolbarWithProgress:(NSNumber *)progress {
@@ -196,74 +218,55 @@ typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
         [self updateToolbarWithStyle:VLCToolbarStyleProgress];
     } else if (!self.controller.isAuthorized) {
         [self updateToolbarWithStyle:VLCToolbarStyleNone];
-    } else if ([self.controller supportSorting]) {
-        [self updateToolbarWithStyle:VLCToolbarStyleSortAndNumOfFiles];
     } else {
         [self updateToolbarWithStyle:VLCToolbarStyleNumOfFiles];
     }
 }
 
-- (void)updateTabBarWithAccessory:(VLCToolbarStyle)style API_AVAILABLE(ios(26.0)) {
-    UIStackView *accessoryViews = [[UIStackView alloc] init];
-    accessoryViews.axis = UILayoutConstraintAxisHorizontal;
-    accessoryViews.alignment = UIStackViewAlignmentCenter;
-    accessoryViews.spacing = 15.0;
-    accessoryViews.translatesAutoresizingMaskIntoConstraints = NO;
-
-    switch (style) {
+- (void)updateToolbarWithStyle:(VLCToolbarStyle)style {
+    BOOL isAtTop = self.tableView.contentOffset.y == -self.tableView.adjustedContentInset.top;
+    switch(style) {
         case VLCToolbarStyleNone:
+            if (@available(iOS 26.0, *)) {
+                self.navigationItem.subtitle = NULL;
+                self.tableView.topEdgeEffect.style = UIScrollEdgeEffectStyle.automaticStyle;
+            }
+            [_toolbarContainer setHidden:YES];
+            self.tableView.contentInset = UIEdgeInsetsZero;
+            self.tableView.verticalScrollIndicatorInsets = UIEdgeInsetsZero;
             break;
         case VLCToolbarStyleProgress:
-            [accessoryViews addArrangedSubview:_progressView];
-            break;
-        case VLCToolbarStyleSortAndNumOfFiles:
-            [accessoryViews addArrangedSubview:_sortButton];
-            [accessoryViews addArrangedSubview:_numberOfFilesButton];
+            [_toolbarContainer setHidden:NO];
+            [_progressView setHidden:NO];
+            [_numberOfFilesLabel setHidden:YES];
+            if (@available(iOS 26.0, *)) {
+                self.tableView.topEdgeEffect.style = UIScrollEdgeEffectStyle.hardStyle;
+            }
+            [self.view layoutIfNeeded];
+            self.tableView.contentInset = UIEdgeInsetsMake(_toolbarContainer.bounds.size.height, 0.0, 0.0, 0.0);
+            self.tableView.verticalScrollIndicatorInsets = UIEdgeInsetsMake(_toolbarContainer.bounds.size.height, 0.0, 0.0, 0.0);
             break;
         case VLCToolbarStyleNumOfFiles:
-            [accessoryViews addArrangedSubview:_numberOfFilesButton];
+            if (@available(iOS 26.0, *)) {
+                [_toolbarContainer setHidden:YES];
+                self.tableView.topEdgeEffect.style = UIScrollEdgeEffectStyle.automaticStyle;
+                self.tableView.contentInset = UIEdgeInsetsZero;
+                self.tableView.verticalScrollIndicatorInsets = UIEdgeInsetsZero;
+            } else {
+                [_toolbarContainer setHidden:NO];
+                [_progressView setHidden:YES];
+                [_numberOfFilesLabel setHidden:NO];
+                [self.view layoutIfNeeded];
+                self.tableView.contentInset = UIEdgeInsetsMake(_toolbarContainer.bounds.size.height, 0.0, 0.0, 0.0);
+                self.tableView.verticalScrollIndicatorInsets = UIEdgeInsetsMake(_toolbarContainer.bounds.size.height, 0.0, 0.0, 0.0);
+            }
             break;
     }
-
-    UIView *wrapperView = [[UIView alloc] init];
-    wrapperView.translatesAutoresizingMaskIntoConstraints = NO;
-    [wrapperView addSubview:accessoryViews];
-
-    [NSLayoutConstraint activateConstraints:@[
-        [accessoryViews.leadingAnchor constraintEqualToAnchor:wrapperView.leadingAnchor constant:15.0],
-        [accessoryViews.trailingAnchor constraintEqualToAnchor:wrapperView.trailingAnchor constant:-15.0],
-        [accessoryViews.topAnchor constraintEqualToAnchor:wrapperView.topAnchor constant:8.0],
-        [accessoryViews.bottomAnchor constraintEqualToAnchor:wrapperView.bottomAnchor constant:-8.0],
-    ]];
-
-    UITabAccessory *tabAccessory = [[UITabAccessory alloc] initWithContentView:wrapperView];
-
-    dispatch_async(dispatch_get_main_queue(), ^{
-        [self.tabBarController setBottomAccessory:tabAccessory animated:YES];
-    });
-}
-
-- (void)updateToolbarWithStyle:(VLCToolbarStyle)style {
-    if (@available(iOS 26.0, *)) {
-        [self updateTabBarWithAccessory:style];
-    } else {
-        NSMutableArray *items = [NSMutableArray arrayWithObject:[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil]];
-        switch(style) {
-            case VLCToolbarStyleNone:
-                break;
-            case VLCToolbarStyleProgress:
-                [items addObjectsFromArray:@[_progressBarButtonItem, [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil]]];
-                break;
-            case VLCToolbarStyleSortAndNumOfFiles:
-                [items addObjectsFromArray:@[_sortBarButtonItem, [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil]]];
-                // no break to continue to VLCToolbarStyleNumOfFiles
-            case VLCToolbarStyleNumOfFiles:
-                [items addObjectsFromArray:@[_numberOfFilesBarButtonItem, [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemFlexibleSpace target:nil action:nil]]];
-                break;
-        }
-        [self setToolbarItems:items animated:YES];
+    
+    if (isAtTop && self.tableView.contentInset.top != 0) {
+        self.tableView.contentOffset = CGPointMake(0, -self.tableView.adjustedContentInset.top);
     }
- }
+}
 
 - (void)updateRemainingTime:(NSString *)time
 {
@@ -320,20 +323,14 @@ typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
 - (void)showLoginPanel
 {
     self.loginToCloudStorageView.frame = self.tableView.frame;
-    self.navigationItem.rightBarButtonItem = nil;
+    self.navigationItem.rightBarButtonItems = nil;
     self.tableView.refreshControl = nil;
     [self.tableView addSubview:self.loginToCloudStorageView];
 }
 
 - (void)updateViewAfterSessionChange
 {
-    BOOL hasProgressbar = NO;
-    for (id item in self.toolbarItems) {
-        if (item == _progressBarButtonItem) {
-            hasProgressbar = YES;
-        }
-    }
-    if (!hasProgressbar) {
+    if (_toolbarContainer.hidden || _progressView.hidden) {
         [self updateToolbarWithProgress:nil];
     }
     if (_authorizationInProgress || [self.controller isAuthorized]) {
@@ -350,15 +347,17 @@ typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
     self.tableView.refreshControl = _refreshControl;
 
     //  Set right bar buttons after cloud access is authorized
-    if (self.controller.canPlayAll) {
-        self.navigationItem.rightBarButtonItems = @[
-            _logoutButton,
-            [UIBarButtonItem themedPlayAllButtonWithTarget:self andSelector:@selector(playAllAction:)]
-        ];
-    } else {
-        self.navigationItem.rightBarButtonItem = _logoutButton;
+    NSMutableArray *barButtonItems = [[NSMutableArray alloc] initWithArray:@[
+        _logoutButton
+    ]];
+    if (self.controller.supportSorting) {
+        [barButtonItems addObject:_sortBarButtonItem];
     }
-
+    if (self.controller.canPlayAll) {
+        [barButtonItems addObject:[UIBarButtonItem themedPlayAllButtonWithTarget:self andSelector:@selector(playAllAction:)]];
+    }
+    self.navigationItem.rightBarButtonItems = barButtonItems;
+    
     // Reload if we didn't come back from streaming
     if (self.currentPath == nil) {
         self.currentPath = @"";
