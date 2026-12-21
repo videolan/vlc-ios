@@ -49,6 +49,10 @@ typedef NS_ENUM(NSInteger, VLCToolbarStyle) {
     self.navigationItem.largeTitleDisplayMode = UINavigationItemLargeTitleDisplayModeNever;
     
     UIBarButtonItem *backButton = [[UIBarButtonItem alloc] initWithTitle:NSLocalizedString(@"BUTTON_BACK", nil) style:UIBarButtonItemStylePlain target:self action:@selector(goBack)];
+    if (@available(iOS 26.0, *)) {
+        UIImageSymbolConfiguration *symbolConfig = [UIImageSymbolConfiguration configurationWithWeight:UIImageSymbolWeightSemibold];
+        backButton.image = [UIImage systemImageNamed:@("chevron.backward") withConfiguration:symbolConfig];
+    }
     self.navigationItem.leftBarButtonItem = backButton;
 
     _logoutButton = [[UIBarButtonItem alloc] initWithTitle:NSLocalizedString(@"BUTTON_LOGOUT", "") style:UIBarButtonItemStylePlain target:self action:@selector(logout)];
