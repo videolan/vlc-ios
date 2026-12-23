@@ -57,9 +57,9 @@
 #if TARGET_OS_IOS
 - (BOOL)playMedia:(VLCMLMedia *)media withMode:(EditButtonType)mode
 {
-    VLCMediaList *list = self.isShuffleMode ? self.shuffledList : self.mediaList;
-    
-    if ([list count] > 0) {
+    if ([self.mediaList count] > 0) {
+        [self rebuildShuffledListIfEmpty];
+
         VLCMedia *vlcmedia = [VLCMedia mediaWithURL:media.mainFile.mrl];
 
         [vlcmedia addOptions:self.mediaOptionsDictionary];
