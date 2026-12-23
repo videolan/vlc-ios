@@ -30,6 +30,29 @@
     return login;
 }
 
+- (NSString *)addressIncludingPort
+{
+    NSString *address = self.address;
+    if (address.length == 0 || self.port.intValue <= 0) {
+        return address;
+    }
+
+    NSRange schemeRange = [address rangeOfString:@"://"];
+    NSUInteger start = schemeRange.location == NSNotFound ? 0 : NSMaxRange(schemeRange);
+    NSRange pathRange = [address rangeOfString:@"/" options:0 range:NSMakeRange(start, address.length - start)];
+    NSUInteger end = pathRange.location == NSNotFound ? address.length : pathRange.location;
+    NSRange authorityRange = NSMakeRange(start, end - start);
+
+    NSURLComponents *components = [NSURLComponents componentsWithString:[@"//" stringByAppendingString:[address substringWithRange:authorityRange]]];
+    components.port = self.port;
+    NSString *authority = [components.string substringFromIndex:2];
+    if (!authority) {
+        return address;
+    }
+
+    return [address stringByReplacingCharactersInRange:authorityRange withString:authority];
+}
+
 - (NSString *)keychainServiceIdentifier
 {
     NSURLComponents *components = [[NSURLComponents alloc] init];
@@ -49,7 +72,7 @@
     // If the IP address is followed by a folder's name, the previous call will return nil so we need to
     // create the string ourselves.
     if (!serviceIdentifier) {
-        serviceIdentifier = [NSString stringWithFormat:@"%@://%@", components.scheme, components.host];
+        serviceIdentifier = [NSString stringWithFormat:@"%@://%@", components.scheme, [self addressIncludingPort]];
     }
 
     return serviceIdentifier;
