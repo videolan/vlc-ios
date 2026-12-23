@@ -1,11 +1,12 @@
 /*****************************************************************************
  * ControlPlayerViewController.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Authors: David Neacsu <neacsudavid287 # gmail.com>
+ *          Timmy Nguyen <timmypass21 # gmail.com>
  *
  * Refer to the COPYING file of the official project for license.
  *****************************************************************************/
@@ -18,10 +19,19 @@ import SwiftUI
 extension VLCRepeatMode {
     func getName() -> String {
         switch self {
-        case .doNotRepeat: return NSLocalizedString("OFF", comment: "")
-        case .repeatAllItems: return NSLocalizedString("QUEUE_LABEL", comment: "")
-        case .repeatCurrentItem: return NSLocalizedString("TRACKS_WO_COUNTER", comment: "")
-        default: return NSLocalizedString("OFF", comment: "")
+        case .doNotRepeat: return NSLocalizedString("MENU_REPEAT_DISABLED", comment: "")
+        case .repeatCurrentItem: return NSLocalizedString("MENU_REPEAT_SINGLE", comment: "")
+        case .repeatAllItems: return NSLocalizedString("MENU_REPEAT_ALL", comment: "")
+        default: assertionFailure("VLCRepeatMode: unhandled case.")
+        }
+    }
+
+    var imageName: String {
+        switch self {
+        case .doNotRepeat: return "repeat.badge.xmark"
+        case .repeatCurrentItem: return "repeat.1"
+        case .repeatAllItems: return "repeat"
+        default: assertionFailure("VLCRepeatMode: unhandled case.")
         }
     }
 }
@@ -29,36 +39,34 @@ extension VLCRepeatMode {
 class ControlPlayerViewController: NSObject, ObservableObject {
     static let shared: ControlPlayerViewController = ControlPlayerViewController()
     lazy var playbackService = PlaybackService.sharedInstance()
-    
+
     @Published private(set)var currentMedia: VLCMLMedia?
     @Published private(set)var nowPlayingTitle: String?
     @Published private(set)var nowPlayingArtist: String?
     @Published private(set)var nowPlayingAlbum: String?
-
     @Published private(set)var nowPlayingArtworkURL: URL?
-    @Published private(set)var nowPlayingRadioStation: RadioStation?
-    
+    @Published private(set)var playbackPosition: Float = 0.0
+    @Published private(set)var elapsedTime: VLCTime?
+    @Published private(set)var totalTime: VLCTime?
+
+    @Published private(set)var repeatMode: VLCRepeatMode = VLCRepeatMode.doNotRepeat
+    @Published private(set)var shuffle: Bool = false
+
     @Published private(set)var isPlaying: Bool = false
     @Published private(set)var isMedia: Bool = false
     @Published private(set)var nextInQueue: [VLCMLMedia] = []
-    
-    @Published private(set)var shuffle: Bool = false
-    
-    // Errors ecountered
+
+    @Published private(set)var nowPlayingRadioStation: RadioStation?
+
     @Published private(set)var errorMessage: String = ""
     @Published private(set)var hasError: Bool = false
-    
-    @Published private(set)var repeatMode: VLCRepeatMode = VLCRepeatMode.doNotRepeat
-
-    @Published var playbackPosition: Float = 0.0
-    @Published var elapsedTime: VLCTime?
-    @Published var totalTime: VLCTime?
 
     private var queue: [VLCMLMedia] = []
     private var currentIndex: Int = 0
 
     override init() {
         super.init()
+
         isPlaying = playbackService.isPlaying
         isMedia = playbackService.currentlyPlayingMedia != nil
         playbackService.delegate = self
@@ -134,7 +142,7 @@ class ControlPlayerViewController: NSObject, ObservableObject {
     /// - Parameter index: The number of times the current track should be skipped.
     func skipTrack(_ index: Int) {
         let activeList = shuffle ? playbackService.shuffledList : playbackService.mediaList
-        let nextIndex = currentIndex + 1 + index
+        let nextIndex = currentIndex + index
         
         guard index > 0, activeList.count > nextIndex else {
             return
@@ -181,21 +189,26 @@ class ControlPlayerViewController: NSObject, ObservableObject {
     func refreshNextInQueue() {
         let newList = shuffle ? playbackService.shuffledList : playbackService.mediaList
         let newQueue : [VLCMLMedia] = (0 ..< Int(newList.count)).compactMap { VLCMLMedia(forPlaying: newList.media(at: UInt($0))) }
-        
+
         guard let nowPlaying = playbackService.currentlyPlayingLibraryMedia,
-              let index = newQueue.firstIndex(where: { $0.identifier() == nowPlaying.identifier() }) else {
+              let nowPlayingIndex = newQueue.firstIndex(where: { $0.identifier() == nowPlaying.identifier() }) else {
             return
         }
-        
-        currentIndex = index
-        nextInQueue = Array(newQueue.dropFirst(index + 1))
+
+        currentIndex = nowPlayingIndex
+        nextInQueue = Array(newQueue.dropFirst(nowPlayingIndex))
     }
-    
+
     private func displayError(message: String) {
         withAnimation(.easeInOut) {
             self.errorMessage = message
             self.hasError = true
         }
+    }
+
+    func playAlbum(_ album: VLCMLAlbum) {
+        guard let tracks = album.tracks else { return }
+        playQueue(tracks, startingAt: 0)
     }
 }
 

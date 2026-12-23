@@ -1,11 +1,12 @@
 /*****************************************************************************
  * ControlPlayerView.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Authors: David Neacsu <neacsudavid287 # gmail.com>
+ *          Timmy Nguyen <timmypass21 # gmail.com>
  *
  * Refer to the COPYING file of the official project for license.
  *****************************************************************************/
@@ -16,6 +17,8 @@ import WatchKit
 struct ControlPlayerView: View {
     @AppStorage("showAlbumArtwork") private var showAlbumArtwork: Bool = true
     @EnvironmentObject var playerController: ControlPlayerViewController
+    @State var isShowingExtraControls: Bool = false
+    @State var hasPlayedPauseAnimation = false
 
     var body: some View {
         GeometryReader { geometry in
@@ -28,12 +31,13 @@ struct ControlPlayerView: View {
             }
             .padding(.horizontal)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .artworkBackground(url: playerController.nowPlayingArtworkURL)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    NavigationLink {
-                        ExtrasControlPlayerView()
+                    Button {
+                        isShowingExtraControls.toggle()
                     } label: {
-                        Image(systemName: "ellipsis")
+                        Image(systemName: "list.bullet")
                     }
                 }
 
@@ -58,26 +62,8 @@ struct ControlPlayerView: View {
                     }
                 }
             }
-            .background {
-                GeometryReader { geometry in
-                    AsyncImage(url: playerController.nowPlayingArtworkURL) { image in
-                        image
-                            .resizable()
-                            .scaledToFill()
-                    } placeholder: {
-                        Color.clear
-                    }
-                    .frame(
-                        width: geometry.size.width,
-                        height: geometry.size.height
-                    )
-                    .clipped()
-                    .overlay {
-                        Rectangle()
-                            .fill(.ultraThinMaterial)
-                    }
-                }
-                .ignoresSafeArea()
+            .sheet(isPresented: $isShowingExtraControls) {
+                ExtrasControlPlayerView(hasPlayedPauseAnimation: $hasPlayedPauseAnimation)
             }
         }
     }
