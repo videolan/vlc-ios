@@ -1,7 +1,7 @@
 /*****************************************************************************
  * VLC for iOS
  *****************************************************************************
- * Copyright (c) 2016 - 2024 VideoLAN. All rights reserved.
+ * Copyright (c) 2016 - 2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Authors: Vincent L. Cone <vincent.l.cone # tuta.io>
@@ -84,9 +84,8 @@ static NSString *const VLCNetworkLoginSavedLoginCellIdentifier = @"VLCNetworkLog
 - (void)configureCell:(UITableViewCell *)cell forRow:(NSUInteger)row
 {
     NSString *serviceString = _savedServerList.serverIdentifiers[row];
-    NSURL *service = [NSURL URLWithString:serviceString];
-    NSString *serviceHost = [NSString stringWithFormat:@"%@%@", service.host, service.path];
-    cell.textLabel.text = [NSString stringWithFormat:@"%@ [%@]", serviceHost, [service.scheme uppercaseString]];
+    VLCNetworkServerLoginInformation *login = [VLCNetworkServerLoginInformation loginInformationWithKeychainIdentifier:serviceString];
+    cell.textLabel.text = [NSString stringWithFormat:@"%@ [%@]", login.address, [login.protocolIdentifier uppercaseString]];
     cell.detailTextLabel.text = [_savedServerList usernameAtIndex:row] ?: @"";
 }
 

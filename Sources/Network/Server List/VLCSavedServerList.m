@@ -221,13 +221,11 @@ NSString *const VLCSavedServerListDidChange = @"VLCSavedServerListDidChange";
 
 - (NSString *)serviceOfEntry:(NSString *)entry
 {
-    NSURLComponents *components = [NSURLComponents componentsWithString:entry];
-    if (!components.user) {
+    if (![self userOfEntry:entry]) {
         return entry;
     }
 
-    components.user = nil;
-    return components.string;
+    return [VLCNetworkServerLoginInformation loginInformationWithKeychainIdentifier:entry].keychainServiceIdentifier;
 }
 
 - (BOOL)keychainItemOfEntryIsInUse:(NSString *)entry

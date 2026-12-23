@@ -780,11 +780,7 @@ referenceSizeForHeaderInSection:(NSInteger)section
         return _manualServers[index];
     }
 
-    if (url.path.length > 0) {
-        return [NSString stringWithFormat:@"%@%@", url.host, url.path];
-    }
-
-    return url.host;
+    return [VLCNetworkServerLoginInformation loginInformationWithKeychainIdentifier:_manualServers[index]].address;
 }
 
 - (void)openFavoriteAtIndex:(NSUInteger)index

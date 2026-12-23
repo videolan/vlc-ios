@@ -1,7 +1,7 @@
 /*****************************************************************************
  * VLC for iOS
  *****************************************************************************
- * Copyright (c) 2016 - 2024 VideoLAN. All rights reserved.
+ * Copyright (c) 2016 - 2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Authors: Vincent L. Cone <vincent.l.cone # tuta.io>
@@ -21,8 +21,11 @@
     NSURLComponents *components = [NSURLComponents componentsWithString:keychainIdentifier];
 
     VLCNetworkServerLoginInformation *login = [VLCNetworkServerLoginInformation newLoginInformationForProtocol:components.scheme];
-    NSString *address = [NSString stringWithFormat:@"%@%@", components.host, components.path];
-    login.address = address;
+    NSString *host = components.host;
+    NSString *path = components.path;
+    BOOL hostIsScheme = [path hasPrefix:@"//"]
+        && ([host caseInsensitiveCompare:@"webdav"] == NSOrderedSame || [host caseInsensitiveCompare:@"webdavs"] == NSOrderedSame);
+    login.address = [NSString stringWithFormat:hostIsScheme ? @"%@:%@" : @"%@%@", host, path];
     login.port = components.port;
     return login;
 }

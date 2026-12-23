@@ -2,7 +2,7 @@
  * VLCNetworkLoginTVViewController.swift
  * VLC for iOS
  *****************************************************************************
- * Copyright (c) 2019, 2024 VideoLAN. All rights reserved.
+ * Copyright (c) 2019, 2024, 2026 VideoLAN. All rights reserved.
  * $Id$
  *
  * Authors: Pierre Sagaspe <pierre.sagaspe # me.com>
@@ -246,16 +246,13 @@ import UIKit
 
         guard let cell = cell,
               let service = URL.init(string: serviceString),
-              var serviceHost = service.host,
+              service.host != nil,
               let serviceScheme = service.scheme else {
             return UITableViewCell()
         }
 
-        if !service.path.isEmpty {
-            serviceHost = serviceHost + service.path
-        }
-
-        cell.textLabel?.text = String(format: "%@ [%@]", serviceHost, serviceScheme)
+        let login = VLCNetworkServerLoginInformation(keychainIdentifier: serviceString)
+        cell.textLabel?.text = String(format: "%@ [%@]", login.address, serviceScheme)
         cell.detailTextLabel?.text = savedServerList.username(at: UInt(indexPath.row)) ?? ""
 
         return cell
