@@ -187,6 +187,7 @@ NS_SWIFT_NAME(PlaybackService)
 - (void)playItemAtIndex:(NSUInteger)index;
 
 - (NSUInteger)appendMedia:(VLCMedia *)media;
+- (void)rebuildShuffledListIfEmpty;
 - (NSString *)queueTitleForMedia:(VLCMedia *)media
                     libraryMedia:(nullable VLCMLMedia *)libraryMedia
                     libraryTitle:(nullable NSString *)libraryTitle

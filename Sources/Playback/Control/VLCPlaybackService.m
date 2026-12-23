@@ -1478,11 +1478,7 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
         _mediaList = [[VLCMediaList alloc] init];
     if (_shuffleMode && _mediaList.count == 0)
         _shuffledList = nil;
-    if (_shuffleMode && !_shuffledList) {
-        [self shuffleMediaList];
-        _currentIndex = 0;
-        [self rebuildShuffledListIfNeeded];
-    }
+    [self rebuildShuffledListIfEmpty];
 
     [_mediaList lock];
     NSUInteger index = [_mediaList addMedia:media];
@@ -1501,6 +1497,16 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
     if ([self.delegate respondsToSelector:@selector(reloadPlayQueue)])
         [self.delegate reloadPlayQueue];
     return index;
+}
+
+- (void)rebuildShuffledListIfEmpty
+{
+    if (!_shuffleMode || _shuffledList.count > 0)
+        return;
+
+    [self shuffleMediaList];
+    _currentIndex = 0;
+    [self rebuildShuffledListIfNeeded];
 }
 
 - (NSString *)queueTitleForMedia:(VLCMedia *)media libraryMedia:(VLCMLMedia *)libraryMedia libraryTitle:(NSString *)libraryTitle
