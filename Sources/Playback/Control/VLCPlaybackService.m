@@ -1243,12 +1243,13 @@ static const NSInteger kVLCPreampLevelMinimum = -12;
                 /* attach delegate */
                 self->_mediaPlayer.media.delegate = self;
 
-                /* on-the-fly values through hidden API */
                 NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+                self->_mediaPlayer.currentSubTitleFontScale = [defaults floatForKey:kVLCSettingSubtitlesFontSize];
+
+                /* on-the-fly values through hidden API */
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wundeclared-selector"
                 [self->_mediaPlayer performSelector:@selector(setTextRendererFont:) withObject:[defaults objectForKey:kVLCSettingSubtitlesFont]];
-                [self->_mediaPlayer performSelector:@selector(setTextRendererFontSize:) withObject:[defaults objectForKey:kVLCSettingSubtitlesFontSize]];
                 [self->_mediaPlayer performSelector:@selector(setTextRendererFontColor:) withObject:[defaults objectForKey:kVLCSettingSubtitlesFontColor]];
                 [self->_mediaPlayer performSelector:@selector(setTextRendererFontForceBold:) withObject:[defaults objectForKey:kVLCSettingSubtitlesBoldFont]];
 #pragma clang diagnostic pop
