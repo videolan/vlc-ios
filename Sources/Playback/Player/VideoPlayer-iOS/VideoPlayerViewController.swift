@@ -1608,9 +1608,7 @@ extension VideoPlayerViewController {
         }
 
         if shouldSwitchToAudioPlayer {
-            // This stream turned out to be audio only and can be played with the Audio Player.
-            delegate?.videoPlayerViewControllerShouldSwitchPlayer(self)
-            return
+            scheduleAudioPlayerSwitch()
         }
 
         if let queueCollectionView = queueViewController?.queueCollectionView {
@@ -1630,6 +1628,18 @@ extension VideoPlayerViewController {
 
     func mediaPlayerTrackAdded(_ trackType: VLCMedia.TrackType, for playbackService: PlaybackService) {
         if trackType == .audio, shouldSwitchToAudioPlayer {
+            scheduleAudioPlayerSwitch()
+        }
+    }
+
+    private func scheduleAudioPlayerSwitch() {
+        let selector = #selector(switchToAudioPlayerIfNeeded)
+        NSObject.cancelPreviousPerformRequests(withTarget: self, selector: selector, object: nil)
+        perform(selector, with: nil, afterDelay: 1)
+    }
+
+    @objc private func switchToAudioPlayerIfNeeded() {
+        if shouldSwitchToAudioPlayer {
             delegate?.videoPlayerViewControllerShouldSwitchPlayer(self)
         }
     }
