@@ -1293,6 +1293,13 @@ private extension MediaCategoryViewController {
 
         let isEmpty = isEmptyCollectionView()
         if isEmpty {
+            artworkHeader = nil
+            if isArtworkBehindStatusBar {
+                isArtworkBehindStatusBar = false
+#if os(iOS)
+                setNeedsStatusBarAppearanceUpdate()
+#endif
+            }
             collectionView?.setContentOffset(.zero, animated: false)
         }
         searchBar.isHidden = isEmpty
