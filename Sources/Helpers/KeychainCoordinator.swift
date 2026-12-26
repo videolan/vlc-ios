@@ -15,6 +15,7 @@
 
 import Foundation
 import LocalAuthentication
+import Security
 
 @objc(VLCKeychainCoordinator)
 class KeychainCoordinator: NSObject {
@@ -48,9 +49,18 @@ class KeychainCoordinator: NSObject {
         let keychainItem = XKKeychainGenericPasswordItem()
         keychainItem.service = serviceIdentifier
         keychainItem.account = serviceIdentifier
+        keychainItem.accessible = kSecAttrAccessibleAfterFirstUnlock
         keychainItem.secret.stringValue = secret
 
         try keychainItem.save()
+    }
+
+    @objc func updateSecretAccessibility() {
+        let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
+                                    kSecAttrService as String: serviceIdentifier,
+                                    kSecAttrAccount as String: serviceIdentifier]
+        let attributes: [String: Any] = [kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock]
+        SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
     }
 
     @objc func removeSecret() throws {

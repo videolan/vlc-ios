@@ -173,6 +173,7 @@
     if (![defaults objectForKey:kVLCSettingPasscodeOnKey]) {
         [passcodeService removeSecretAndReturnError:nil];
     }
+    [passcodeService updateSecretAccessibility];
     [defaults setBool:passcodeService.hasSecret forKey:kVLCSettingPasscodeOnKey];
 
     UIApplicationShortcutItem *shortcutItem = launchOptions[UIApplicationLaunchOptionsShortcutItemKey];
@@ -267,6 +268,11 @@
 #if TARGET_OS_IOS
     [self.window.rootViewController setNeedsStatusBarAppearanceUpdate];
 #endif
+}
+
+- (void)applicationProtectedDataDidBecomeAvailable:(UIApplication *)application
+{
+    [[VLCKeychainCoordinator passcodeService] updateSecretAccessibility];
 }
 
 - (void)applicationWillTerminate:(UIApplication *)application
