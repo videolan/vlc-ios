@@ -1,6 +1,6 @@
 /*****************************************************************************
  * AlbumsViewModel.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -38,7 +38,6 @@ class AlbumsViewModel: AlbumModel, ObservableObject {
     private func loadAlbums(albumSyncIds: [MLSyncID]) {
         DispatchQueue.global(qos: .userInitiated).async {
             self.sort(by: .default, desc: true)
-            self.files = self.anyfiles as? [VLCMLAlbum] ?? []
             self.loadSnapshotAlbums(albumSyncIds: albumSyncIds)
         }
     }

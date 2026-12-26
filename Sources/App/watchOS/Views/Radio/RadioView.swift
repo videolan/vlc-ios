@@ -1,6 +1,6 @@
 /*****************************************************************************
  * RadioView.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -15,8 +15,8 @@ import SwiftUI
 struct RadioView: View {
     
     @StateObject var radioController = RadioController.shared
-    @StateObject var playerController = ControlPlayerViewController.shared
-    
+    @StateObject var nowPlayingController = NowPlayingController.shared
+
     var body: some View {
         Grid(horizontalSpacing: 4, verticalSpacing: 4) {
             GridRow {

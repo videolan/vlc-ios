@@ -1,5 +1,5 @@
 /*****************************************************************************
- * ExtrasControlPlayerView.swift
+ * ArtworkBackgroundModifier.swift
  * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.

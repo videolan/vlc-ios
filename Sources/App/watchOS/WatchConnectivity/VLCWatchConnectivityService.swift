@@ -1,6 +1,6 @@
 /*****************************************************************************
  * VLCWatchConnectivityService.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$

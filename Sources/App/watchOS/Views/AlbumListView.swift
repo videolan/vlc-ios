@@ -1,6 +1,6 @@
 /*****************************************************************************
  * AlbumListView.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -19,13 +19,10 @@ struct AlbumListView: View {
 
     var body: some View {
         List(snapshotAlbums) { album in
-            AlbumCellView(
-                album: album,
-                thumbnail: album.thumbnail
-            )
-            .onTapGesture {
-                didTapAlbum(album)
-            }
+            AlbumCellView(album: album)
+                .onTapGesture {
+                    didTapAlbum(album)
+                }
         }
     }
 }

@@ -1,6 +1,6 @@
 /*****************************************************************************
  * RadioListView.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -14,7 +14,7 @@ import SwiftUI
 
 struct RadioListView: View {
 
-    @StateObject var playerController = ControlPlayerViewController.shared
+    @StateObject var nowPlayingController = NowPlayingController.shared
     @StateObject var radioController = RadioController.shared
     
     let displayStations: Bool
@@ -26,24 +26,24 @@ struct RadioListView: View {
             if displayRecents {
                 ForEach(radioController.recents) { station in
                     NavigationLink {
-                        ControlPlayerView()
+                        NowPlayingView()
                     } label: {
                         RadioListElementView(station: station, isPlaying: false, isFavorite: radioController.isFavorite(station))
                     }
                     .simultaneousGesture(TapGesture().onEnded({ _ in
-                        playerController.playStation(station: station)
+                        nowPlayingController.playStation(station: station)
                         radioController.addStationToRecents(station)
                     }))
                 }
             } else if displayFavorites {
                 ForEach(radioController.recents) { station in
                     NavigationLink {
-                        ControlPlayerView()
+                        NowPlayingView()
                     } label: {
                         RadioListElementView(station: station, isPlaying: false, isFavorite: true)
                     }
                     .simultaneousGesture(TapGesture().onEnded({ _ in
-                        playerController.playStation(station: station)
+                        nowPlayingController.playStation(station: station)
                         radioController.addStationToRecents(station)
                     }))
                 }
@@ -51,12 +51,12 @@ struct RadioListView: View {
                 if displayStations {
                     ForEach(radioController.stations) { station in
                         NavigationLink {
-                            ControlPlayerView()
+                            NowPlayingView()
                         } label: {
                             RadioListElementView(station: station, isPlaying: false, isFavorite: radioController.isFavorite(station))
                         }
                         .simultaneousGesture(TapGesture().onEnded({ _ in
-                            playerController.playStation(station: station)
+                            nowPlayingController.playStation(station: station)
                         }))
                     }
                 } else {

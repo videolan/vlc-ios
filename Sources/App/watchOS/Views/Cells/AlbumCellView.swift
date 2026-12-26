@@ -1,6 +1,6 @@
 /*****************************************************************************
  * AlbumCellView.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -14,28 +14,28 @@ import SwiftUI
 
 struct AlbumCellView: View {
     let album: VLCWatchMLAlbum
-    let thumbnail: URL?
 
     var body: some View {
         MediaCellView(
-            titleView: titleView(album),
-            subtitleView: subtitleView(album),
-            thumbnail: thumbnail,
-            placeholderName: album.placeholderName
+            titleView: titleView,
+            subtitleView: subtitleView,
+            thumbnailView: thumbnailView
         )
     }
 
-    @ViewBuilder
-    private func titleView(_ album: VLCWatchMLAlbum) -> some View {
+    private var titleView: some View {
         Text(album.title)
             .lineLimit(1)
     }
 
-    @ViewBuilder
-    private func subtitleView(_ album: VLCWatchMLAlbum) -> some View {
+    private var subtitleView:  some View {
         Text(album.albumArtistName ?? "")
             .lineLimit(1)
             .foregroundStyle(.secondary)
             .font(.caption)
+    }
+
+    private var thumbnailView: some View {
+        AsyncThumbnailView(thumbnail: album.thumbnail, placeholderName: album.placeholderName, artworkSide: 42)
     }
 }

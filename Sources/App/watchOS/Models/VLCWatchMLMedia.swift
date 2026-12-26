@@ -1,6 +1,6 @@
 /*****************************************************************************
  * VLCWatchMLMedia.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -24,6 +24,7 @@ struct VLCWatchMLMedia: VLCWatchMLObject {
     let trackNumber: Int
     let placeholderName: String
 
+    let _media: VLCMLMedia
     let artist: VLCMLArtist?
 
     init(_ media: VLCMLMedia) {
@@ -31,6 +32,7 @@ struct VLCWatchMLMedia: VLCWatchMLObject {
         self.title = media.title
         self.trackNumber = Int(media.trackNumber)
         self.placeholderName = media.placeholderName()
+        self._media = media
         self.artist = media.artist
     }
 

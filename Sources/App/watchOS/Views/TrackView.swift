@@ -1,6 +1,6 @@
 /*****************************************************************************
  * TrackView.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -14,27 +14,28 @@
 import SwiftUI
 
 struct TrackView: View {
-    @ObservedObject var tracksViewModel: TracksViewModel
-    var mediaSyncIds: [MLSyncID]
     @EnvironmentObject var router: WatchNavigationRouter
-    @EnvironmentObject var playerController: ControlPlayerViewController
+    @EnvironmentObject var nowPlayingController: NowPlayingController
+    @ObservedObject var tracksViewModel: TracksViewModel
+    let mediaSyncIds: [MLSyncID]
 
     var body: some View {
         TrackListView(
             snapshotMedias: tracksViewModel.snapshotMedias,
             mediaSyncIds: mediaSyncIds,
-            didTapMedia: { media in
-                guard let mediaId = mediaSyncIds.first(where: { $0.iphoneMediaId == media.id })?.watchMediaId else { return }
+            didTapMedia: { snapshotMedia in
+                guard let mediaId = mediaSyncIds.first(where: { $0.iphoneMediaId == snapshotMedia.id })?.watchMediaId
+                else { return }
                 tracksViewModel.play(mediaID: mediaId)
             }
         )
-        .navigationTitle(NSLocalizedString("TRACKS_WO_COUNTER", comment: ""))
+        .navigationTitle(NSLocalizedString("SONGS", comment: ""))
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     router.path.append(WatchRoute.nowPlaying)
                 } label: {
-                    RadioPlayingAnimationView(isPlaying: playerController.isPlaying)
+                    RadioPlayingAnimationView(isPlaying: nowPlayingController.isPlaying)
                         .scaleEffect(0.6)
                 }
             }

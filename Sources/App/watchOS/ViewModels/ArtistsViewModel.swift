@@ -1,6 +1,6 @@
 /*****************************************************************************
  * ArtistsViewModel.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -38,7 +38,6 @@ class ArtistsViewModel: ArtistModel, ObservableObject {
     private func loadArtists(artistSyncIds: [MLSyncID]) {
         DispatchQueue.global(qos: .userInitiated).async {
             self.sort(by: .default, desc: true)
-            self.files = self.anyfiles as? [VLCMLArtist] ?? []
             self.loadSnapshotArtists(artistSyncIds: artistSyncIds)
         }
     }
@@ -63,5 +62,4 @@ class ArtistsViewModel: ArtistModel, ObservableObject {
             self.snapshotArtists[i].thumbnail = artist.artworkMRL()
         }
     }
-
 }

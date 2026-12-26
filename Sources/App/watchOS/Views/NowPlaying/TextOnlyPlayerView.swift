@@ -1,6 +1,6 @@
 /*****************************************************************************
  * TextOnlyPlayerView.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -13,21 +13,21 @@
 import SwiftUI
 
 struct TextOnlyPlayerView: View {
-    @EnvironmentObject var playerController: ControlPlayerViewController
+    @EnvironmentObject var nowPlayingController: NowPlayingController
     @AppStorage("showAlbumName") private var showAlbumName: Bool = true
 
     var title: String {
-        guard let nowPlayingTitle = playerController.nowPlayingTitle else { return "-" }
+        guard let nowPlayingTitle = nowPlayingController.nowPlayingTitle else { return "-" }
         return nowPlayingTitle
     }
 
     var artist: String {
-        guard let nowPlayingArtist = playerController.nowPlayingArtist else { return "-" }
+        guard let nowPlayingArtist = nowPlayingController.nowPlayingArtist else { return "-" }
         return nowPlayingArtist
     }
 
     var albumName: String {
-        guard let nowPlayingAlbum = playerController.nowPlayingAlbum else { return "-" }
+        guard let nowPlayingAlbum = nowPlayingController.nowPlayingAlbum else { return "-" }
         return nowPlayingAlbum
     }
 
@@ -48,10 +48,10 @@ struct TextOnlyPlayerView: View {
             Spacer()
 
             ProgressBarView(
-                progress: playerController.playbackPosition,
-                elapsedTime: playerController.elapsedTime,
-                totalTime: playerController.totalTime,
-                isPlaying: playerController.isPlaying
+                progress: nowPlayingController.playbackPosition,
+                elapsedTime: nowPlayingController.elapsedTime,
+                totalTime: nowPlayingController.totalTime,
+                isPlaying: nowPlayingController.isPlaying
             )
 
             Spacer()

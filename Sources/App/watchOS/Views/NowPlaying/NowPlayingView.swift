@@ -1,5 +1,5 @@
 /*****************************************************************************
- * ControlPlayerView.swift
+ * NowPlayingView.swift
  * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
@@ -14,10 +14,10 @@
 import SwiftUI
 import WatchKit
 
-struct ControlPlayerView: View {
+struct NowPlayingView: View {
     @AppStorage("showAlbumArtwork") private var showAlbumArtwork: Bool = true
-    @EnvironmentObject var playerController: ControlPlayerViewController
-    @State var isShowingExtraControls: Bool = false
+    @EnvironmentObject var nowPlayingController: NowPlayingController
+    @State var isShowingQueue: Bool = false
     @State var hasPlayedPauseAnimation = false
 
     var body: some View {
@@ -31,11 +31,11 @@ struct ControlPlayerView: View {
             }
             .padding(.horizontal)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .artworkBackground(url: playerController.nowPlayingArtworkURL)
+            .artworkBackground(url: nowPlayingController.nowPlayingArtworkURL)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        isShowingExtraControls.toggle()
+                        isShowingQueue.toggle()
                     } label: {
                         Image(systemName: "list.bullet")
                     }
@@ -43,27 +43,27 @@ struct ControlPlayerView: View {
 
                 ToolbarItemGroup(placement: .bottomBar) {
                     Button {
-                        playerController.playPrevious()
+                        nowPlayingController.playPrevious()
                     } label: {
                         Image(systemName: "backward.end.fill")
                     }
 
                     Button(action: {
-                        playerController.playPause()
+                        nowPlayingController.playPause()
                     }) {
-                        Image(systemName: playerController.isPlaying ? "pause.fill" : "play.fill")
+                        Image(systemName: nowPlayingController.isPlaying ? "pause.fill" : "play.fill")
                     }
                     .controlSize(.large)
 
                     Button {
-                        playerController.playNext()
+                        nowPlayingController.playNext()
                     } label: {
                         Image(systemName: "forward.end.fill")
                     }
                 }
             }
-            .sheet(isPresented: $isShowingExtraControls) {
-                ExtrasControlPlayerView(hasPlayedPauseAnimation: $hasPlayedPauseAnimation)
+            .sheet(isPresented: $isShowingQueue) {
+                PlaybackQueueView(hasPlayedPauseAnimation: $hasPlayedPauseAnimation)
             }
         }
     }

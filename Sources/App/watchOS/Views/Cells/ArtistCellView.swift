@@ -1,6 +1,6 @@
 /*****************************************************************************
  * ArtistCellView.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -14,42 +14,48 @@ import SwiftUI
 
 struct ArtistCellView: View {
     let artist: VLCWatchMLArtist
-    let thumbnail: URL?
 
     var body: some View {
         MediaCellView(
-            titleView: titleView(artist),
-            subtitleView: subtitleView(artist),
-            thumbnail: thumbnail,
-            placeholderName: artist.placeholderName
+            titleView: titleView,
+            subtitleView: subtitleView,
+            thumbnailView: thumbnailView
         )
     }
 
-    @ViewBuilder
-    private func titleView(_ artist: VLCWatchMLArtist) -> some View {
+    private var titleView: some View {
         Text(artist.name)
             .lineLimit(1)
     }
 
-    @ViewBuilder
-    private func subtitleView(_ artist: VLCWatchMLArtist) -> some View {
-        Text(subtitleText(artist))
+    private var subtitleView: some View {
+        Text(subtitleText)
             .lineLimit(1)
             .foregroundStyle(.secondary)
             .font(.caption)
     }
 
-    private func subtitleText(_ artist: VLCWatchMLArtist) -> String {
-        return artist.albumsCount == 0 ? numberOfTracksString(artist) : String(format: "%@ · %@", numberOfAlbumsString(artist), numberOfTracksString(artist))
+    private var thumbnailView: some View {
+        AsyncThumbnailView(thumbnail: artist.thumbnail, placeholderName: artist.placeholderName, artworkSide: 42)
     }
 
-    private func numberOfTracksString(_ artist: VLCWatchMLArtist) -> String {
-        let tracksString = artist.tracksCount == 1 ? NSLocalizedString("TRACK", comment: "") : NSLocalizedString("TRACKS", comment: "")
+    private var subtitleText: String {
+        return artist.albumsCount == 0
+            ? numberOfTracksString
+            : String(format: "%@ · %@", numberOfAlbumsString, numberOfTracksString)
+    }
+
+    private var numberOfTracksString: String {
+        let tracksString = artist.tracksCount == 1
+            ? NSLocalizedString("TRACK", comment: "")
+            : NSLocalizedString("TRACKS", comment: "")
         return String(format: tracksString, artist.tracksCount)
     }
 
-    private func numberOfAlbumsString(_ artist: VLCWatchMLArtist) -> String {
-        let albumsString = artist.albumsCount == 1 ? NSLocalizedString("NB_ALBUM_FORMAT", comment: "") : NSLocalizedString("NB_ALBUMS_FORMAT", comment: "")
+    private var numberOfAlbumsString: String {
+        let albumsString = artist.albumsCount == 1
+            ? NSLocalizedString("NB_ALBUM_FORMAT", comment: "")
+            : NSLocalizedString("NB_ALBUMS_FORMAT", comment: "")
         return String(format: albumsString, artist.albumsCount)
     }
 }

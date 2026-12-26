@@ -1,6 +1,6 @@
 /*****************************************************************************
  * ArtistListView.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -14,18 +14,14 @@ import SwiftUI
 
 struct ArtistListView: View {
     let snapshotArtists: [VLCWatchMLArtist]
-    var mediaSyncIds: [MLSyncID]
-    var didTapArtist: (VLCWatchMLArtist) -> Void
+    let didTapArtist: (VLCWatchMLArtist) -> Void
 
     var body: some View {
         List(snapshotArtists) { artist in
-            ArtistCellView(
-                artist: artist,
-                thumbnail: artist.thumbnail
-            )
-            .onTapGesture {
-                didTapArtist(artist)
-            }
+            ArtistCellView(artist: artist)
+                .onTapGesture {
+                    didTapArtist(artist)
+                }
         }
     }
 }

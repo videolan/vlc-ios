@@ -1,6 +1,6 @@
 /*****************************************************************************
  * VLCWatchOSApp.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -30,7 +30,6 @@ enum WatchRoute: Hashable {
 @main
 struct VLCWatchOSApp: App {
     @WKApplicationDelegateAdaptor var appDelegate: VLCWatchAppDelegate
-//    @Environment(\.isLuminanceReduced) var isLuminanceReduced
 
     #if targetEnvironment(simulator)
     @StateObject var mlSyncManager: DummyMLSyncManager
@@ -65,9 +64,6 @@ struct VLCWatchOSApp: App {
         _tracksViewModel = StateObject(wrappedValue: tracksViewModel)
 
         appDelegate.sessionDelegate.mlSyncManager = mlSyncManager
-
-//        guard let documentsDir = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask).first else { return }
-//        documentsDir.printAllFiles()
     }
 
     var body: some Scene {
@@ -90,7 +86,7 @@ struct VLCWatchContentView<MLSyncManager>: View where MLSyncManager: ObservableM
     @ObservedObject var albumsViewModel: AlbumsViewModel
     @ObservedObject var tracksViewModel: TracksViewModel
 
-    @StateObject var playerController = ControlPlayerViewController.shared
+    @StateObject var nowPlayingController = NowPlayingController.shared
     @EnvironmentObject var router: WatchNavigationRouter
 
     @State var isShowingSettingsView = false
@@ -142,22 +138,25 @@ struct VLCWatchContentView<MLSyncManager>: View where MLSyncManager: ObservableM
                         tracksViewModel: tracksViewModel,
                         mediaSyncIds: mlSyncManager.state.mediaSyncIds
                     )
-                    .environmentObject(playerController)
+                    .environmentObject(nowPlayingController)
                 case .artists:
                     ArtistView(
                         artistsViewModel: artistsViewModel,
                         mlSyncState: mlSyncManager.state
                     )
+                    .environmentObject(nowPlayingController)
                 case .albums:
                     AlbumView(
                         albumsViewModel: albumsViewModel,
                         mlSyncState: mlSyncManager.state
                     )
+                    .environmentObject(nowPlayingController)
+                    .environmentObject(mlSyncManager)
                 case .radio:
                     RadioView()
                 case .nowPlaying:
-                    ControlPlayerView()
-                        .environmentObject(playerController)
+                    NowPlayingView()
+                        .environmentObject(nowPlayingController)
                 }
             }
             .navigationTitle("Library")
@@ -167,16 +166,20 @@ struct VLCWatchContentView<MLSyncManager>: View where MLSyncManager: ObservableM
                     mlSyncState: mlSyncManager.state,
                     didTapAlbum: { album in router.path.append(album) }
                 )
+                .environmentObject(router)
+                .environmentObject(nowPlayingController)
             }
             .navigationDestination(for: VLCWatchMLAlbum.self) { album in
                 AlbumDetailView(
                     album: album,
                     mlSyncState: mlSyncManager.state
                 )
+                .environmentObject(router)
+                .environmentObject(nowPlayingController)
             }
             .navigationDestination(for: VLCWatchMLMedia.self) { _ in
-                ControlPlayerView()
-                    .environmentObject(playerController)
+                NowPlayingView()
+                    .environmentObject(nowPlayingController)
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -191,7 +194,7 @@ struct VLCWatchContentView<MLSyncManager>: View where MLSyncManager: ObservableM
                     Button {
                         router.path.append(WatchRoute.nowPlaying)
                     } label: {
-                        RadioPlayingAnimationView(isPlaying: playerController.isPlaying)
+                        RadioPlayingAnimationView(isPlaying: nowPlayingController.isPlaying)
                             .scaleEffect(0.6)
                     }
                 }

@@ -1,10 +1,14 @@
-//
-//  ArtistDetailViewModel.swift
-//  VLC-watchOS
-//
-//  Created by Timmy Nguyen on 7/10/26.
-//  Copyright © 2026 VideoLAN. All rights reserved.
-//
+/*****************************************************************************
+ * ArtistDetailViewModel.swift
+ * VLC for watchOS
+ *****************************************************************************
+ * Copyright (c) 2026 VideoLAN. All rights reserved.
+ * $Id$
+ *
+ * Authors: Timmy Nguyen <timmypass21 # gmail.com>
+ *
+ * Refer to the COPYING file of the official project for license.
+ *****************************************************************************/
 
 import Foundation
 
@@ -95,7 +99,7 @@ class ArtistDetailViewModel: ObservableObject {
             return
         }
         
-        ControlPlayerViewController.shared.playQueue(queue, startingAt: index)
+        NowPlayingController.shared.playQueue(queue, startingAt: index)
     }
 
     private func loadThumbnails(snapshotAlbums: [VLCWatchMLAlbum], albumSyncIds: [MLSyncID]) {

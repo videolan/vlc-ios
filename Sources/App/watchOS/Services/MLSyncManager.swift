@@ -1,6 +1,6 @@
 /*****************************************************************************
  * MLSyncManager.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -11,6 +11,35 @@
  *****************************************************************************/
 
 import Foundation
+
+protocol MLSyncManagerProtocol {
+    var state: MLSyncState { get set }
+
+    func didReceiveFile(iphoneMediaId: VLCMLIdentifier,
+                        filename: String,
+                        iphoneAlbumID: VLCMLIdentifier,
+                        albumName: String,
+                        iphoneArtistID: VLCMLIdentifier,
+                        artistName: String)
+
+    func saveMLSyncState(_ state: MLSyncState)
+    func loadMLSyncState()
+
+    // Gets the corresponding media id from the snapshot media id. Snapshot media id is from iPhone's medialibrary.db.
+    func getMediaId(snapshotMediaId: VLCMLIdentifier) -> VLCMLIdentifier?
+}
+
+extension MLSyncManagerProtocol {
+    func getMediaId(snapshotMediaId: VLCMLIdentifier) -> VLCMLIdentifier? {
+        guard let mediaId = state.mediaSyncIds.first(where: { $0.iphoneMediaId == snapshotMediaId })?.watchMediaId
+        else {
+            print("MLSyncManagerProtocol: Failed to get corresponding media id: \(snapshotMediaId)")
+            return nil
+        }
+
+        return mediaId
+    }
+}
 
 // Kept separate so MLSyncManagerProtocol stays free of associated types and usable as an existential
 protocol ObservableMLSyncManager: MLSyncManagerProtocol, ObservableObject { }

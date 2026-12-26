@@ -1,5 +1,5 @@
 /*****************************************************************************
- * ControlPlayerViewController.swift
+ * NowPlayingController.swift
  * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
@@ -22,22 +22,26 @@ extension VLCRepeatMode {
         case .doNotRepeat: return NSLocalizedString("MENU_REPEAT_DISABLED", comment: "")
         case .repeatCurrentItem: return NSLocalizedString("MENU_REPEAT_SINGLE", comment: "")
         case .repeatAllItems: return NSLocalizedString("MENU_REPEAT_ALL", comment: "")
-        default: assertionFailure("VLCRepeatMode: unhandled case.")
+        default:
+            assertionFailure("VLCRepeatMode: unhandled case.")
+            return ""
         }
     }
 
     var imageName: String {
         switch self {
-        case .doNotRepeat: return "repeat.badge.xmark"
-        case .repeatCurrentItem: return "repeat.1"
-        case .repeatAllItems: return "repeat"
-        default: assertionFailure("VLCRepeatMode: unhandled case.")
+        case .doNotRepeat: return "iconNoRepeat"
+        case .repeatCurrentItem: return "iconRepeatOne"
+        case .repeatAllItems: return "iconRepeat"
+        default:
+            assertionFailure("VLCRepeatMode: unhandled case.")
+            return ""
         }
     }
 }
 
-class ControlPlayerViewController: NSObject, ObservableObject {
-    static let shared: ControlPlayerViewController = ControlPlayerViewController()
+class NowPlayingController: NSObject, ObservableObject {
+    static let shared: NowPlayingController = NowPlayingController()
     lazy var playbackService = PlaybackService.sharedInstance()
 
     @Published private(set)var currentMedia: VLCMLMedia?
@@ -80,7 +84,7 @@ class ControlPlayerViewController: NSObject, ObservableObject {
     }
 
     // MARK: Media Player methods
-    
+
     /// Method used for playing radio stations. It recieved the radio stations and starts the player
     /// - Parameter station: the radio station to be played
     func playStation(station: RadioStation) {
@@ -174,15 +178,13 @@ class ControlPlayerViewController: NSObject, ObservableObject {
               let index = queue.firstIndex(where: { $0.identifier() == mlMedia.identifier() }) else {
             return
         }
-        nowPlayingTitle = queue[index].title
-        nowPlayingArtist = queue[index].artist?.artistName()
-        nowPlayingAlbum = queue[index].album?.albumName()
-        nowPlayingArtworkURL = queue[index].thumbnail()
+        setNowPlaying(mlMedia: queue[index])
     }
     
     private func setNowPlaying(mlMedia: VLCMLMedia) {
         nowPlayingTitle = mlMedia.title
         nowPlayingArtist = mlMedia.artist?.artistName()
+        nowPlayingAlbum = mlMedia.album?.albumName()
         nowPlayingArtworkURL = mlMedia.thumbnail()
     }
     
@@ -212,8 +214,8 @@ class ControlPlayerViewController: NSObject, ObservableObject {
     }
 }
 
-/// Extension of ControlPlayerViewController for separating the Playback Service Delegate
-extension ControlPlayerViewController: VLCPlaybackServiceDelegate {
+/// Extension of NowPlayingController for separating the Playback Service Delegate
+extension NowPlayingController: VLCPlaybackServiceDelegate {
 
     func playbackPositionUpdated(_ playbackService: PlaybackService) {
         updateTimeSlider()

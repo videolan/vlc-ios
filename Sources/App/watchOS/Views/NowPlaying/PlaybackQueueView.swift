@@ -1,6 +1,6 @@
 /*****************************************************************************
- * ExtrasControlPlayerView.swift
- * VLC for iOS
+ * PlaybackQueueView.swift
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -13,21 +13,20 @@
 
 import SwiftUI
 
-struct ExtrasControlPlayerView: View  {
-    @StateObject var playerController = ControlPlayerViewController.shared
+struct PlaybackQueueView: View  {
+    @StateObject var nowPlayingController = NowPlayingController.shared
     @StateObject var radioController = RadioController.shared
     @Binding var hasPlayedPauseAnimation: Bool
 
     var body: some View {
         List {
-            if let station = playerController.nowPlayingRadioStation {
+            if let station = nowPlayingController.nowPlayingRadioStation {
                 Button {
                     radioController.toggleFavorites(station)
                 } label: {
                     HStack {
                         Text(NSLocalizedString("FAVORITES", comment: ""))
                             .font(.headline)
-                        
                         Spacer()
                         Text(radioController.isFavorite(station) ?
                              NSLocalizedString("ON", comment: "") :
@@ -40,23 +39,25 @@ struct ExtrasControlPlayerView: View  {
 
             HStack {
                 Button {
-                    playerController.changeRepeatMode()
+                    nowPlayingController.changeRepeatMode()
                 } label: {
-                    Image(systemName: playerController.repeatMode.imageName)
-                        .font(.system(size: 24))
-                        .frame(width: 32, height: 32)
+                    Image(nowPlayingController.repeatMode.imageName)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 24, height: 24)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .contentShape(Rectangle())
                 }
                 .liquidGlassStyle(RoundedRectangle(cornerRadius: 12))
 
                 Button {
-                    playerController.toggleShuffle()
+                    nowPlayingController.toggleShuffle()
                 } label: {
-                    Image(systemName: "shuffle")
-                        .font(.system(size: 24))
-                        .foregroundStyle(playerController.shuffle ? .accent : .secondary)
-                        .frame(width: 32, height: 32)
+                    Image("iconShuffle")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 24, height: 24)
+                        .foregroundStyle(nowPlayingController.shuffle ? .accent : .secondary)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .contentShape(Rectangle())
                 }
@@ -67,20 +68,20 @@ struct ExtrasControlPlayerView: View  {
             .buttonStyle(.plain)
             .listRowBackground(Color.clear)
 
-            Section("Queue") {
-                ForEach(Array(playerController.nextInQueue.enumerated()), id: \.offset) { index, media in
+            Section("QUEUE_LABEL") {
+                ForEach(Array(nowPlayingController.nextInQueue.enumerated()), id: \.offset) { index, media in
                     Button {
-                        playerController.skipTrack(index)
+                        nowPlayingController.skipTrack(index)
                     } label: {
                         TrackCellView(
                             title: media.title,
                             artistName: media.artist?.artistName() ?? "",
-                            trackNumber: 1,
                             thumbnail: media.thumbnail(),
+                            trackNumber: Int(media.trackNumber),
                             showTrackNumber: false,
                             isDownloaded: true,
-                            isCurrentlyPlayingMedia: playerController.playbackService.currentlyPlayingLibraryMedia?.identifier() == media.identifier(),
-                            isPlaying: playerController.isPlaying,
+                            isCurrentlyPlayingMedia: nowPlayingController.playbackService.currentlyPlayingLibraryMedia?.identifier() == media.identifier(),
+                            isPlaying: nowPlayingController.isPlaying,
                             placeholderName: media.placeholderName(),
                             hasPlayedPauseAnimation: $hasPlayedPauseAnimation
                         )

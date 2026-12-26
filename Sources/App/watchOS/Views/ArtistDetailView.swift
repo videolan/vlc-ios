@@ -1,18 +1,25 @@
-//
-//  ArtistDetailView.swift
-//  VLC-watchOS
-//
-//  Created by Timmy Nguyen on 7/10/26.
-//  Copyright © 2026 VideoLAN. All rights reserved.
-//
+/*****************************************************************************
+ * ArtistDetailView.swift
+ * VLC for watchOS
+ *****************************************************************************
+ * Copyright (c) 2026 VideoLAN. All rights reserved.
+ * $Id$
+ *
+ * Authors: Timmy Nguyen <timmypass21 # gmail.com>
+ *
+ * Refer to the COPYING file of the official project for license.
+ *****************************************************************************/
 
 import SwiftUI
 
 struct ArtistDetailView: View {
-    @StateObject var artistDetailViewModel: ArtistDetailViewModel
-    var mlSyncState: MLSyncState
-    var didTapAlbum: (VLCWatchMLAlbum) -> Void
     @EnvironmentObject var router: WatchNavigationRouter
+    @EnvironmentObject var nowPlayingController: NowPlayingController
+    @StateObject var artistDetailViewModel: ArtistDetailViewModel
+    let mlSyncState: MLSyncState
+    let didTapAlbum: (VLCWatchMLAlbum) -> Void
+
+    @State var hasPlayedPauseAnimation = false
 
     init(artist: VLCWatchMLArtist, mlSyncState: MLSyncState, didTapAlbum: @escaping (VLCWatchMLAlbum) -> Void) {
         _artistDetailViewModel = StateObject(wrappedValue: ArtistDetailViewModel(snapshotArtist: artist))
@@ -21,48 +28,43 @@ struct ArtistDetailView: View {
     }
 
     var body: some View {
-        Group {
-            if artistDetailViewModel.snapshotArtist.albumsCount == 0 {
-                TrackListView(
-                    snapshotMedias: artistDetailViewModel.snapshotMedias,
-                    mediaSyncIds: mlSyncState.mediaSyncIds,
-                    didTapMedia: { media in
-                        guard let mediaId = mlSyncState.mediaSyncIds.first(where: { $0.iphoneMediaId == media.id })?.watchMediaId else { return }
-                        artistDetailViewModel.play(mediaID: mediaId)
-                        router.path.append(media)
-                    }
-                )
-            } else {
+        TabView {
+            if artistDetailViewModel.snapshotArtist.albumsCount > 0 {
                 List {
                     Section(NSLocalizedString("ALBUMS", comment: "")) {
                         ForEach(artistDetailViewModel.snapshotAlbums) { album in
-                            AlbumCellView(
-                                album: album,
-                                thumbnail: album.thumbnail
-                            )
-                            .onTapGesture {
-                                didTapAlbum(album)
-                            }
-                        }
-                    }
-
-                    Section(NSLocalizedString("TRACKS_WO_COUNTER", comment: "")) {
-                        ForEach(artistDetailViewModel.snapshotMedias) { media in
-                            TrackCellView(media: media, thumbnail: media.thumbnail,
-                                          showTrackNumber: false,
-                                          isDownloaded: media.isDownloaded(mlSyncState.mediaSyncIds))
+                            AlbumCellView(album: album)
                                 .onTapGesture {
-                                    guard let mediaId = mlSyncState.mediaSyncIds
-                                            .first(where: { $0.iphoneMediaId == media.id })?.watchMediaId else { return }
-                                    artistDetailViewModel.play(mediaID: mediaId)
-                                    router.path.append(media)
+                                    didTapAlbum(album)
                                 }
                         }
                     }
                 }
             }
+
+            TrackListView(
+                snapshotMedias: artistDetailViewModel.snapshotMedias,
+                mediaSyncIds: mlSyncState.mediaSyncIds,
+                showsSection: true
+            ) { snapshotMedia in
+                guard let mediaId = mlSyncState.mediaSyncIds
+                    .first(where: { $0.iphoneMediaId == snapshotMedia.id })?.watchMediaId
+                else { return }
+                artistDetailViewModel.play(mediaID: mediaId)
+            }
         }
         .navigationTitle(artistDetailViewModel.snapshotArtist.name)
+        .tabViewStyle(.verticalPage)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    router.path.append(WatchRoute.nowPlaying)
+                } label: {
+                    RadioPlayingAnimationView(isPlaying: nowPlayingController.isPlaying)
+                        .scaleEffect(0.6)
+                }
+            }
+        }
         .onAppear {
             guard artistDetailViewModel.isFirstLoad else { return }
             artistDetailViewModel.loadData(mlSyncState: mlSyncState)

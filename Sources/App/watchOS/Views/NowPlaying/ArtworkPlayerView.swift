@@ -1,6 +1,6 @@
 /*****************************************************************************
  * ArtworkPlayerView.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -13,19 +13,19 @@
 import SwiftUI
 
 struct ArtworkPlayerView: View {
-    @EnvironmentObject var playerController: ControlPlayerViewController
+    @EnvironmentObject var nowPlayingController: NowPlayingController
     @AppStorage("showAlbumName") private var showAlbumName: Bool = true
     let artworkSide: CGFloat
 
     var title: String {
-        guard let nowPlayingTitle = playerController.nowPlayingTitle else { return "-" }
+        guard let nowPlayingTitle = nowPlayingController.nowPlayingTitle else { return "-" }
         return nowPlayingTitle
     }
 
     var artistAlbumName: String {
-        guard let nowPlayingArtist = playerController.nowPlayingArtist else { return "-" }
+        guard let nowPlayingArtist = nowPlayingController.nowPlayingArtist else { return "-" }
         if showAlbumName,
-           let album = playerController.nowPlayingAlbum {
+           let album = nowPlayingController.nowPlayingAlbum {
             return nowPlayingArtist + " · " + album
         } else {
             return nowPlayingArtist
@@ -35,8 +35,8 @@ struct ArtworkPlayerView: View {
     var body: some View {
         VStack(spacing: 0) {
             AsyncThumbnailView(
-                thumbnail: playerController.nowPlayingArtworkURL,
-                placeholderName: playerController.currentMedia?.placeholderName() ?? "",
+                thumbnail: nowPlayingController.nowPlayingArtworkURL,
+                placeholderName: nowPlayingController.currentMedia?.placeholderName() ?? "",
                 artworkSide: artworkSide
             )
 
@@ -50,10 +50,10 @@ struct ArtworkPlayerView: View {
             Spacer()
 
             CompactProgressBarView(
-                progress: playerController.playbackPosition,
-                elapsedTime: playerController.elapsedTime,
-                totalTime: playerController.totalTime,
-                isPlaying: playerController.isPlaying
+                progress: nowPlayingController.playbackPosition,
+                elapsedTime: nowPlayingController.elapsedTime,
+                totalTime: nowPlayingController.totalTime,
+                isPlaying: nowPlayingController.isPlaying
             )
             
             Spacer()

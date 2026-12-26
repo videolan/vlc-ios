@@ -1,6 +1,6 @@
 /*****************************************************************************
  * AlbumView.swift
- * VLC for iOS
+ * VLC for watchOS
  *****************************************************************************
  * Copyright (c) 2026 VideoLAN. All rights reserved.
  * $Id$
@@ -13,9 +13,10 @@
 import SwiftUI
 
 struct AlbumView: View {
+    @EnvironmentObject var router: WatchNavigationRouter
+    @EnvironmentObject var nowPlayingController: NowPlayingController
     @ObservedObject var albumsViewModel: AlbumsViewModel
     let mlSyncState: MLSyncState
-    @EnvironmentObject var router: WatchNavigationRouter
 
     var body: some View {
         AlbumListView(
@@ -26,6 +27,16 @@ struct AlbumView: View {
             }
         )
         .navigationTitle(NSLocalizedString("ALBUMS", comment: ""))
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    router.path.append(WatchRoute.nowPlaying)
+                } label: {
+                    RadioPlayingAnimationView(isPlaying: nowPlayingController.isPlaying)
+                        .scaleEffect(0.6)
+                }
+            }
+        }
         .onAppear {
             guard albumsViewModel.isFirstLoad else { return }
             albumsViewModel.loadData(albumSyncIds: mlSyncState.albumsSyncIds)

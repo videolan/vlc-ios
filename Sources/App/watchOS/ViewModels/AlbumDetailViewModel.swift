@@ -1,10 +1,14 @@
-//
-//  AlbumDetailViewModel.swift
-//  VLC-watchOS
-//
-//  Created by Timmy Nguyen on 7/10/26.
-//  Copyright © 2026 VideoLAN. All rights reserved.
-//
+/*****************************************************************************
+ * AlbumDetailViewModel.swift
+ * VLC for watchOS
+ *****************************************************************************
+ * Copyright (c) 2026 VideoLAN. All rights reserved.
+ * $Id$
+ *
+ * Authors: Timmy Nguyen <timmypass21 # gmail.com>
+ *
+ * Refer to the COPYING file of the official project for license.
+ *****************************************************************************/
 
 import Foundation
 
@@ -13,6 +17,7 @@ class AlbumDetailViewModel: ObservableObject {
     @Published var isFirstLoad = true
 
     let snapshotAlbum: VLCWatchMLAlbum
+    var album: VLCMLAlbum?
     var tracks: [VLCMLMedia] = []
 
     init(snapshotAlbum: VLCWatchMLAlbum) {
@@ -44,6 +49,8 @@ class AlbumDetailViewModel: ObservableObject {
                   let album = VLCAppCoordinator.sharedInstance().mediaLibraryService.medialib.album(withIdentifier: albumId) else {
                 return
             }
+
+            self.album = album
             self.tracks = album.tracks(with: .default, desc: false) ?? []
         }
     }
@@ -65,7 +72,18 @@ class AlbumDetailViewModel: ObservableObject {
             return
         }
         
-        ControlPlayerViewController.shared.playQueue(self.tracks, startingAt: index)
+        NowPlayingController.shared.playQueue(self.tracks, startingAt: index)
+    }
+
+    func playPauseAlbum(albumId: VLCMLIdentifier) {
+        let controlPlayer = NowPlayingController.shared
+        let isCurrentlyPlayingAlbum =
+            controlPlayer.playbackService.currentlyPlayingLibraryMedia?.album?.identifier() == albumId
+        if isCurrentlyPlayingAlbum {
+            controlPlayer.playPause()
+        } else {
+            controlPlayer.playQueue(self.tracks, startingAt: 0)
+        }
     }
 
     private func loadThumbnails(snapshotMedias: [VLCWatchMLMedia], mediaSyncIds: [MLSyncID]) {
